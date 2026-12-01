@@ -30,7 +30,7 @@
       <nav class="nav">
         <a href="#projects">PROJECTS</a><a href="#interests">INTERESTS</a><a href="#about">ABOUT</a>
       </nav>
-      <div class="taskbar-right"><span class="online-dot"></span><span>ONLINE-ish</span><time id="clock">00:00</time></div>
+      <div class="taskbar-right"><span class="online-dot"></span><span>ONLINE-ish</span><time id="clock">00:00</time><button class="task-button" id="theme-toggle" type="button" title="Switch colour theme" aria-label="Switch colour theme">◐ THEME</button><button class="task-button" id="terminal-open" type="button" title="Open terminal" aria-label="Open terminal">⌘ TERMINAL</button></div>
     </header>
 
     <main id="home">
@@ -103,6 +103,12 @@
     </main>
 
     <footer class="footer"><span>© <span id="year"></span> OOKOUKIBOB</span><span>HANDMADE ON EARTH <b>✳</b></span><a href="#home">BACK TO TOP ↑</a></footer>
+  </div>
+  <div class="interaction-backdrop" id="interaction-backdrop" hidden>
+    <section class="interaction-window" id="interaction-window" role="dialog" aria-modal="true" aria-labelledby="interaction-title">
+      <div class="window-bar dialog-bar"><span class="dialog-led"></span><b id="interaction-title">SYSTEM_CONSOLE</b><button class="dialog-close" id="dialog-close" type="button" aria-label="Close window">×</button></div>
+      <div class="dialog-content" id="dialog-content"></div>
+    </section>
   </div>
 </body>
 </html>
