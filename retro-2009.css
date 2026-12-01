@@ -212,3 +212,65 @@ button,a{font:inherit}button{color:inherit}
  .spotlight-tags{gap:3px}.spotlight-tags span{font-size:6px;padding:2px 3px}
  .spotlight-bottom>a{font-size:7px}
 }
+
+/* NGD x late-90s desktop: pixel typography, dense neon UI, reserved desktop zones. */
+:root{--mono:"VT323","Pixelify Sans",monospace;--sans:"Pixelify Sans",Tahoma,sans-serif}
+body{font-family:var(--sans);font-size:13px}
+.top-strip,.widget-heading,.widget-date,.widget-row,.widget-foot,.desktop-hint,.start-button,.task-app,.tray,.start-section-label,.start-bottom,.context-menu button,.app-title,.app-kicker,.app-card .meta,.chips span,.app-footer,.spotlight-counter,.spotlight-type,.spotlight-tags span,.spotlight-bottom>a{font-family:"VT323","Pixelify Sans",monospace;letter-spacing:.045em}
+.top-strip{font-size:16px;height:36px;background:linear-gradient(90deg,#170b22,#32102f 48%,#170b22);border-bottom:2px solid #ff4fa3}
+.desktop-area{inset:36px 0 42px}
+.desktop-icons{top:14px;left:12px;width:168px;grid-template-columns:repeat(2,78px);gap:4px}
+.desktop-icon{width:74px;min-height:72px;font-family:"Pixelify Sans",sans-serif;font-size:13px}
+.desktop-widgets{right:18px;top:14px;width:260px;gap:9px}
+.widget{background:linear-gradient(145deg,#24102eee,#100b1cf5);border:1px solid #b53d91;box-shadow:3px 3px 0 #05020a,0 0 12px #ff4fa322}
+.widget-clock{font-family:"VT323",monospace;font-size:48px;letter-spacing:0;line-height:.9}
+.widget-row{font-size:13px}.widget-date,.widget-foot{font-size:13px}.widget-heading{font-size:14px}
+.quote-widget p{font-family:"Pixelify Sans",sans-serif}
+.spotlight-widget{min-height:218px}.spotlight-widget p{font-family:"Pixelify Sans",sans-serif;font-size:11px}
+.app-window{left:calc(50% - 92px);width:min(660px,calc(100% - 390px));max-width:calc(100% - 390px)}
+.app-titlebar{height:32px;min-height:32px;background:linear-gradient(90deg,#5b174f,#24113b 72%,#121a35);gap:7px}
+.app-title{font-size:14px}.app-titlebar .app-led{display:none}
+.window-control{width:14px;height:14px;min-width:14px;padding:0;border-radius:50%;font-size:0;line-height:0;box-shadow:inset 0 1px #ffffff66,0 0 4px #0008}
+.window-control.close{order:3;background:#ff5f57;border:1px solid #d83b36}
+.window-control.minimize{order:1;background:#febc2e;border:1px solid #d69b19}
+.window-control.maximize{order:2;background:#28c840;border:1px solid #159b2b}
+.window-control:hover{filter:brightness(1.18);transform:scale(1.08)}
+.app-content{font-family:"Pixelify Sans",sans-serif}.app-content p{font-family:"Pixelify Sans",sans-serif;font-size:13px}
+.app-content h1,.app-content h2,.app-content h3{font-family:"Pixelify Sans",sans-serif;letter-spacing:0}
+.taskbar{background:linear-gradient(90deg,#1a0b24,#32102f 50%,#1a0b24);border-top:2px solid #ff4fa3}
+.start-button{font-family:"Pixelify Sans",sans-serif;font-size:12px}.task-app{font-size:14px}.tray{font-size:14px}
+.login-screen{font-family:"Pixelify Sans",sans-serif;background:radial-gradient(ellipse at 50% 48%,#4d174d 0%,#1b0d2b 55%,#080712 100%);color:#fff0f8}
+.login-screen:before{opacity:.2;background:repeating-linear-gradient(0deg,transparent 0 2px,#ff70bd18 3px,transparent 4px),linear-gradient(135deg,transparent 0 38%,#ff4fa311 50%,transparent 62%)}
+.login-top{height:54px;background:linear-gradient(90deg,#13091fdd,#35102fdd);border-bottom:1px solid #ff4fa366;font:16px "VT323",monospace;letter-spacing:.12em;text-shadow:0 0 8px #ff4fa3}
+.login-windows-mark{border-radius:0;background:#ff4fa3;color:#170b20;border:1px solid #ffc0e0;box-shadow:3px 3px 0 #07030d}
+.login-build{margin-left:auto;color:#b99ab9;font-size:13px}
+.login-center{width:min(900px,92vw);gap:34px}.login-welcome{text-align:left;padding-right:0}
+.login-windows-logo{margin:0 0 18px auto;filter:drop-shadow(0 0 9px #ff4fa3)}
+.login-windows-logo i{border-radius:0;outline:1px solid #fff4}
+.login-eyebrow{font:15px "VT323",monospace!important;color:#58f5ee!important;letter-spacing:.12em}
+.login-welcome h1{font:700 clamp(35px,5.4vw,62px)/.95 "Pixelify Sans",sans-serif;letter-spacing:-.04em;color:#fff;text-shadow:3px 3px #a12b75,0 0 18px #ff4fa366}
+.login-welcome h1 em{font-style:normal;color:#ff72b7}.login-welcome>p:last-child{font-size:14px;color:#d9b8d6}
+.login-divider{background:linear-gradient(transparent,#ff4fa3,#58f5ee,transparent);box-shadow:0 0 10px #ff4fa355}
+.login-user{max-width:330px;background:#24102dcc;border:1px solid #b34a91;border-radius:0;box-shadow:4px 4px 0 #05020a,0 0 18px #ff4fa322}
+.login-user:hover,.login-user:focus-visible{background:#3a1640;border-color:#58f5ee;box-shadow:4px 4px 0 #05020a,0 0 18px #ff4fa355}
+.login-user img{border-radius:0;border:2px solid #ff72b7;box-shadow:0 0 12px #ff4fa366}
+.login-user strong{font:700 20px "Pixelify Sans",sans-serif}
+.login-user small,.login-arrow{font-family:"VT323",monospace;font-size:16px;color:#58f5ee}
+.login-bottom{background:#10091c;border-top:1px solid #a43b80;color:#d6a5cc;font:14px "VT323",monospace;letter-spacing:.08em}
+@media(max-width:900px){.desktop-widgets{width:230px;right:10px}.app-window{left:50%;width:calc(100% - 280px);max-width:calc(100% - 280px)}}
+@media(max-width:760px){
+ .top-strip{height:32px}.desktop-area{inset:32px 0 42px}
+ .desktop-icons{left:5px;top:8px;width:142px;grid-template-columns:repeat(2,68px);gap:1px}
+ .desktop-icon{width:65px;min-height:64px;font-size:11px}
+ .desktop-widgets{right:7px;top:8px;width:calc(100% - 165px);max-width:230px}
+ .app-window{left:8px!important;top:8px!important;width:calc(100% - 16px)!important;max-width:none!important;height:calc(100% - 16px)!important;transform:none!important}
+ .login-center{grid-template-columns:1fr;gap:18px;width:min(370px,90vw)}
+ .login-welcome{text-align:center}.login-windows-logo{margin:0 auto 12px}
+ .login-divider{height:1px;width:100%}.login-user{margin:0 auto}
+}
+@media(max-width:430px){
+ .desktop-icons{width:130px;grid-template-columns:repeat(2,62px)}.desktop-icon{width:60px;min-height:60px}
+ .desktop-widgets{width:calc(100% - 145px);right:5px}
+ .widget{padding:8px}.widget-clock{font-size:38px}.spotlight-widget{min-height:0}
+ .login-build{display:none}.login-welcome h1{font-size:37px}
+}
