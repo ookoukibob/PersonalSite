@@ -4,111 +4,78 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17131f">
-  <meta name="description" content="OokoukiBob — a personal corner for software, science, music and ideas.">
-  <title>OokoukiBob.exe — personal desktop</title>
+  <meta name="description" content="OokoukiBob — a personal desktop for software, science, music and ideas.">
+  <title>OokoukiBob.exe — desktop environment</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script defer src="script.js"></script>
 </head>
 <body>
-  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="i-flask" viewBox="0 0 48 48"><path d="M18 5h12M21 5v14L9 39a3 3 0 0 0 3 4h24a3 3 0 0 0 3-4L27 19V5M16 30h16M19 24h10" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 35h14l5 7H12z" fill="currentColor" opacity=".16"/></symbol>
-    <symbol id="i-keyboard" viewBox="0 0 48 48"><rect x="4" y="11" width="40" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M10 18h3m4 0h3m4 0h3m4 0h3m4 0h3M10 24h3m4 0h3m4 0h3m4 0h3m4 0h3M12 30h4m4 0h12m4 0h4" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
-    <symbol id="i-headphones" viewBox="0 0 48 48"><path d="M7 26v-4a17 17 0 0 1 34 0v4M7 25h7v14H9a2 2 0 0 1-2-2zm34 0h-7v14h5a2 2 0 0 0 2-2z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></symbol>
-    <symbol id="i-book" viewBox="0 0 48 48"><path d="M24 13c-5-5-12-5-18-3v29c7-2 13-1 18 4 5-5 11-6 18-4V10c-6-2-13-2-18 3zm0 0v30" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><path d="M11 17c4-1 7 0 10 2m16-2c-4-1-7 0-10 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-chip" viewBox="0 0 48 48"><rect x="12" y="12" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2.3"/><rect x="19" y="19" width="10" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18 4v8m12-8v8M18 36v8m12-8v8M4 18h8m-8 12h8m24-12h8m-8 12h8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
-    <symbol id="i-star" viewBox="0 0 48 48"><path d="m24 4 5.3 13.7L44 24l-14.7 6.3L24 44l-5.3-13.7L4 24l14.7-6.3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
-  </svg>
-
-  <div class="scanlines" aria-hidden="true"></div>
-  <div class="desktop">
-    <header class="taskbar">
-      <a class="identity" href="#home">
-        <img src="https://github.com/ookoukibob.png?size=96" alt="OokoukiBob GitHub avatar" class="avatar">
-        <span class="identity-name">OOKOUKIBOB<span class="pink">.EXE</span></span>
-      </a>
-      <nav class="nav">
-        <a href="#projects">PROJECTS</a><a href="#interests">INTERESTS</a><a href="#about">ABOUT</a>
-      </nav>
-      <div class="taskbar-right"><span class="online-dot"></span><span>ONLINE-ish</span><time id="clock">00:00</time><button class="task-button" id="theme-toggle" type="button" title="Switch colour theme" aria-label="Switch colour theme">◐ THEME</button><button class="task-button" id="terminal-open" type="button" title="Open terminal" aria-label="Open terminal">⌘ TERMINAL</button></div>
+  <div class="boot-screen" id="boot-screen" aria-hidden="true">
+    <div class="boot-mark">OB<span>.EXE</span></div><div class="boot-track"><i></i></div><p>STARTING PERSONAL ENVIRONMENT…</p>
+  </div>
+  <main class="desktop-shell" id="desktop">
+    <div class="wallpaper-grid" aria-hidden="true"></div>
+    <header class="top-strip">
+      <div class="system-brand"><span class="brand-orb">O</span><span>OOKOUKIBOB<span class="accent">.EXE</span></span></div>
+      <div class="top-center">PERSONAL ENVIRONMENT <span>／</span> BUILD 26.12</div>
+      <div class="top-right"><span class="system-dot"></span><span>ALL SYSTEMS UNFINISHED</span><time id="clock">00:00</time></div>
     </header>
 
-    <main id="home">
-      <section class="hero">
-        <div class="hero-copy reveal">
-          <div class="window-label"><span class="tiny-square"></span> WELCOME.EXE <span class="label-version">v. 2026</span></div>
-          <p class="eyebrow">A PERSONAL CORNER OF THE INTERNET</p>
-          <h1>Hi, I'm<br><span class="glitch" data-text="OokoukiBob">OokoukiBob</span><span class="cursor">_</span></h1>
-          <p class="intro">I build little (and occasionally not-so-little) things, follow strange questions, and make noise with instruments.</p>
-          <div class="hero-buttons"><a class="pixel-button primary" href="#projects">OPEN PROJECTS <span>↘</span></a><a class="pixel-button" href="https://github.com/ookoukibob" target="_blank" rel="noreferrer">GITHUB ↗</a></div>
+    <section class="desktop-area" aria-label="Desktop">
+      <div class="desktop-icons" id="desktop-icons">
+        <button class="desktop-icon" data-app="projects"><span class="icon-art folder-art">▰</span><span>Projects</span></button>
+        <button class="desktop-icon" data-app="research"><span class="icon-art flask-art">⚗</span><span>Research</span></button>
+        <button class="desktop-icon" data-app="notes"><span class="icon-art note-art">▤</span><span>Notes.txt</span></button>
+        <button class="desktop-icon" data-app="music"><span class="icon-art music-art">♫</span><span>Music</span></button>
+        <button class="desktop-icon" data-app="about"><span class="icon-art about-art">◎</span><span>About</span></button>
+        <button class="desktop-icon" data-app="blog"><span class="icon-art blog-art">▧</span><span>Blog</span></button>
+        <button class="desktop-icon" data-app="terminal"><span class="icon-art terminal-art">&gt;_</span><span>Terminal</span></button>
+        <a class="desktop-icon" href="https://github.com/ookoukibob" target="_blank" rel="noreferrer"><span class="icon-art github-art">⌘</span><span>GitHub</span></a>
+      </div>
+
+      <div class="desktop-widgets">
+        <section class="widget system-widget">
+          <div class="widget-heading"><span>DESKTOP STATUS</span><span class="live-pill"><i></i> LIVE</span></div>
+          <div class="widget-clock" id="widget-clock">00:00</div>
+          <div class="widget-date" id="widget-date">LOADING DATE</div>
+          <div class="widget-divider"></div>
+          <div class="widget-row"><span>NOW EXPLORING</span><b id="status-rotation">SOFTWARE / SCIENCE</b></div>
+          <div class="widget-row"><span>OPEN TABS IN BRAIN</span><b>∞</b></div>
+          <div class="widget-foot">curiosity.exe is still running<span class="cursor">_</span></div>
+        </section>
+        <section class="widget quote-widget"><div class="quote-mark">“</div><p>Make something<br>interesting.</p><span>PERSONAL MOTTO / UNOFFICIAL</span></section>
+      </div>
+      <div class="desktop-hint">DOUBLE-CLICK AN ICON TO OPEN <span>✳</span> DRAG WINDOWS AROUND</div>
+      <div class="window-layer" id="window-layer" aria-live="polite"></div>
+      <div class="start-menu" id="start-menu" hidden>
+        <div class="start-user"><img src="https://github.com/ookoukibob.png?size=96" alt=""><div><b>OokoukiBob</b><span>PERSONAL DESKTOP</span></div></div>
+        <div class="start-section-label">PINNED APPLICATIONS</div>
+        <div class="start-apps">
+          <button data-app="projects"><i class="mini-icon folder-art">▰</i>Projects</button>
+          <button data-app="research"><i class="mini-icon flask-art">⚗</i>Research</button>
+          <button data-app="notes"><i class="mini-icon note-art">▤</i>Notes</button>
+          <button data-app="music"><i class="mini-icon music-art">♫</i>Music</button>
+          <button data-app="about"><i class="mini-icon about-art">◎</i>About</button>
+          <button data-app="blog"><i class="mini-icon blog-art">▧</i>Blog</button>
+          <button data-app="terminal"><i class="mini-icon terminal-art">&gt;_</i>Terminal</button>
         </div>
-
-        <aside class="desktop-widget reveal" aria-label="A small status panel">
-          <div class="widget-title"><span>◈</span> STATUS_PANEL <span class="widget-controls">— □ ×</span></div>
-          <div class="widget-body">
-            <div class="widget-sticker"><svg><use href="#i-chip"/></svg><span>IN THE LAB</span></div>
-            <p class="widget-quote">“curiosity.exe<br>is still running”</p>
-            <div class="widget-rule"></div>
-            <div class="status-line"><span>BUILDING</span><b>SOFTWARE / SCIENCE</b></div>
-            <div class="status-line"><span>LISTENING</span><b>MUSIC / NOISE</b></div>
-            <div class="status-line"><span>THINKING</span><b>TOO MUCH</b></div>
-            <div class="widget-footer"><span class="blinking-dot"></span> ALL SYSTEMS UNFINISHED</div>
-          </div>
-        </aside>
-        <div class="float-icon float-flask" aria-hidden="true"><svg><use href="#i-flask"/></svg></div>
-        <div class="float-icon float-keyboard" aria-hidden="true"><svg><use href="#i-keyboard"/></svg></div>
-        <div class="hero-bottom"><span>SOFTWARE ✳ PHARMACOLOGY ✳ MUSIC ✳ PHILOSOPHY</span><span>SCROLL DOWN ↓</span></div>
-      </section>
-
-      <section class="section projects" id="projects">
-        <div class="section-head reveal"><div><p class="eyebrow">01 / THINGS I MADE</p><h2>Project <span>folder</span><i>_</i></h2></div><p class="section-note">A few ongoing experiments and tools. Click through if something catches your eye.</p></div>
-        <article class="npn-window reveal">
-          <div class="window-bar"><span class="window-icon"><svg><use href="#i-flask"/></svg></span><b>NEUROPHARMACOLOGY_NEXT</b><span class="window-state">● IN DEVELOPMENT</span><span class="window-controls">— □ ×</span></div>
-          <div class="npn-content">
-            <div class="npn-heading"><div class="npn-symbol"><svg><use href="#i-flask"/></svg><span>NP/N</span></div><div><p class="eyebrow">FEATURED PROJECT / RESEARCH SOFTWARE</p><h3>NeuropharmacologyNext</h3><p class="npn-lead">A computational neuropharmacology platform for exploring how molecules may interact with CNS-related targets.</p></div></div>
-            <p class="npn-description">It keeps model predictions, measured experimental data and hypothesised mechanisms explicitly separate, with provenance attached to every reported value. The workflow combines auditable molecular standardisation, target-activity models with applicability checks and abstention, seven-dimension evidence assessment, typed mechanistic graphs and reproducible reports.</p>
-            <div class="npn-stats"><div><b>147</b><span>CNS TARGETS</span></div><div><b>92,363</b><span>EXPERIMENTAL MEASUREMENTS</span></div><div><b>51,116</b><span>COMPOUNDS</span></div><div><b>40 / 147</b><span>TARGETS MODELLED</span></div></div>
-            <div class="project-bottom"><div class="tags"><span>PYTHON</span><span>REACT</span><span>FASTAPI</span><span>RDKIT</span><span>CHEMINFORMATICS</span></div><span class="private-note">RESEARCH IN PROGRESS · EXTERNAL VALIDATION PENDING</span></div>
-            <p class="npn-caveat">Not a clinical decision-support tool or an efficacy-prediction system. External validation remains an open requirement.</p>
-          </div>
-        </article>
-
-        <div class="project-grid">
-          <article class="project-card reveal"><div class="card-top"><span>02 / DESKTOP + EMBEDDED</span><span>01</span></div><div class="card-icon cyan"><svg><use href="#i-keyboard"/></svg></div><h3>TextDeck</h3><p>A Windows text-input toolkit with virtual HID, SendInput and ESP32-S3 backends, plus a flexible input-mapping engine.</p><div class="card-bottom"><div class="tags"><span>WINDOWS</span><span>EMBEDDED</span><span>C++</span></div><a href="https://github.com/ookoukibob/TextDeck" target="_blank" rel="noreferrer" aria-label="TextDeck on GitHub">↗</a></div></article>
-          <article class="project-card reveal"><div class="card-top"><span>03 / SCIENTIFIC SOFTWARE</span><span>02</span></div><div class="card-icon pink"><svg><use href="#i-flask"/></svg></div><h3>Neuropharmacology Sandbox</h3><p>A transparent pharmacology calculation environment with explicit inputs, traceable calculations and data provenance.</p><div class="card-bottom"><div class="tags"><span>PHARMACOLOGY</span><span>DATA</span><span>WEB</span></div><a href="https://github.com/ookoukibob/Neuropharmacology-Sandbox" target="_blank" rel="noreferrer" aria-label="Neuropharmacology Sandbox on GitHub">↗</a></div></article>
-          <article class="project-card reveal"><div class="card-top"><span>04 / MUSIC + WEB AUDIO</span><span>03</span></div><div class="card-icon violet"><svg><use href="#i-headphones"/></svg></div><h3>Polyrhythmic Metronome</h3><p>An offline metronome for arbitrary time signatures, custom groupings, accents and simultaneous rhythmic layers.</p><div class="card-bottom"><div class="tags"><span>JAVASCRIPT</span><span>WEB AUDIO</span><span>ELECTRON</span></div><a href="https://github.com/ookoukibob/polyrhythmic-metronome" target="_blank" rel="noreferrer" aria-label="Polyrhythmic Metronome on GitHub">↗</a></div></article>
-          <article class="project-card reveal"><div class="card-top"><span>05 / CREATIVE TOOLING</span><span>04</span></div><div class="card-icon yellow"><svg><use href="#i-chip"/></svg></div><h3>Contribution Grid GIF</h3><p>A Python tool that turns local video into looping animations built from GitHub-style contribution squares.</p><div class="card-bottom"><div class="tags"><span>PYTHON</span><span>IMAGE PROCESSING</span></div><a href="https://github.com/ookoukibob/Contribution-Grid-GIF" target="_blank" rel="noreferrer" aria-label="Contribution Grid GIF on GitHub">↗</a></div></article>
-          <article class="project-card project-card-wide reveal"><div class="card-top"><span>06 / KNOWLEDGE + HARM REDUCTION</span><span>05</span></div><div class="wide-card-inner"><div class="card-icon pink"><svg><use href="#i-book"/></svg></div><div><h3>精神药物 Wiki</h3><p>A public knowledge base focused on psychoactive-substance safety, evidence-informed education and harm reduction.</p></div></div><div class="card-bottom"><div class="tags"><span>KNOWLEDGE BASE</span><span>HARM REDUCTION</span><span>WEB</span></div><a href="https://github.com/ookoukibob/psydrugs.org" target="_blank" rel="noreferrer" aria-label="PsyDrugs Wiki on GitHub">↗</a></div></article>
-        </div>
-        <a class="all-repos" href="https://github.com/ookoukibob?tab=repositories" target="_blank" rel="noreferrer">OPEN ALL REPOSITORIES ON GITHUB <span>↗</span></a>
-      </section>
-
-      <section class="section interests" id="interests">
-        <div class="section-head reveal"><div><p class="eyebrow">02 / CURRENT FIXATIONS</p><h2>Interest <span>inventory</span><i>_</i></h2></div><p class="section-note">Not a checklist. More like a collection of open tabs in my brain.</p></div>
-        <div class="interest-grid">
-          <article class="interest-tile reveal"><span class="tile-index">A / 001</span><svg><use href="#i-keyboard"/></svg><h3>Computer science<br><em>& engineering</em></h3><p>Software architecture, programming languages, embedded systems and the craft of making tools.</p></article>
-          <article class="interest-tile reveal"><span class="tile-index">B / 002</span><svg><use href="#i-flask"/></svg><h3>Pharmacology<br><em>& life science</em></h3><p>Neuropharmacology, molecular interactions, scientific data and computational approaches to biology.</p></article>
-          <article class="interest-tile reveal"><span class="tile-index">C / 003</span><svg><use href="#i-headphones"/></svg><h3>Music<br><em>& rhythm</em></h3><p>Woodwinds, drums, bass, unusual meters and the mathematics hiding inside sound.</p></article>
-          <article class="interest-tile reveal"><span class="tile-index">D / 004</span><svg><use href="#i-book"/></svg><h3>Philosophy<br><em>& ideas</em></h3><p>Questions about mind, knowledge, causality and how we make sense of the world.</p></article>
-        </div>
-      </section>
-
-      <section class="about-section reveal" id="about">
-        <div class="about-window">
-          <div class="window-bar"><b>ABOUT_THIS_SITE.txt</b><span class="window-controls">— □ ×</span></div>
-          <div class="about-inner"><p class="eyebrow">03 / README</p><h2>Curiosity first.<br><span>Make it tangible.</span></h2><p>This site is a living index of projects, experiments and interests. A place to collect work, document what I'm exploring and leave room for whatever comes next.</p><div class="about-links"><a href="https://github.com/ookoukibob" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="https://x.com/OokoukiBob" target="_blank" rel="noreferrer">X / TWITTER ↗</a></div></div>
-        </div>
-        <div class="about-decoration" aria-hidden="true"><svg><use href="#i-star"/></svg><span>THANKS<br>FOR<br>VISITING!</span><small>PRESS ESC TO TOUCH GRASS</small></div>
-      </section>
-    </main>
-
-    <footer class="footer"><span>© <span id="year"></span> OOKOUKIBOB</span><span>HANDMADE ON EARTH <b>✳</b></span><a href="#home">BACK TO TOP ↑</a></footer>
-  </div>
-  <div class="interaction-backdrop" id="interaction-backdrop" hidden>
-    <section class="interaction-window" id="interaction-window" role="dialog" aria-modal="true" aria-labelledby="interaction-title">
-      <div class="window-bar dialog-bar"><span class="dialog-led"></span><b id="interaction-title">SYSTEM_CONSOLE</b><button class="dialog-close" id="dialog-close" type="button" aria-label="Close window">×</button></div>
-      <div class="dialog-content" id="dialog-content"></div>
+        <div class="start-bottom"><span>SESSION: GUEST</span><button id="restart-desktop" title="Restart desktop">↻ RESTART</button></div>
+      </div>
+      <div class="context-menu" id="context-menu" hidden>
+        <button data-context="new-terminal">Open terminal</button><button data-context="refresh">Refresh desktop</button><button data-context="about">About this desktop</button>
+      </div>
     </section>
-  </div>
+
+    <footer class="taskbar">
+      <button class="start-button" id="start-button" aria-label="Open start menu"><span class="start-glyph">◈</span><span>START</span></button>
+      <div class="taskbar-divider"></div>
+      <div class="task-apps" id="task-apps"></div>
+      <div class="taskbar-spacer"></div>
+      <button class="taskbar-shortcut" data-app="terminal" title="Open terminal">&gt;_</button>
+      <div class="tray"><span class="tray-indicator">◆</span><span>ENG</span><span>◖))</span><time id="tray-clock">00:00</time></div>
+    </footer>
+    <div class="desktop-toast" id="desktop-toast" role="status"></div>
+  </main>
 </body>
 </html>
