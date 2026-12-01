@@ -8,12 +8,6 @@
   const startButton = $("#start-button");
   const contextMenu = $("#context-menu");
   const toast = $("#desktop-toast");
-  // Fail-safe: never leave the boot overlay blocking the desktop.
-  const bootScreen = $("#boot-screen");
-  if (bootScreen) window.setTimeout(() => {
-    bootScreen.classList.add("done");
-    window.setTimeout(() => bootScreen.remove(), 650);
-  }, 250);
   let zIndex = 20;
   let activeWindow = null;
   let toastTimer;
@@ -162,5 +156,4 @@
   updateClock();setInterval(updateClock,1000);
   const statuses=["SOFTWARE / SCIENCE","MUSIC / RHYTHM","STRANGE QUESTIONS","MAKING SMALL TOOLS"];
   let statusIndex=0;setInterval(()=>{$("#status-rotation").textContent=statuses[++statusIndex%statuses.length];},4800);
-  setTimeout(()=>notify("Welcome to OokoukiBob — double-click an icon to begin."),850);
 })();
