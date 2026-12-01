@@ -148,6 +148,31 @@
     if(e.altKey&&e.key==="F4"&&activeWindow){e.preventDefault();closeWindow(activeWindow);}
   });
 
+  // Featured project widget: rotates locally through public repositories only.
+  let spotlightIndex=0, spotlightTimer=null;
+  const spotlightWidget=$("#spotlight-title")?.closest(".spotlight-widget");
+  function renderSpotlight(index){
+    spotlightIndex=(index+projectData.length)%projectData.length;
+    const p=projectData[spotlightIndex];
+    $("#spotlight-counter").textContent=String(spotlightIndex+1).padStart(2,"0")+" / "+String(projectData.length).padStart(2,"0");
+    $("#spotlight-type").textContent=p.type;
+    $("#spotlight-title").textContent=p.name;
+    $("#spotlight-desc").textContent=p.desc;
+    $("#spotlight-tags").replaceChildren(...p.tags.map(tag=>{const el=document.createElement("span");el.textContent=tag;return el;}));
+    $("#spotlight-link").href=p.url;
+    const bar=$("#spotlight-progress");bar.firstElementChild.classList.remove("running");
+    void bar.offsetWidth;bar.firstElementChild.classList.add("running");
+  }
+  function stopSpotlight(){clearInterval(spotlightTimer);spotlightTimer=null;}
+  function startSpotlight(){stopSpotlight();if(!spotlightWidget)return;renderSpotlight(spotlightIndex);spotlightTimer=setInterval(()=>renderSpotlight(spotlightIndex+1),7000);}
+  $("#spotlight-prev")?.addEventListener("click",()=>renderSpotlight(spotlightIndex-1));
+  $("#spotlight-next")?.addEventListener("click",()=>renderSpotlight(spotlightIndex+1));
+  spotlightWidget?.addEventListener("mouseenter",stopSpotlight);
+  spotlightWidget?.addEventListener("mouseleave",()=>{if(!spotlightWidget.contains(document.activeElement))startSpotlight();});
+  spotlightWidget?.addEventListener("focusin",stopSpotlight);
+  spotlightWidget?.addEventListener("focusout",e=>{if(!spotlightWidget.contains(e.relatedTarget))startSpotlight();});
+  startSpotlight();
+
   function updateClock(){
     const now=new Date(),time=new Intl.DateTimeFormat(undefined,{hour:"2-digit",minute:"2-digit",hour12:false}).format(now);
     const date=new Intl.DateTimeFormat(undefined,{weekday:"short",month:"short",day:"numeric"}).format(now).toUpperCase();
