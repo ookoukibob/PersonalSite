@@ -22,7 +22,7 @@ The public site currently includes only:
 
 No legal name, school, location, email address, phone number, private repository, or personal photo is published. The public X profile link is `https://x.com/OokoukiBob`.
 
-The site does not include analytics, tracking scripts, third-party embeds, or external font requests.
+The site does not include analytics, tracking scripts, third-party embeds, or external font requests. The GitHub profile avatar is loaded from GitHub's avatar CDN.
 
 ## Editing
 
