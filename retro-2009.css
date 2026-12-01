@@ -151,119 +151,6 @@ button,a{font:inherit}button{color:inherit}
 @keyframes boot-failsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
 
 
-/* ===== Windows XP / Luna visual system ===== */
-:root{
-  --bg:#2876c7;--panel:#ece9d8;--panel2:#fff;--ink:#111;--muted:#555;
-  --line:#7f9db9;--pink:#316ac5;--cyan:#1d4f91;--violet:#6e91c7;--yellow:#fff2a8;
-  --shadow:#183c68;--mono:"Lucida Console",Consolas,monospace;
-  --sans:Tahoma,Verdana,Arial,sans-serif;
-}
-html,body{background:#245edb}
-body{font-family:Tahoma,Verdana,Arial,sans-serif;color:#111}
-.desktop-shell{
-  background:
-    radial-gradient(ellipse at 72% 58%,#b8e5ff 0 10%,transparent 38%),
-    linear-gradient(180deg,#1768c9 0%,#68b9f1 45%,#b8e7ff 66%,#68a93d 67%,#3d7c27 100%);
-}
-.desktop-shell:after,.wallpaper-grid{display:none}
-.top-strip{height:28px;background:linear-gradient(#3c8de0,#1253a6);border:1px solid #0a397b;border-bottom:1px solid #7db7f0;box-shadow:inset 0 1px #a9d6ff;color:white;font:11px Tahoma;letter-spacing:0}
-.system-brand{color:white;text-shadow:1px 1px #174b8d}
-.brand-orb{border:0;background:linear-gradient(135deg,#ffcf4a,#f07819);color:white;border-radius:3px;box-shadow:inset 1px 1px #fff8;font:bold 13px Tahoma}
-.top-center{color:#e4f2ff}.top-center span{color:#fff}
-.top-right{color:#e4f2ff}.top-right time{color:white}
-.system-dot,.live-pill i{border-radius:50%;background:#9be66b;box-shadow:none}
-.desktop-area{inset:28px 0 38px}
-.desktop-icons{top:14px;left:12px;grid-template-columns:repeat(1,86px);gap:3px}
-.desktop-icon{width:80px;min-height:76px;color:white;text-shadow:1px 1px 2px #12345c;font:12px Tahoma;border:1px solid transparent;border-radius:2px}
-.desktop-icon:hover,.desktop-icon:focus-visible,.desktop-icon.selected{background:#2c79bd66;border:1px dotted #fff;outline:none}
-.icon-art{filter:drop-shadow(1px 1px 1px #222);font-family:Tahoma}
-.folder-art{color:#ffdb53;text-shadow:1px 1px #76551b}.flask-art{color:#b9f1ff}.note-art{color:#fff1a9}.music-art{color:#ffd6f4}.about-art{color:#fff}.blog-art{color:#e5f5ff}.terminal-art{color:#d6ffc7}.github-art{color:white}
-.desktop-widgets{right:16px;top:15px;width:235px;gap:8px}
-.widget{background:linear-gradient(#fff,#e8f1fa);border:1px solid #527ca8;box-shadow:2px 2px 0 #174778;padding:10px;color:#111}
-.widget-heading{color:#174a80;font:bold 10px Tahoma}
-.live-pill{color:#26742b}.live-pill i{background:#42a83e}
-.widget-clock{font:bold 34px Tahoma;color:#174a80;text-shadow:none;letter-spacing:-1px}
-.widget-date{color:#42678b;font:10px Tahoma}
-.widget-divider{background:#a7bfd5}
-.widget-row{font:9px Tahoma;color:#536779}
-.widget-row b{color:#174a80}
-.widget-foot{border-top:1px solid #b9cddd;color:#3f6f9b;font:9px Tahoma}
-.cursor{color:#1b5fa6}
-.quote-widget{background:linear-gradient(#fff,#e8f1fa)}
-.quote-mark{color:#7fa6cc}
-.quote-widget p{font:bold 17px Tahoma;color:#174a80}
-.quote-widget>span{font:9px Tahoma;color:#54718c}
-.desktop-hint{color:#fff;text-shadow:1px 1px 2px #174778;font:10px Tahoma}
-.desktop-hint span{color:#fff}
-.taskbar{height:38px;padding:0 5px;gap:5px;background:linear-gradient(#3c8de0 0%,#2469c2 12%,#1450a5 100%);border:1px solid #0b397d;border-bottom:0;box-shadow:inset 0 1px #9ccfff}
-.start-button{height:30px;padding:0 14px 0 9px;gap:7px;background:linear-gradient(#74c85b,#23851c 48%,#176b14);border:1px solid #145d12;border-radius:0 13px 13px 0;box-shadow:inset 1px 1px #d5f6bd,1px 1px 2px #143c70;color:white;font:bold italic 14px Tahoma;letter-spacing:0}
-.start-button:hover,.start-button.active{background:linear-gradient(#8bdb70,#329a27 48%,#1b7819)}
-.start-glyph{color:#fff;font-size:15px}
-.taskbar-divider{height:27px;background:#83b9ee;width:2px;border-right:1px solid #154b91}
-.task-app{height:27px;max-width:175px;padding:0 10px;background:linear-gradient(#4e98e6,#2368bd);border:1px solid #174c92;border-radius:3px;color:#fff;font:11px Tahoma;box-shadow:inset 1px 1px #a8d4ff}
-.task-app:hover{background:linear-gradient(#69a9ef,#3478cb)}
-.task-app.active{background:linear-gradient(#174b91,#397fca);border-color:#0d3974;box-shadow:inset 1px 1px #103e7b}
-.task-app i{color:#fff}
-.taskbar-shortcut{border:1px solid #174c92;background:linear-gradient(#4e98e6,#2368bd);border-radius:3px;color:white}
-.tray{height:27px;background:linear-gradient(#1b63b6,#3b8bd7);border:1px inset #80b6e9;color:white;font:11px Tahoma}
-.tray-indicator,.tray time{color:white}
-.start-menu{left:3px;bottom:39px;width:310px;padding:0;background:#fff;border:1px solid #174b91;box-shadow:2px 2px 5px #12345c;border-radius:5px 5px 0 0;overflow:hidden}
-.start-user{padding:8px 10px;background:linear-gradient(#3f8fe1,#1654a7);border-bottom:2px solid #f4c24f;color:white}
-.start-user img{width:42px;height:42px;border:2px solid #fff;border-radius:3px}
-.start-user b{font:bold 14px Tahoma}.start-user span{font:10px Tahoma;color:#e0efff}
-.start-section-label{color:#666;font:bold 10px Tahoma;margin:9px 10px 5px}
-.start-apps{padding:0 6px 7px;gap:1px}
-.start-apps button{height:35px;color:#222;font:12px Tahoma;border-radius:2px}
-.start-apps button:hover{background:#dbeafa;border:1px solid #9abce0}
-.mini-icon{font-family:Tahoma}
-.start-bottom{margin:0;padding:7px 10px;background:linear-gradient(#3b89d7,#1552a2);border:0;color:white;font:10px Tahoma}
-.start-bottom button{background:linear-gradient(#fff,#dce9f7);border:1px solid #7b9db9;color:#174a80;font:10px Tahoma}
-.context-menu{background:#fff;border:1px solid #8b9eb1;box-shadow:2px 2px 4px #234;min-width:170px}
-.context-menu button{color:#111;font:12px Tahoma;padding:6px 12px}
-.context-menu button:hover{background:#316ac5;color:#fff}
-.window-layer{inset:0}
-.app-window{background:#ece9d8;border:1px solid #083b87;border-radius:7px 7px 0 0;box-shadow:2px 2px 7px #15385f;backdrop-filter:none}
-.app-titlebar{height:30px;min-height:30px;padding:0 6px;background:linear-gradient(180deg,#3d8ee8 0%,#1d62bd 48%,#1450a5 100%);border:1px solid #7ab8f2;border-bottom:1px solid #0b3d82;border-radius:5px 5px 0 0;gap:7px}
-.app-led{width:8px;height:8px;background:#ffd54f;border:1px solid #fff;box-shadow:none;border-radius:2px}
-.app-title{font:bold 12px Tahoma;letter-spacing:0;color:#fff;text-shadow:1px 1px #174b91}
-.window-control{width:21px;height:21px;border:1px solid #fff;border-radius:3px;background:linear-gradient(#d6eaff,#5795d5 55%,#2864ae);color:white;box-shadow:inset 1px 1px #fff,1px 1px #0c3b78;font:bold 13px Tahoma}
-.window-control:hover{background:linear-gradient(#fff0bd,#f4a23a 55%,#c96b12)}
-.window-control.close{background:linear-gradient(#f5c2b8,#df5b46 55%,#a82d22)}
-.window-control.close:hover{background:linear-gradient(#ffe1d8,#ff8065 55%,#c83220)}
-.app-content{background:#fff;color:#111;padding:20px;background-image:none}
-.app-content::-webkit-scrollbar-track{background:#eee;border-left:1px solid #ccc}
-.app-content::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#f7f7f7,#c5d8ed);border:1px solid #8aa8c7}
-.app-kicker{font:bold 10px Tahoma;color:#35699c;letter-spacing:0}
-.app-content h1{font:bold 28px Tahoma;letter-spacing:-.5px;color:#174a80;text-shadow:none}
-.app-content h2{font:bold 18px Tahoma;letter-spacing:0;color:#174a80}
-.app-content h3{font:bold 13px Tahoma;color:#244d73}
-.app-content p{font:12px/1.55 Tahoma;color:#333}
-.app-content .lead{font:14px/1.5 Tahoma;color:#34536d}
-.app-content a{color:#0756a5}
-.app-grid{gap:9px}
-.app-card{background:linear-gradient(#fff,#f1f6fb);border:1px solid #b6c8d9;box-shadow:1px 1px 2px #ccd8e2}
-.app-card .meta{font:bold 9px Tahoma;color:#4779a6}
-.chips span{background:#e9f1f8;border:1px solid #b3c8dc;color:#34536d;font:9px Tahoma}
-.feature-card{background:#f3f7fb;border:1px solid #9bb5cf;box-shadow:none}
-.stats b{font:bold 19px Tahoma;color:#174a80}.stats span{font:9px Tahoma;color:#54718c}
-.fine-print{font:10px Tahoma!important;color:#667!important}
-.note-row{background:#f6f9fc;border:1px solid #c5d4e2}
-.note-row span{font:bold 10px Tahoma;color:#376b9a}
-.music-deck{background:#f5f8fb;border:1px solid #b4c7d9}
-.music-disc{border-color:#222;background:repeating-radial-gradient(circle,#555 0 4px,#222 5px 9px);box-shadow:0 0 0 1px #9bb5cf}
-.music-disc:after{background:#7ba6d2;border-color:#f5f8fb}
-.music-empty{color:#315f8a;font:bold 10px Tahoma}
-.music-controls button{background:linear-gradient(#fff,#dce9f7);border:1px solid #91abc4;color:#244d73;font:10px Tahoma}
-.terminal-body{background:#071a2b;border:1px solid #6d9cbe;color:#b7e8c0;font:12px/1.6 "Lucida Console",monospace}
-.terminal-input-row label{color:#9ed8ff}
-.terminal-input-row input{border-bottom:1px solid #75a9ce;color:#b7e8c0}
-.terminal-input-row button,.app-action{background:linear-gradient(#fff,#dce9f7);color:#174a80;border:1px solid #8ba9c6;font:bold 10px Tahoma}
-.blog-empty{border:1px dashed #9bb5cf;color:#34536d}
-.blog-empty strong{font:bold 18px Tahoma;color:#174a80}
-.app-footer{border-top:1px solid #b7c9d9;color:#667;font:9px Tahoma}
-.desktop-toast{background:#fff;border:1px solid #7899b8;box-shadow:2px 2px 4px #234;color:#173e66;font:11px Tahoma}
-.boot-screen{display:none!important}
-
 /* Windows XP Welcome / user logon screen */
 .login-screen{position:fixed;z-index:9999;inset:0;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;color:#fff;font-family:Tahoma,Verdana,Arial,sans-serif;
  background:radial-gradient(ellipse at 50% 46%,#3989d5 0%,#1556a8 48%,#082e70 100%)}
@@ -292,5 +179,8 @@ body{font-family:Tahoma,Verdana,Arial,sans-serif;color:#111}
  .login-divider{width:100%;height:1px}
  .login-user{margin:0 auto}
  .login-bottom{font-size:9px;padding:10px 4%;flex-direction:column;gap:4px}
- .desktop-widgets{width:min(205px,48vw)}
 }
+
+/* Keep the external profile shortcut aligned like the other desktop icons. */
+.desktop-icon[href*="github.com"]{text-decoration:none;line-height:1.2;gap:6px}
+.desktop-icon[href*="github.com"] .icon-art{flex:0 0 39px}
