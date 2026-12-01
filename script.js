@@ -112,10 +112,10 @@
   }
 
   const touchLike = window.matchMedia("(pointer: coarse)").matches;
-  $(".desktop-icon[data-app],.start-apps [data-app],.taskbar-shortcut[data-app]").forEach(el=>{
+  $$(".desktop-icon[data-app],.start-apps [data-app],.taskbar-shortcut[data-app]").forEach(el=>{
     if(el.classList.contains("desktop-icon")){
       el.addEventListener("click",()=>{
-        $(".desktop-icon").forEach(i=>i.classList.remove("selected"));
+        $$(".desktop-icon").forEach(i=>i.classList.remove("selected"));
         el.classList.add("selected");
         if(touchLike) openApp(el.dataset.app);
       });
