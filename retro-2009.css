@@ -145,3 +145,7 @@ button,a{font:inherit}button{color:inherit}
  .app-content h1{font-size:29px}.desktop-hint{max-width:calc(100% - 20px)}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Boot overlay failsafe: content remains reachable even if JavaScript fails. */
+.boot-screen{animation:boot-failsafe 0s linear 2.2s forwards}
+@keyframes boot-failsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
