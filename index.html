@@ -7,8 +7,8 @@
   <meta name="description" content="OokoukiBob — a personal webspace for software, science, music and ideas.">
   <title>OokoukiBob // personal webspace</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="retro-2009.css?v=ngd-restored-1">
-  <script defer src="script.js?v=ngd-restored-1"></script>
+  <link rel="stylesheet" href="retro-2009.css?v=desktop-spotlight-1">
+  <script defer src="script.js?v=desktop-spotlight-1"></script>
 </head>
 <body>
   <section class="login-screen" id="login-screen" aria-label="Windows logon">
@@ -59,6 +59,15 @@
           <div class="widget-foot">curiosity.exe is still running<span class="cursor">_</span></div>
         </section>
         <section class="widget quote-widget"><div class="quote-mark">“</div><p>Make something<br>interesting.</p><span>PERSONAL MOTTO / UNOFFICIAL</span></section>
+        <section class="widget spotlight-widget" aria-label="Featured project">
+          <div class="widget-heading"><span>PROJECT SPOTLIGHT</span><span class="spotlight-counter" id="spotlight-counter">01 / 05</span></div>
+          <div class="spotlight-type" id="spotlight-type">DESKTOP + EMBEDDED</div>
+          <h2 id="spotlight-title">TextDeck</h2>
+          <p id="spotlight-desc">A Windows text-input toolkit with virtual HID, SendInput and ESP32-S3 backends, plus a flexible input-mapping engine.</p>
+          <div class="spotlight-tags" id="spotlight-tags"><span>WINDOWS</span><span>EMBEDDED</span><span>C++</span></div>
+          <div class="spotlight-bottom"><a id="spotlight-link" href="https://github.com/ookoukibob/TextDeck" target="_blank" rel="noreferrer">OPEN PROJECT ↗</a><div class="spotlight-controls"><button type="button" id="spotlight-prev" aria-label="Previous project">‹</button><button type="button" id="spotlight-next" aria-label="Next project">›</button></div></div>
+          <div class="spotlight-progress"><i id="spotlight-progress"></i></div>
+        </section>
       </div>
       <div class="desktop-hint">DOUBLE-CLICK TO OPEN <span>✳</span> WELCOME TO MY LITTLE CORNER OF THE INTERNET</div>
       <div class="window-layer" id="window-layer" aria-live="polite"></div>
