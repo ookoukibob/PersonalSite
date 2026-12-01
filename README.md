@@ -20,7 +20,7 @@ The public site currently includes only:
 - The interests section.
 - The display name **OokoukiBob**.
 
-No legal name, school, location, email address, phone number, private repository, or personal photo is published. The X profile link is intentionally pending confirmation.
+No legal name, school, location, email address, phone number, private repository, or personal photo is published. The public X profile link is `https://x.com/OokoukiBob`.
 
 The site does not include analytics, tracking scripts, third-party embeds, or external font requests.
 
