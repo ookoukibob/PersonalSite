@@ -97,7 +97,7 @@
     form?.addEventListener("submit",e=>{
       e.preventDefault();const cmd=input.value.trim().toLowerCase();if(!cmd)return;
       const responses={
-        help:"help       list commands\nprojects   open Projects\nresearch   open Research\nnotes      open Notes\nmusic      open Music\nabout      open About\nblog       open Blog\nclear      clear terminal\nexit       close terminal\n github    open GitHub profile\n x         open X profile",
+        help:"help       list commands\nprojects   open Projects\nresearch   open Research\nnotes      open Notes\nmusic      open Music\nabout      open About\nblog       open Blog\nclear      clear terminal\nexit       close terminal\ngithub     open GitHub profile\n x         open X profile",
         projects:"Launching PROJECTS.EXE…",research:"Launching RESEARCH.EXE…",notes:"Launching NOTES.TXT…",music:"Launching MUSIC.PLAYER…",about:"Launching ABOUT.EXE…",blog:"Launching BLOG.EXE…",
         github:"Opening GitHub profile in a new tab…",x:"Opening X profile in a new tab…"
       };
@@ -111,11 +111,16 @@
     });
   }
 
-  $$(".desktop-icon[data-app],.start-apps [data-app],.taskbar-shortcut[data-app]").forEach(el=>{
+  const touchLike = window.matchMedia("(pointer: coarse)").matches;
+  $(".desktop-icon[data-app],.start-apps [data-app],.taskbar-shortcut[data-app]").forEach(el=>{
     if(el.classList.contains("desktop-icon")){
-      el.addEventListener("click",()=>{ $$(".desktop-icon").forEach(i=>i.classList.remove("selected"));el.classList.add("selected");});
-      el.addEventListener("dblclick",()=>openApp(el.dataset.app));
-      el.addEventListener("keydown",e=>{if(e.key==="Enter")openApp(el.dataset.app);});
+      el.addEventListener("click",()=>{
+        $(".desktop-icon").forEach(i=>i.classList.remove("selected"));
+        el.classList.add("selected");
+        if(touchLike) openApp(el.dataset.app);
+      });
+      if(!touchLike) el.addEventListener("dblclick",()=>openApp(el.dataset.app));
+      el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")openApp(el.dataset.app);});
       el.tabIndex=0;
     }else el.addEventListener("click",()=>openApp(el.dataset.app));
   });
