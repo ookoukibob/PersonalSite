@@ -8,6 +8,12 @@
   const startButton = $("#start-button");
   const contextMenu = $("#context-menu");
   const toast = $("#desktop-toast");
+  // Fail-safe: never leave the boot overlay blocking the desktop.
+  const bootScreen = $("#boot-screen");
+  if (bootScreen) window.setTimeout(() => {
+    bootScreen.classList.add("done");
+    window.setTimeout(() => bootScreen.remove(), 650);
+  }, 250);
   let zIndex = 20;
   let activeWindow = null;
   let toastTimer;
@@ -26,7 +32,7 @@
     music:{title:"MUSIC.PLAYER",icon:"♫",width:440,height:480,html:() => '<p class="app-kicker">04 / AUDIO PLAYER</p><h1>Music player</h1><div class="music-deck"><div class="music-disc"></div><div class="music-empty">NO TRACK LOADED</div><p style="text-align:center">The player interface is ready, but no audio has been published here.</p><div class="music-controls"><button type="button" disabled>PREV</button><button type="button" disabled>PLAY</button><button type="button" disabled>NEXT</button></div></div><p class="fine-print">No fake playback, autoplay or third-party music embed. A real player can be connected when there is an audio library to publish.</p>'},
     about:{title:"ABOUT.EXE",icon:"◎",width:570,height:490,html:() => '<p class="app-kicker">05 / README</p><h1>OokoukiBob<span class="accent">.</span></h1><p class="lead">Curiosity first. Make it tangible.</p><p>This desktop is a living index of projects, experiments and interests. A place to collect work, document what is being explored and leave room for whatever comes next.</p><h2>Interest inventory</h2><div class="app-grid"><div class="app-card"><h3>Computer science & engineering</h3><p>Software architecture, programming languages and embedded systems.</p></div><div class="app-card"><h3>Pharmacology & life science</h3><p>Neuropharmacology, molecular interactions and computational biology.</p></div><div class="app-card"><h3>Music & rhythm</h3><p>Woodwinds, drums, bass, unusual meters and sound.</p></div><div class="app-card"><h3>Philosophy & ideas</h3><p>Mind, knowledge, causality and how we make sense of the world.</p></div></div><div class="app-footer"><a href="https://github.com/ookoukibob" target="_blank" rel="noreferrer">GITHUB ↗</a>　·　<a href="https://x.com/OokoukiBob" target="_blank" rel="noreferrer">X ↗</a></div>'},
     blog:{title:"BLOG.EXE",icon:"▧",width:540,height:420,html:() => '<p class="app-kicker">06 / TRANSMISSIONS</p><h1>Blog archive</h1><div class="blog-empty"><strong>Nothing published. Yet.</strong>This corner is reserved for notes, write-ups and occasional transmissions.<p class="fine-print">NO POSTS IN THE ARCHIVE</p></div>'},
-    terminal:{title:"TERMINAL — COMMAND LINE",icon:">_",width:620,height:430,html:() => '<p class="app-kicker">07 / SYSTEM CONSOLE</p><div class="terminal-body"><div class="terminal-history" id="terminal-history">OOKOUKIBOB.EXE [Version 2026.12]\nA tiny shell for navigating this personal desktop.\nType <b>help</b> to see available commands.\n\n</div><form class="terminal-input-row" id="terminal-form"><label for="terminal-input">&gt;</label><input id="terminal-input" autocomplete="off" spellcheck="false" aria-label="Terminal command"><button type="submit">RUN</button></form></div>'}
+    terminal:{title:"TERMINAL — COMMAND LINE",icon:">_",width:620,height:430,html:() => '<p class="app-kicker">07 / SYSTEM CONSOLE</p><div class="terminal-body"><div class="terminal-history" id="terminal-history">OokoukiBob [Version 2026.12]\nA tiny shell for navigating this personal desktop.\nType <b>help</b> to see available commands.\n\n</div><form class="terminal-input-row" id="terminal-form"><label for="terminal-input">&gt;</label><input id="terminal-input" autocomplete="off" spellcheck="false" aria-label="Terminal command"><button type="submit">RUN</button></form></div>'}
   };
 
   function notify(message){
@@ -97,7 +103,7 @@
     form?.addEventListener("submit",e=>{
       e.preventDefault();const cmd=input.value.trim().toLowerCase();if(!cmd)return;
       const responses={
-        help:"help       list commands\nprojects   open Projects\nresearch   open Research\nnotes      open Notes\nmusic      open Music\nabout      open About\nblog       open Blog\nclear      clear terminal\nexit       close terminal\ngithub     open GitHub profile\n x         open X profile",
+        help:"help       list commands\nprojects   open Projects\nresearch   open Research\nnotes      open Notes\nmusic      open Music\nabout      open About\nblog       open Blog\nclear      clear terminal\nexit       close terminal\ngithub     open GitHub profile\nx          open X profile",
         projects:"Launching PROJECTS.EXE…",research:"Launching RESEARCH.EXE…",notes:"Launching NOTES.TXT…",music:"Launching MUSIC.PLAYER…",about:"Launching ABOUT.EXE…",blog:"Launching BLOG.EXE…",
         github:"Opening GitHub profile in a new tab…",x:"Opening X profile in a new tab…"
       };
@@ -156,6 +162,5 @@
   updateClock();setInterval(updateClock,1000);
   const statuses=["SOFTWARE / SCIENCE","MUSIC / RHYTHM","STRANGE QUESTIONS","MAKING SMALL TOOLS"];
   let statusIndex=0;setInterval(()=>{$("#status-rotation").textContent=statuses[++statusIndex%statuses.length];},4800);
-  $("#boot-screen").classList.add("done");setTimeout(()=>$("#boot-screen")?.remove(),650);
-  setTimeout(()=>notify("Welcome to OokoukiBob.exe — double-click an icon to begin."),850);
+  setTimeout(()=>notify("Welcome to OokoukiBob — double-click an icon to begin."),850);
 })();
