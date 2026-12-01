@@ -314,3 +314,64 @@ body{font-family:var(--sans);font-size:13px}
  .desktop-shell:after{border-radius:0;opacity:.25}
  .login-screen:after{box-shadow:inset 0 0 45px #020108bb,inset 0 0 14px #ff83c51c}
 }
+
+
+/* CRT glass refinement: slow phosphor drift + a much stronger convex-glass lens. */
+@keyframes crt-scan-drift{
+  from{background-position:0 0,0 0,0 0,0 0}
+  to{background-position:0 8px,0 -4px,0 0,0 0}
+}
+.desktop-shell:before{
+  content:"";position:absolute;inset:0;z-index:79;pointer-events:none;
+  border-radius:3.2% / 2.6%;
+  background:
+    radial-gradient(ellipse 58% 68% at 50% 48%,#fff0 48%,#f8b9e50a 73%,#03020b55 100%),
+    radial-gradient(ellipse 105% 95% at 50% 48%,transparent 57%,#03020bbd 100%),
+    radial-gradient(ellipse 82% 24% at 50% -3%,#ffffff18 0%,#ffffff08 36%,transparent 78%),
+    radial-gradient(ellipse 34% 12% at 50% 102%,#ffb6e50c 0%,transparent 100%);
+  box-shadow:
+    inset 0 0 0 1px #ffffff18,
+    inset 0 0 18px 5px #02010899,
+    inset 0 0 75px 22px #020108a8,
+    inset 0 16px 24px -18px #ffffff55,
+    inset 0 -18px 28px -20px #ff8acb55;
+}
+.desktop-shell:after{
+  opacity:.34;
+  border-radius:3.2% / 2.6%;
+  background:
+    repeating-linear-gradient(to bottom,transparent 0 2px,#02010888 3px 4px),
+    repeating-linear-gradient(to bottom,#ffffff0c 0 1px,transparent 1px 4px),
+    radial-gradient(ellipse 76% 74% at 50% 47%,transparent 46%,#03020a55 100%),
+    linear-gradient(112deg,transparent 0 37%,#ffffff08 48%,transparent 60%);
+  box-shadow:inset 0 0 95px #020108dd,inset 0 0 26px #ff83c528;
+  animation:crt-scan-drift 12s linear infinite;
+}
+.login-screen:before{
+  opacity:.38;
+  background:
+    repeating-linear-gradient(to bottom,transparent 0 2px,#02010888 3px 4px),
+    repeating-linear-gradient(to bottom,#ffffff0c 0 1px,transparent 1px 4px),
+    radial-gradient(ellipse 76% 70% at 50% 45%,transparent 47%,#03020a88 100%),
+    linear-gradient(112deg,transparent 0 37%,#ffffff0a 48%,transparent 60%);
+  animation:crt-scan-drift 12s linear infinite;
+}
+.login-screen:after{
+  border-radius:3.2% / 2.6%;
+  box-shadow:
+    inset 0 0 0 1px #ffffff20,
+    inset 0 0 20px 5px #020108bb,
+    inset 0 0 95px 24px #020108cc,
+    inset 0 18px 28px -18px #ffffff55,
+    inset 0 -20px 30px -20px #ff8acb66;
+  background:
+    radial-gradient(ellipse 58% 68% at 50% 46%,transparent 46%,#f8b9e50c 73%,#03020b77 100%),
+    radial-gradient(ellipse 105% 95% at 50% 48%,transparent 56%,#03020bcc 100%),
+    radial-gradient(ellipse 82% 24% at 50% -3%,#ffffff1b 0%,#ffffff08 38%,transparent 78%);
+}
+@media(max-width:760px){
+  .desktop-shell:before,.desktop-shell:after,.login-screen:after{border-radius:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .desktop-shell:after,.login-screen:before{animation:none;background-position:0 0}
+}
