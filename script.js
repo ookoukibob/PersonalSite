@@ -160,8 +160,8 @@
     $("#spotlight-desc").textContent=p.desc;
     $("#spotlight-tags").replaceChildren(...p.tags.map(tag=>{const el=document.createElement("span");el.textContent=tag;return el;}));
     $("#spotlight-link").href=p.url;
-    const bar=$("#spotlight-progress");bar.firstElementChild.classList.remove("running");
-    void bar.offsetWidth;bar.firstElementChild.classList.add("running");
+    const bar=$("#spotlight-progress");
+    if(bar){bar.classList.remove("running");void bar.offsetWidth;bar.classList.add("running");}
   }
   function stopSpotlight(){clearInterval(spotlightTimer);spotlightTimer=null;}
   function startSpotlight(){stopSpotlight();if(!spotlightWidget)return;renderSpotlight(spotlightIndex);spotlightTimer=setInterval(()=>renderSpotlight(spotlightIndex+1),7000);}
