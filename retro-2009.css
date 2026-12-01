@@ -282,3 +282,35 @@ body{font-family:var(--sans);font-size:13px}
  .app-window{left:160px;top:12px;width:calc(100% - 420px);max-width:calc(100% - 420px);height:calc(100% - 24px);transform:none}
 }
 @media(max-width:760px){.app-window{left:8px!important;top:8px!important;width:calc(100% - 16px)!important;max-width:none!important;height:calc(100% - 16px)!important;transform:none!important}}
+
+/* CRT glass pass: stronger phosphor scanlines, curved-glass lighting and edge falloff. */
+.desktop-shell{isolation:isolate;background-color:#090711;background-image:
+ radial-gradient(ellipse 76% 68% at 50% 44%,#49204f 0%,#251432 57%,#0b101d 100%),
+ radial-gradient(ellipse at 50% 8%,#ffb6e51a 0%,transparent 52%),
+ linear-gradient(135deg,#100b1a,#1c1027 48%,#081b2b)}
+.desktop-shell:after{
+ opacity:.30;
+ border-radius:2.5% / 2%;
+ background:
+ repeating-linear-gradient(to bottom,transparent 0 2px,#02010866 3px 4px),
+ repeating-linear-gradient(to bottom,#ffffff09 0 1px,transparent 1px 4px),
+ radial-gradient(ellipse 72% 70% at 50% 46%,transparent 54%,#03020a44 100%),
+ radial-gradient(ellipse at 50% 42%,#ffb5e40b 0%,transparent 68%);
+ box-shadow:inset 0 0 80px #020108cc,inset 0 0 22px #ff83c51c,inset 0 3px 12px #ffffff0c;
+}
+.login-screen{isolation:isolate;background:
+ radial-gradient(ellipse 80% 75% at 50% 45%,#65205b 0%,#2b123b 54%,#090713 100%),
+ #10091c}
+.login-screen:before{opacity:.34;background:
+ repeating-linear-gradient(to bottom,transparent 0 2px,#02010870 3px 4px),
+ repeating-linear-gradient(to bottom,#ffffff0a 0 1px,transparent 1px 4px),
+ radial-gradient(ellipse 76% 70% at 50% 45%,transparent 52%,#03020a66 100%),
+ radial-gradient(ellipse at 50% 35%,#ffb5e414 0%,transparent 70%)}
+.login-screen:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ box-shadow:inset 0 0 90px #020108cc,inset 0 0 24px #ff83c522;
+ background:radial-gradient(ellipse 78% 72% at 50% 45%,transparent 48%,#05020b66 100%)}
+.login-top,.login-center,.login-bottom{z-index:1}
+@media(max-width:760px){
+ .desktop-shell:after{border-radius:0;opacity:.25}
+ .login-screen:after{box-shadow:inset 0 0 45px #020108bb,inset 0 0 14px #ff83c51c}
+}
