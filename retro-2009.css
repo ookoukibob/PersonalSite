@@ -274,3 +274,11 @@ body{font-family:var(--sans);font-size:13px}
  .widget{padding:8px}.widget-clock{font-size:38px}.spotlight-widget{min-height:0}
  .login-build{display:none}.login-welcome h1{font-size:37px}
 }
+
+/* Keep desktop apps in the clear workspace between shortcuts and widgets. */
+.app-window{left:calc(50% - 140px);width:min(660px,calc(100% - 450px));max-width:calc(100% - 450px)}
+.window-control.close{order:1}.window-control.minimize{order:2}.window-control.maximize{order:3}
+@media(min-width:761px) and (max-width:1100px){
+ .app-window{left:160px;top:12px;width:calc(100% - 420px);max-width:calc(100% - 420px);height:calc(100% - 24px);transform:none}
+}
+@media(max-width:760px){.app-window{left:8px!important;top:8px!important;width:calc(100% - 16px)!important;max-width:none!important;height:calc(100% - 16px)!important;transform:none!important}}
