@@ -415,42 +415,88 @@
     rect(ctx,p.x-16,p.y+9,32,6,"#241a2e");rect(ctx,p.x-12,p.y+11,24,2,visited.has(index)?"#58e8df":"#d88ab6");
     if(active){ctx.font="7px monospace";ctx.textAlign="center";ctx.fillStyle="#8ff4e9";ctx.fillText("!",p.x,p.y-38);ctx.textAlign="left";}
   }
-  function drawMurasame(ctx,x,y,dir,step,moving=false){
-    // Murasame: long green hair, vivid red hair ornament and a red-and-white shrine maiden outfit.
-    const px=2,py=2;ctx.save();ctx.translate(Math.round(x-18),Math.round(y-40));
-    const R=(a,b,w,h,col)=>rect(ctx,a*px,b*py,w*px,h*py,col);
-    const hair="#58b878",hairLight="#a3e6a9",hairMid="#388d62",hairDark="#205b49";
-    const white="#f8f1e5",whiteShade="#c9c7bd",red="#b82e4d",redLight="#ed6274",skin="#f3c6ad",skinShade="#d99583",dark="#34283b",gold="#f0c86c";
+  function drawAvatar(ctx,x,y,dir,step,moving=false){
+    // OokoukiBob's desktop avatar: a pixel-art interpretation of Murasame's signature design.
+    // Mint twin tails, violet butterfly ornament, dark layered kimono, vermilion lining and gold obi.
+    const px=2;ctx.save();ctx.translate(Math.round(x-22),Math.round(y-50));
+    const R=(a,b,w,h,col)=>rect(ctx,a*px,b*px,w*px,h*px,col);
+    const hair="#cde9ae",hairLight="#eff6c8",hairMid="#9acb8d",hairDark="#679b70";
+    const violet="#a84e91",violetDark="#542c67",ribbon="#b84c8b";
+    const skin="#f4d1c0",skinShade="#dba494",eye="#b83f80";
+    const robe="#30283f",robeMid="#49334f",robeLight="#66506b",red="#a92f4c",redLight="#d85b69";
+    const white="#f4eee8",whiteShade="#c9c2c8",gold="#e8bd60",goldLight="#ffe09a";
     const lift=moving&&step%2?1:0;
-    // Long green hair silhouette and flowing side locks.
-    R(4,4,10,12,hairDark);R(3,6,3,10,hairMid);R(12,6,3,10,hairMid);
-    R(4,3,10,10,hair);R(3,9,2,6,hair);R(13,9,2,6,hair);
-    R(5,4,2,8,hairLight);R(10,4,2,7,hairLight);
-    R(4,14,2,3,hairDark);R(13,14,2,3,hairDark);
-    // Large vermilion ribbon, clearly visible above the fringe.
-    R(3,1,4,2,red);R(2,2,3,2,redLight);R(6,2,3,2,red);R(5,1,2,2,gold);
-    R(3,3,3,1,redLight);R(7,3,2,1,redLight);
-    // Face, green fringe and warm red eyes.
-    R(5,5,8,5,skin);R(5,5,8,2,hair);R(4,6,2,4,hairMid);R(12,6,2,4,hair);
-    R(6,7,1,1,"#9d344e");R(10,7,1,1,"#9d344e");R(7,9,3,1,skinShade);
-    // White sleeves with red cuffs and a red shrine-maiden hakama.
-    R(2,10,4,4,white);R(12,10,4,4,white);R(1,12,4,2,red);R(13,12,4,2,red);
-    R(5,10,8,3,white);R(5,12,8,1,gold);R(4,13,10,4,red);
-    R(5,14,3,3,redLight);R(10,14,3,3,"#81233e");
-    R(8,12,2,2,gold);
-    // Shoes and subtle step animation.
-    R(5,17-lift,3,2,dark);R(10,17-(moving?1-lift:0),3,2,dark);
-    R(5,19-lift,3,1,red);R(10,19-(moving?1-lift:0),3,1,red);
-    // Directional face/hair silhouette adjustments.
-    if(dir==="up"){R(5,6,8,4,hairMid);R(6,9,6,2,hairDark);}
-    else if(dir==="left"){R(4,7,3,3,hairMid);R(11,8,1,1,"#9d344e");}
-    else if(dir==="right"){R(11,7,3,3,hairMid);R(6,8,1,1,"#9d344e");}
+
+    // Long pale-mint hair silhouette with two high side tails and fine trailing locks.
+    R(5,1,12,4,hairDark);R(4,2,14,6,hairMid);R(3,5,16,7,hairDark);
+    R(4,4,14,8,hair);R(5,3,12,7,hairLight);
+    R(2,7,4,11,hairMid);R(16,7,4,11,hairMid);
+    R(3,9,3,10,hair);R(16,9,3,10,hair);
+    R(4,14,2,8,hairDark);R(6,15,2,8,hairMid);
+    R(16,14,2,8,hairDark);R(14,15,2,8,hairMid);
+    R(5,19,2,4,hair);R(15,19,2,4,hair);
+    R(8,18,6,5,hairDark);R(9,18,4,4,hairMid);
+
+    // High twin-tail ties and long plum ribbons, not a single red shrine-maiden bow.
+    R(2,5,4,2,violetDark);R(1,4,3,2,violet);R(4,4,3,2,violet);
+    R(16,5,4,2,violetDark);R(15,4,3,2,violet);R(18,4,3,2,violet);
+    R(2,7,1,10,ribbon);R(1,16,1,5,violet);
+    R(19,7,1,10,ribbon);R(20,16,1,5,violet);
+
+    // Butterfly hairpin on the viewer's right, with a dark violet body and four wings.
+    R(15,1,2,1,violetDark);R(14,2,2,2,violet);R(16,2,2,2,violet);
+    R(14,4,2,1,violetDark);R(17,4,2,1,violetDark);R(16,3,1,2,gold);
+
+    // Face and the characteristic soft mint fringe.
+    R(7,5,8,7,skin);R(6,6,2,5,skinShade);R(14,6,2,5,skinShade);
+    R(7,4,8,3,hair);R(6,5,3,3,hairMid);R(13,5,3,3,hairMid);
+    R(7,7,2,1,hairLight);R(10,6,2,2,hairLight);R(13,7,2,1,hairLight);
+    R(8,9,1,1,eye);R(13,9,1,1,eye);R(9,11,4,1,skinShade);
+    R(7,12,8,1,hairDark);
+
+    // Off-shoulder white collar and crossed dark kimono lapels.
+    R(6,12,10,2,white);R(5,13,12,2,whiteShade);
+    R(8,12,3,5,robeLight);R(11,12,3,5,robe);
+    R(7,13,3,5,robe);R(12,13,3,5,robeMid);
+    R(8,14,6,2,red);R(9,14,4,1,redLight);
+
+    // Oversized dark sleeves, with visible red patterned lining peeking from behind.
+    R(2,14,5,2,red);R(1,16,5,5,redLight);R(2,18,4,3,red);
+    R(15,14,5,2,red);R(16,16,5,5,redLight);R(16,18,4,3,red);
+    R(1,13,6,2,robeDark);R(1,15,6,5,robe);
+    R(15,13,6,2,robeDark);R(15,15,6,5,robe);
+    R(2,17,4,2,robeMid);R(16,17,4,2,robeMid);
+    R(3,20,3,2,red);R(16,20,3,2,red);
+
+    // Ornate vermilion obi with a braided gold knot and short dark-purple hakama.
+    R(6,16,10,2,red);R(6,17,10,2,gold);R(7,17,8,1,goldLight);
+    R(10,16,3,3,gold);R(11,17,1,2,goldLight);
+    R(7,19,8,4,robeMid);R(8,20,6,3,robe);
+    R(6,21,10,1,red);
+
+    // Legs and traditional dark lace-up sandals.
+    R(8,23-lift,2,2,skin);R(12,23-(moving?1-lift:0),2,2,skin);
+    R(7,24-lift,4,1,violetDark);R(11,24-(moving?1-lift:0),4,1,violetDark);
+    R(8,23-lift,1,2,white);R(13,23-(moving?1-lift:0),1,2,white);
+
+    // Rear-facing view: long mint hair and ribbon tails remain the strongest silhouette cues.
+    if(dir==="up"){
+      R(6,5,10,7,hairMid);R(7,6,8,6,hair);R(8,5,6,2,hairLight);
+      R(7,11,8,8,hair);R(8,13,6,7,hairMid);
+      R(8,12,6,5,robeDark);
+    }else if(dir==="left"){
+      R(6,8,4,2,hairMid);R(7,9,1,1,eye);
+      R(5,6,3,5,hair);R(13,6,4,10,hairMid);
+    }else if(dir==="right"){
+      R(12,8,4,2,hairMid);R(14,9,1,1,eye);
+      R(14,6,3,5,hair);R(5,6,4,10,hairMid);
+    }
     ctx.restore();
   }
   function drawHud(ctx){
     rect(ctx,8,8,208,31,"#17101fdc");rect(ctx,8,8,208,2,"#df8bb9");rect(ctx,8,37,208,2,"#6e477a");
     const zh=language()==="zh";
-    ctx.font="8px monospace";ctx.fillStyle="#8cf3e8";ctx.fillText(zh?"村雨 // 物品档案馆":"MURASAME // OBJECT ARCHIVE",16,21);ctx.fillStyle="#f2dced";ctx.fillText(zh?"WASD / 方向键 移动   E 查看":"WASD / ARROWS  MOVE   E  INSPECT",16,32);
+    ctx.font="8px monospace";ctx.fillStyle="#8cf3e8";ctx.fillText(zh?"OokoukiBob // 个人桌面":"OOKOUKIBOB // PERSONAL DESKTOP",16,21);ctx.fillStyle="#f2dced";ctx.fillText(zh?"WASD / 方向键 移动   E 查看":"WASD / ARROWS  MOVE   E  INSPECT",16,32);
     rect(ctx,516,8,116,25,"#17101fdc");ctx.fillStyle="#f1c9df";ctx.fillText((zh?"已发现  ":"DISCOVERED  ")+visited.size+" / "+catalog.length,524,24);
     const screenX=player.x-player.y;const wing=screenX<1?(zh?"音乐展区":"MUSIC WING"):screenX>5?(zh?"科技展区":"TECH WING"):(zh?"创客工坊":"MAKER LAB");rect(ctx,516,39,116,17,"#17101fdc");ctx.fillStyle="#8ff4e9";ctx.font="7px monospace";ctx.fillText(wing,524,50);
     if(nearby>=0){const item=catalog[nearby];rect(ctx,174,350,292,38,"#17101fee");rect(ctx,174,350,292,2,"#58e8df");ctx.fillStyle="#fff0f8";ctx.font="bold 10px monospace";ctx.textAlign="center";ctx.fillText("["+item.short+"]  "+local(item.name),320,366);ctx.fillStyle="#58e8df";ctx.font="9px monospace";ctx.fillText(zh?"按 E / 空格键 检视":"PRESS  E  /  SPACE  TO INSPECT",320,380);ctx.textAlign="left";}
@@ -514,7 +560,7 @@
       else{
         const p=project(player.x,player.y);
         diamond(c,p.x,p.y+1,10,5,"#17101b");
-        drawMurasame(c,p.x,p.y,player.dir,player.step,player.moving);
+        drawAvatar(c,p.x,p.y,player.dir,player.step,player.moving);
       }
     }
     drawAtmosphere(c,time);
