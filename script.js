@@ -72,21 +72,15 @@
     localStorage.setItem("ookouki-language",currentLanguage);
     document.documentElement.lang=currentLanguage==="zh"?"zh-CN":"en";
     const toggle=$("#language-toggle");
-    if(toggle){toggle.textContent=currentLanguage==="zh"?"语言: 中文":"LANG: EN";toggle.title=currentLanguage==="zh"?"Switch to English":"Switch to Chinese";toggle.setAttribute("aria-label",toggle.title);}
-    if(currentLanguage==="en"){
-      location.reload();
-      return;
-    }
-    localizeTree(document.body);
-    updateClock();
-    const status=$("#status-rotation");
-    if(status)status.textContent="软件 / 科学";
+    if(toggle){toggle.textContent=currentLanguage==="zh"?"中":"ENG";toggle.title=currentLanguage==="zh"?"Switch to English":"Switch to Chinese";toggle.setAttribute("aria-label",toggle.title);}
+    location.reload();
+    return;
   }
   $("#language-toggle")?.addEventListener("click",()=>setLanguage(currentLanguage==="en"?"zh":"en"));
   if(currentLanguage==="zh"){
     document.documentElement.lang="zh-CN";
     const toggle=$("#language-toggle");
-    if(toggle){toggle.textContent="语言: 中文";toggle.title="Switch to English";toggle.setAttribute("aria-label",toggle.title);}
+    if(toggle){toggle.textContent="中";toggle.title="Switch to English";toggle.setAttribute("aria-label",toggle.title);}
     localizeTree(document.body);
   }
 
@@ -156,7 +150,7 @@
     });
     const stop=()=>drag=null;
     bar.addEventListener("pointerup",stop);bar.addEventListener("pointercancel",stop);
-    bar.addEventListener("dblclick",()=>toggleMaximize(win));
+    bar.addEventListener("dblclick",e=>{if(e.target.closest(".window-control"))return;toggleMaximize(win);});
   }
   function toggleMaximize(win){
     win.classList.toggle("maximized");
@@ -185,6 +179,7 @@
     const task=document.createElement("button");task.className="task-app";task.dataset.window=id;task.innerHTML='<i>'+app.icon+'</i><span>'+app.title.replace(".EXE","").replace(" — COMMAND LINE","")+'</span>';task.title="Minimize / restore "+app.title;taskApps.append(task);
     localizeTree(task);
     task.addEventListener("click",()=>{if(win.classList.contains("minimized")){win.classList.remove("minimized");focusWindow(win);}else if(activeWindow===win){minimizeWindow(win);}else focusWindow(win);});
+    win.querySelectorAll(".window-control").forEach(button=>button.addEventListener("click",event=>event.stopPropagation()));
     $(".close",win).addEventListener("click",()=>closeWindow(win));
     $(".minimize",win).addEventListener("click",()=>minimizeWindow(win));
     $(".maximize",win).addEventListener("click",()=>toggleMaximize(win));
