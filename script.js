@@ -119,6 +119,7 @@
         <div class="browser-status"><span><i></i> DOCUMENT READY</span><span>ARCHIVED SOURCE / KrvyFT/archived-dosewiki</span></div>
       </div>`},
     terminal:{title:"TERMINAL — COMMAND LINE",icon:">_",width:620,height:430,html:() => '<p class="app-kicker">07 / SYSTEM CONSOLE</p><div class="terminal-body"><div class="terminal-history" id="terminal-history">OokoukiBob [Version 2026.12]\nA tiny shell for navigating this personal desktop.\nType <b>help</b> to see available commands.\n\n</div><form class="terminal-input-row" id="terminal-form"><label for="terminal-input">&gt;</label><input id="terminal-input" autocomplete="off" spellcheck="false" aria-label="Terminal command"><button type="submit">RUN</button></form></div>'}
+    collection:{title:"MURASAME'S OBJECT ARCHIVE",icon:"▦",width:1100,height:780,html:() => '<div class="collection-game-app"><div class="collection-rpg-stage"><canvas class="collection-game-canvas" width="640" height="400" tabindex="0" aria-label="Pixel RPG exhibition hall. Use WASD or arrow keys to move, E to inspect exhibits."></canvas><div class="collection-mobile-pad"><button data-move="up" type="button">▲</button><div><button data-move="left" type="button">◀</button><button data-move="down" type="button">▼</button><button data-move="right" type="button">▶</button></div><button class="collection-mobile-inspect" type="button" aria-label="Inspect nearby exhibit">E / INSPECT</button></div><div class="collection-rpg-caption">OBJECT ARCHIVE · EXPLORE THE HALL AND APPROACH A DISPLAY</div></div><div class="collection-footer">6 EXHIBITS · WASD / ARROWS TO MOVE · E / SPACE TO INSPECT · ESC TO CLOSE DETAILS</div></div>'}
   };
 
   function notify(message){
@@ -159,7 +160,7 @@
   }
   function closeWindow(win){
     if(!win)return;
-    const id=win.dataset.window;win.remove();
+    const id=win.dataset.window;window.unmountCollectionGame?.(win);win.remove();
     const task=$('[data-window="'+id+'"]',taskApps);task?.remove();
     if(activeWindow===win)activeWindow=$$(".app-window").at(-1)||null;
     if(activeWindow)focusWindow(activeWindow);
@@ -188,6 +189,7 @@
     if(id==="terminal")setupTerminal(win);
     if(id==="psydrugs")setupArchiveBrowser(win);
     if(id==="music")setupSatiePlayer(win);
+    if(id==="collection")window.mountCollectionGame?.(win);
   }
   function setupArchiveBrowser(win){
     const frame=$("#psydrugs-frame",win);
