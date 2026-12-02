@@ -130,12 +130,12 @@
     const nutY=2.49,scaleLength=1.88;
     for(let fret=1;fret<=21;fret++){
       const y=nutY-scaleLength*(1-Math.pow(2,-fret/12));
-      const width=.17-(y-scaleStart)*.006;
+      const width=.17-(nutY-y)*.006;
       box(g,0,y,.119,width,.009,.012,0xc7cdd2,{metalness:.88,roughness:.22});
     }
     const markers=[3,5,7,9,12,15,17,19,21];
     for(const fret of markers){
-      const y=scaleStart+scaleLength*(1-Math.pow(2,-fret/12));
+      const y=nutY-scaleLength*(1-Math.pow(2,-fret/12));
       if(fret===12){
         cylinder(g,-.035,y,.119,.012,.008,0xe5e0d5,"z",16);
         cylinder(g,.035,y,.119,.012,.008,0xe5e0d5,"z",16);
@@ -230,11 +230,11 @@
     const nutY=2.54,fretLength=1.90;
     for(let fret=1;fret<=24;fret++){
       const y=nutY-fretLength*(1-Math.pow(2,-fret/12));
-      const w=.17-(y-fretStart)*.006;
+      const w=.17-(nutY-y)*.006;
       box(g,0,y,.12,w,.009,.012,0xbcc4cb,{metalness:.88,roughness:.22});
     }
     for(const fret of [3,5,7,9,12,15,17,19,21,24]){
-      const y=fretStart+fretLength*(1-Math.pow(2,-fret/12));
+      const y=nutY-fretLength*(1-Math.pow(2,-fret/12));
       if(fret===12){cylinder(g,-.03,y,.12,.012,.008,0xd9dce0,"z",16);cylinder(g,.03,y,.12,.012,.008,0xd9dce0,"z",16);}
       else cylinder(g,0,y,.12,.013,.008,0xd9dce0,"z",16);
     }
