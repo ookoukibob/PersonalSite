@@ -59,7 +59,7 @@
       const raw=originalText.get(node),trimmed=raw.trim();
       if(translations[trimmed])node.nodeValue=raw.replace(trimmed,translations[trimmed]);
     }
-    $("[title],[aria-label]",root).forEach(el=>{
+    $$("[title],[aria-label]",root).forEach(el=>{
       for(const attr of ["title","aria-label"]){
         const value=el.getAttribute(attr);
         if(value&&translations[value])el.setAttribute(attr,translations[value]);
