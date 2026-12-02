@@ -405,11 +405,11 @@ body{font-family:var(--sans);font-size:13px}
 
 /* Satie Gymnopédies — built-in audio library */
 .satie-deck{padding:17px;background:linear-gradient(150deg,#1b1027,#100d1b 72%);border:1px solid #a94b8e;box-shadow:inset 0 0 28px #f56bb20c,3px 3px 0 #08050d}
-.satie-art{position:relative;display:grid;place-items:center;min-height:145px;overflow:hidden;background:linear-gradient(135deg,#d8cbb2,#a99a83 48%,#665b5a);color:#241b27;border:1px solid #e8d9c0;box-shadow:0 4px 15px #0008}
-.satie-art:before,.satie-art:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #40333b55;border-radius:50%;transform:rotate(-24deg)}
-.satie-art:after{width:130px;height:130px}
-.satie-art>span{font:italic 92px Georgia,serif;line-height:1;color:#493647;text-shadow:2px 2px #e8d9c0;z-index:1}
-.satie-art small{position:absolute;right:12px;bottom:10px;text-align:right;font:10px/1.35 "VT323",monospace;letter-spacing:.14em;color:#342936}
+
+
+
+
+
 .satie-track-meta{display:flex;flex-direction:column;gap:3px;margin:15px 0 12px}
 .satie-now{font:11px "VT323",monospace;letter-spacing:.15em;color:#58f5ee}
 .satie-track-meta strong{font:19px "Pixelify Sans",sans-serif;color:#fff}
@@ -428,12 +428,21 @@ body{font-family:var(--sans);font-size:13px}
 .satie-playlist button>small{font:11px "VT323",monospace;color:#a98ba9}
 .satie-playlist button.active{background:#32172f;border-color:#ff72b7;box-shadow:inset 3px 0 #ff72b7}
 .satie-playlist button:hover{border-color:#58f5ee}
-@media(max-width:760px){.satie-deck{padding:12px}.satie-art{min-height:115px}}
+@media(max-width:760px){.satie-deck{padding:12px}}
 
 
-/* Archival cover: preserve the complete 1888 first-edition title page */
-.satie-art{position:relative;display:flex;align-items:center;justify-content:center;height:280px;min-height:280px;overflow:hidden;background:#e7dcc6;border:1px solid #e4d6bc;box-shadow:0 4px 15px #0008}
-.satie-art>img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:sepia(.08) contrast(.98)}
-.satie-art:before,.satie-art:after{content:none}
-.satie-art>span{display:none}
-@media(max-width:760px){.satie-art{height:245px;min-height:245px}}
+
+
+/* Satie vinyl — spins only while playback is active */
+.satie-art{position:relative;display:grid;place-items:center;height:226px;min-height:226px;overflow:hidden;background:radial-gradient(ellipse at center,#302039 0%,#171020 58%,#100c18 100%);border:1px solid #553653;box-shadow:inset 0 0 32px #0008}
+.satie-record{position:relative;width:196px;height:196px;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle at center,#29252d 0 1px,#111016 2px 4px,#24212a 5px 6px,#0d0c12 7px 9px);border:1px solid #514451;box-shadow:0 8px 20px #0009,0 0 0 5px #0c0a10,0 0 0 6px #5c4b5e}
+.satie-record:before{content:"";position:absolute;inset:12px;border-radius:50%;border:1px solid #ffffff12;box-shadow:inset 0 0 0 1px #0008}
+.satie-record-label{position:relative;width:76px;height:76px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;color:#291c2c;background:radial-gradient(circle at 35% 28%,#f0d9c7,#bd8fa9 72%,#8c5c82);border:3px double #55344f;box-shadow:0 0 0 1px #e9c9dd}
+.satie-record-label:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#17121c;border:1px solid #e5cadb}
+.satie-record-label span{font:9px "VT323",monospace;letter-spacing:.14em}
+.satie-record-label b{font:10px Georgia,serif;letter-spacing:.06em}
+.satie-record-label small{font:7px "VT323",monospace;letter-spacing:.08em}
+.satie-deck.is-playing .satie-record{animation:satie-vinyl-spin 3.2s linear infinite}
+@keyframes satie-vinyl-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.satie-deck.is-playing .satie-record{animation:none}}
+@media(max-width:760px){.satie-art{height:210px;min-height:210px}.satie-record{width:178px;height:178px}}
