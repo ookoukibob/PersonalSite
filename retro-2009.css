@@ -668,3 +668,52 @@ body:before,body:after{content:none!important;display:none!important}
 @media(max-height:560px) and (min-width:761px){
   .desktop-shell,.login-screen{inset:8px 16px}
 }
+
+
+/* Keep the right-hand widget stack inside the CRT's visible area. */
+.desktop-widgets{
+  top:14px;
+  bottom:64px;
+  max-height:none;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:none;
+  gap:8px;
+  align-content:start;
+}
+.desktop-widgets::-webkit-scrollbar{display:none}
+.desktop-widgets>.widget{min-width:0;padding:11px}
+.desktop-widgets .widget-clock{font-size:40px;margin-top:7px}
+.desktop-widgets .widget-divider{margin:8px 0}
+.desktop-widgets .widget-row{margin:6px 0}
+.desktop-widgets .widget-foot{margin-top:8px;padding-top:7px}
+.desktop-widgets .activity-grid{gap:6px;margin-top:8px}
+.desktop-widgets .activity-metric,
+.desktop-widgets .activity-memory{padding:6px}
+.desktop-widgets .activity-metric>b{font-size:14px}
+.desktop-widgets .activity-memory{margin-top:7px}
+.desktop-widgets .activity-foot{margin-top:7px}
+.desktop-widgets .spotlight-widget{min-height:0}
+.desktop-widgets .spotlight-type{margin-top:7px}
+.desktop-widgets .spotlight-widget h2{font-size:17px;margin:4px 0 5px}
+.desktop-widgets .spotlight-widget p{min-height:0;font-size:11px;line-height:1.4}
+.desktop-widgets .spotlight-tags{margin:6px 0;gap:3px}
+.desktop-widgets .spotlight-tags span{font-size:9px;padding:2px 4px}
+.desktop-widgets .spotlight-bottom{margin-top:5px}
+.desktop-widgets .spotlight-bottom>a{font-size:10px}
+.desktop-widgets .spotlight-progress{margin-top:6px}
+@media(max-width:760px){
+  .desktop-widgets{top:8px;bottom:58px;gap:6px}
+  .desktop-widgets>.widget{padding:8px}
+  .desktop-widgets .widget-clock{font-size:34px}
+  .desktop-widgets .spotlight-widget h2{font-size:14px}
+  .desktop-widgets .spotlight-widget p{font-size:10px}
+}
+@media(max-height:700px) and (min-width:761px){
+  .desktop-widgets{gap:5px}
+  .desktop-widgets>.widget{padding:7px}
+  .desktop-widgets .widget-clock{font-size:32px;margin-top:4px}
+  .desktop-widgets .widget-row{margin:4px 0}
+  .desktop-widgets .widget-foot{margin-top:5px;padding-top:5px}
+  .desktop-widgets .spotlight-tags{margin:4px 0}
+}
