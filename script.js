@@ -15,7 +15,7 @@
     "Choose your identity to enter the desktop.":"选择身份以进入桌面。","ONLINE // LOCAL USER":"在线 // 本地用户",
     "DON’T FORGET TO SAVE YOUR SANITY.":"别忘了保存你的理智。","© OOKOUKIBOB / NO FUTURE IS LOADING":"© OOKOUKIBOB / 未来仍未加载",
     "PERSONAL WEBSPACE ":"个人网络空间 ","EST. 2009":"始于 2009","ALL SYSTEMS UNFINISHED":"所有系统尚未完成",
-    "Projects":"项目","Research":"研究","Notes.txt":"笔记.txt","Music":"音乐","About":"关于","Blog":"博客","Terminal":"终端","GitHub":"GitHub","Whispr":"Whispr","X":"X","Browser":"浏览器",
+    "PROJECTS.EXE":"项目.EXE","RESEARCH.EXE":"研究.EXE","NOTES.TXT — TEXT EDITOR":"笔记.TXT — 文本编辑器","MUSIC.PLAYER":"音乐播放器","ABOUT.EXE":"关于.EXE","BLOG.EXE":"博客.EXE","TERMINAL — COMMAND LINE":"终端 — 命令行","Projects":"项目","Research":"研究","Notes.txt":"笔记.txt","Music":"音乐","About":"关于","Blog":"博客","Terminal":"终端","GitHub":"GitHub","Whispr":"Whispr","X":"X","Browser":"浏览器",
     "DESKTOP STATUS":"桌面状态","LIVE":"实时","LOADING DATE":"正在读取日期","NOW EXPLORING":"当前探索","SOFTWARE / SCIENCE":"软件 / 科学",
     "OPEN TABS IN BRAIN":"脑内打开的标签页","curiosity.exe is still running":"curiosity.exe 仍在运行","Make something":"做点","interesting.":"有意思的事。","PERSONAL MOTTO / UNOFFICIAL":"个人座右铭 / 非正式",
     "PROJECT SPOTLIGHT":"项目聚焦","OPEN PROJECT ↗":"查看项目 ↗","DOUBLE-CLICK TO OPEN":"双击打开","WELCOME TO MY LITTLE CORNER OF THE INTERNET":"欢迎来到我的互联网小角落",
@@ -180,7 +180,7 @@
     if(app.height)win.style.height="min("+app.height+"px, calc(100% - 92px))";
     win.innerHTML='<div class="app-titlebar"><span class="app-led"></span><span class="app-title">'+app.title+'</span><button class="window-control minimize" title="Minimize" aria-label="Minimize">—</button><button class="window-control maximize" title="Maximize" aria-label="Maximize">□</button><button class="window-control close" title="Close" aria-label="Close">×</button></div><div class="app-content">'+app.html()+'</div>';
     layer.append(win);\n    localizeTree(win);
-    const task=document.createElement("button");task.className="task-app";task.dataset.window=id;task.innerHTML='<i>'+app.icon+'</i><span>'+app.title.replace(".EXE","").replace(" — COMMAND LINE","")+'</span>';task.title="Minimize / restore "+app.title;taskApps.append(task);
+    const task=document.createElement("button");task.className="task-app";task.dataset.window=id;task.innerHTML='<i>'+app.icon+'</i><span>'+app.title.replace(".EXE","").replace(" — COMMAND LINE","")+'</span>';task.title="Minimize / restore "+app.title;taskApps.append(task);\n    localizeTree(task);
     task.addEventListener("click",()=>{if(win.classList.contains("minimized")){win.classList.remove("minimized");focusWindow(win);}else if(activeWindow===win){minimizeWindow(win);}else focusWindow(win);});
     $(".close",win).addEventListener("click",()=>closeWindow(win));
     $(".minimize",win).addEventListener("click",()=>minimizeWindow(win));
