@@ -40,9 +40,10 @@
     body.bezierCurveTo(-.59,-.47,-.43,-.77,-.13,-.82);
     body.bezierCurveTo(.16,-.87,.48,-.72,.55,-.43);
     body.bezierCurveTo(.59,-.26,.48,-.08,.43,.06);
-    body.bezierCurveTo(.40,.19,.48,.39,.57,.52);
-    body.bezierCurveTo(.62,.65,.53,.75,.42,.72);
-    body.bezierCurveTo(.31,.69,.27,.54,.18,.45);
+    // The lower horn is deliberately shorter than the long upper horn.
+    body.bezierCurveTo(.40,.18,.45,.32,.50,.43);
+    body.bezierCurveTo(.55,.53,.48,.60,.39,.58);
+    body.bezierCurveTo(.30,.56,.25,.48,.18,.45);
     body.lineTo(.10,.39);
     body.bezierCurveTo(.04,.34,-.05,.34,-.12,.40);
     body.closePath();
@@ -170,8 +171,9 @@
     bodyShape.bezierCurveTo(-.66,-.67,-.39,-.83,-.08,-.84);
     bodyShape.bezierCurveTo(.28,-.85,.56,-.69,.54,-.43);
     bodyShape.bezierCurveTo(.53,-.24,.43,-.08,.45,.09);
-    bodyShape.bezierCurveTo(.48,.28,.65,.49,.57,.64);
-    bodyShape.bezierCurveTo(.49,.79,.32,.70,.18,.54);
+    // Short lower horn balances the TRBX's longer upper horn.
+    bodyShape.bezierCurveTo(.48,.24,.59,.40,.54,.51);
+    bodyShape.bezierCurveTo(.49,.61,.35,.59,.18,.54);
     bodyShape.bezierCurveTo(.10,.45,.04,.41,-.04,.42);
     bodyShape.closePath();
     const body=new THREE.Mesh(new THREE.ExtrudeGeometry(bodyShape,{depth:.22,bevelEnabled:true,bevelSegments:6,steps:1,bevelSize:.055,bevelThickness:.04}),material(0xf0f0ed,{metalness:.04,roughness:.24}));
