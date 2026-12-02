@@ -198,9 +198,16 @@
     rect(ctx,8,8,208,31,"#17101fdc");rect(ctx,8,8,208,2,"#df8bb9");rect(ctx,8,37,208,2,"#6e477a");
     ctx.font="8px monospace";ctx.fillStyle="#8cf3e8";ctx.fillText("MURASAME // OBJECT ARCHIVE",16,21);ctx.fillStyle="#f2dced";ctx.fillText("WASD / ARROWS  MOVE   E  INSPECT",16,32);
     rect(ctx,516,8,116,25,"#17101fdc");ctx.fillStyle="#f1c9df";ctx.fillText("DISCOVERED  "+visited.size+" / "+catalog.length,524,24);
-    const wing=player.x<5.5?"MUSIC WING":player.x>8.5?"TECH WING":"MAKER LAB";rect(ctx,516,39,116,17,"#17101fdc");ctx.fillStyle="#8ff4e9";ctx.font="7px monospace";ctx.fillText(wing,524,50);
+    const screenX=player.x-player.y;const wing=screenX<1?"MUSIC WING":screenX>5?"TECH WING":"MAKER LAB";rect(ctx,516,39,116,17,"#17101fdc");ctx.fillStyle="#8ff4e9";ctx.font="7px monospace";ctx.fillText(wing,524,50);
     if(nearby>=0){const item=catalog[nearby];rect(ctx,174,350,292,38,"#17101fee");rect(ctx,174,350,292,2,"#58e8df");ctx.fillStyle="#fff0f8";ctx.font="bold 10px monospace";ctx.textAlign="center";ctx.fillText("["+item.short+"]  "+item.name,320,366);ctx.fillStyle="#58e8df";ctx.font="9px monospace";ctx.fillText("PRESS  E  /  SPACE  TO INSPECT",320,380);ctx.textAlign="left";}
     else {ctx.fillStyle="#c8b0c8";ctx.font="8px monospace";ctx.fillText("WANDER AROUND · FIND THE SIX EXHIBITS",16,389);}
+  }
+  function drawMinimap(ctx){
+    const x=535,y=275,w=92,h=66;rect(ctx,x,y,w,h,"#17101fe8");rect(ctx,x,y,w,2,"#d77cac");
+    ctx.font="7px monospace";ctx.fillStyle="#cdb2c9";ctx.fillText("FLOOR PLAN",x+6,y+10);
+    for(let i=0;i<stands.length;i++){const p=stands[i];rect(ctx,x+8+p.x*5,y+16+p.y*4,4,4,visited.has(i)?"#58e8df":"#d77cac");}
+    rect(ctx,x+8+player.x*5-1,y+16+player.y*4-1,5,5,"#fff2a8");
+    rect(ctx,x+7,y+59,4,2,"#58e8df");ctx.fillStyle="#bfa9bc";ctx.fillText("YOU",x+14,y+62);
   }
   function drawGame(){
     if(!gameCtx)return;const c=gameCtx;c.imageSmoothingEnabled=false;
@@ -209,10 +216,15 @@
     const things=stands.map((s,i)=>({sum:s.x+s.y,type:"stand",i}));things.push({sum:player.x+player.y,type:"player"});
     things.sort((a,b)=>a.sum-b.sum);
     for(const t of things){if(t.type==="stand")drawStand(c,t.i);else{const p=project(player.x,player.y);drawMurasame(c,p.x,p.y,player.dir,player.step);}}
-    drawHud(c);
+    drawHud(c);drawMinimap(c);
   }
   function nearestExhibit(){let best=-1,dist=1.05;stands.forEach((s,i)=>{const d=Math.hypot(player.x-s.x,player.y-s.y);if(d<dist){dist=d;best=i;}});return best;}
-  function canMove(x,y){if(x<.55||y<.55||x>13.35||y>9.25)return false;return !stands.some(s=>Math.hypot(x-s.x,y-s.y)<.72);}
+  const solidProps=[{x:1,y:1,r:.5},{x:12,y:1,r:.5},{x:1,y:8,r:.5},{x:12,y:8,r:.5},{x:1.8,y:5,r:.65},{x:11.8,y:5,r:.65}];
+  function canMove(x,y){
+    if(x<.55||y<.55||x>13.35||y>9.25)return false;
+    if(stands.some(s=>Math.hypot(x-s.x,y-s.y)<.72))return false;
+    return !solidProps.some(p=>Math.hypot(x-p.x,y-p.y)<p.r);
+  }
   function tick(t){
     if(!opened?.isConnected)return;raf=requestAnimationFrame(tick);const dt=Math.min(.04,(t-lastTime)/1000||0);lastTime=t;
     let sx=0,sy=0;
