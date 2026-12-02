@@ -1,16 +1,17 @@
 (() => {
   "use strict";
-  const $ = (s, r=document) => r.querySelector(s);
-  const catalog = [
-    {id:"gpu",short:"GPU",name:"DUAL GeForce RTX 4070 SUPER",model:"ASUS DUAL · NVIDIA Ada Lovelace",category:"COMPUTING / GRAPHICS",description:"A compact dual-fan graphics card. The first fully modelled exhibit in this collection; the shroud, twin fans, heatsink body and PCI bracket are represented in a deliberately chunky voxel style.",specs:[["GPU","GeForce RTX 4070 SUPER"],["COOLER","ASUS DUAL · 2 fans"],["MEMORY","12 GB GDDR6X"],["FORM","Dual-slot class"]]},
+  const $=(q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
+  const catalog=[
+    {id:"gpu",short:"GPU",name:"DUAL GeForce RTX 4070 SUPER",model:"ASUS DUAL · NVIDIA Ada Lovelace",category:"COMPUTING / GRAPHICS",description:"A compact dual-fan graphics card. Its twin fans, angular shroud, heatsink body and PCI bracket are represented in a chunky voxel model.",specs:[["GPU","GeForce RTX 4070 SUPER"],["COOLER","ASUS DUAL · 2 fans"],["MEMORY","12 GB GDDR6X"],["FORM","Dual-slot class"]]},
     {id:"trbx",short:"BASS 01",name:"TRBX304 · White",model:"Yamaha · 4-string electric bass",category:"INSTRUMENTS / BASS",description:"A white TRBX-series bass with a sculpted double-cutaway body, twin humbuckers, long neck and compact control cluster.",specs:[["MODEL","TRBX304"],["FINISH","White"],["STRINGS","4"],["MAKER","Yamaha"]]},
     {id:"pinkmist",short:"BASS 02",name:"Fusion II · Pink Mist",model:"2026 Collection · 日芬融合二代",category:"INSTRUMENTS / BASS",description:"The 2026 Collection Pink Mist finish. The silhouette is represented in voxel form; small hardware details can be refined against product photographs later.",specs:[["COLLECTION","2026 Collection"],["FINISH","Pink Mist"],["STRINGS","4"],["MODEL","Fusion II"]]},
-    {id:"macbook",short:"MAC",name:"MacBook Air M4 · Silver",model:"Apple · 13-inch class notebook",category:"COMPUTING / LAPTOP",description:"A silver, fanless notebook shown open, with a dark display, keyboard deck, trackpad and thin tapered chassis.",specs:[["CHIP","Apple M4"],["FINISH","Silver"],["FORM","MacBook Air"],["GENERATION","M4"]]},
+    {id:"macbook",short:"MAC",name:"MacBook Air M4 · Silver",model:"Apple · Silver",category:"COMPUTING / LAPTOP",description:"A silver, fanless notebook shown open, with a dark display, keyboard deck, trackpad and thin tapered chassis.",specs:[["CHIP","Apple M4"],["FINISH","Silver"],["FORM","MacBook Air"],["GENERATION","M4"]]},
     {id:"stm32",short:"STM32",name:"地阔星 · STM32F103",model:"嘉立创 · STM32F103C8T6 development board",category:"ELECTRONICS / MCU",description:"A compact blue development board based on STM32F103C8T6, with central MCU, dual pin rows and USB/power components. Board revision details remain approximate.",specs:[["MCU","STM32F103C8T6"],["BOARD","立创·地阔星"],["LOGIC","3.3 V"],["TYPE","Development board"]]},
-    {id:"esp32",short:"ESP32",name:"ESP32-S3 N16R8",model:"Espressif · DevKitC-1 original layout",category:"ELECTRONICS / MCU",description:"The original ESP32-S3-DevKitC-1 layout, represented with its module, dual pin headers, USB connectors and antenna end. Not a generic ESP32 carrier board.",specs:[["MODULE","ESP32-S3-WROOM-1"],["FLASH","16 MB"],["PSRAM","8 MB"],["LAYOUT","Original DevKitC-1"]]}
+    {id:"esp32",short:"ESP32",name:"ESP32-S3 N16R8",model:"Espressif · DevKitC-1 original layout",category:"ELECTRONICS / MCU",description:"The original ESP32-S3-DevKitC-1 layout, represented with its module, dual pin headers, USB connectors and antenna end.",specs:[["MODULE","ESP32-S3-WROOM-1"],["FLASH","16 MB"],["PSRAM","8 MB"],["LAYOUT","Original DevKitC-1"]]}
   ];
-  let THREE = null, opened = null, renderer = null, scene = null, camera = null, modelRoot = null, frame = 0, selected = 0, drag = null, resizeObserver = null;
-  const palette = {ink:0x15121d,pink:0xe94d9d,cyan:0x58e8df,cream:0xf4e7d2,white:0xe8e8e5,black:0x171820,metal:0x7d8794,pcb:0x245c50,blue:0x2765a3};
+  let opened=null,gameCanvas=null,gameCtx=null,raf=0,lastTime=0,keys=new Set(),player={x:7,y:8,dir:"up",moving:false,step:0},nearby=-1,detail=null;
+  let THREE=null,viewerRenderer=null,viewerScene=null,viewerCamera=null,viewerRoot=null,viewerFrame=0,viewerDrag=null,viewerObserver=null;
+  const stands=[{x:3,y:3},{x:10,y:3},{x:3,y:7},{x:10,y:7},{x:6,y:2},{x:7,y:8}];
   function material(color, extra={}) { return new THREE.MeshStandardMaterial({color,roughness:.82,metalness:0.12,...extra}); }
   function box(parent,x,y,z,w,h,d,color,extra={}) {
     const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material(color,extra));
@@ -112,104 +113,144 @@
     for(let i=0;i<10;i++)voxel(g,-.35+(i%5)*.17,.09,-.68+Math.floor(i/5)*1.35,i%2?0xd1b36c:0x222b31,.06);
     return g;
   }
-  function addVoxelRoom(){
-    const floor= new THREE.Mesh(new THREE.PlaneGeometry(200,200),material(0x21172b));floor.rotation.x=-Math.PI/2;floor.position.y=-.72;floor.receiveShadow=true;scene.add(floor);
-    const grid=new THREE.GridHelper(30,60,0x9b4c83,0x4a315d);grid.position.y=-.70;scene.add(grid);
-    for(let i=-5;i<=5;i++){
-      box(scene,i*1.7,-.35,-3.4,.04,.7,.04,i%2?0x643d70:0x315d69);
-      box(scene,i*1.7,-.69,-3.4,.38,.06,.38,0x3b2349);
-    }
-    // floating square particles
-    for(let i=0;i<34;i++){const s=.025+(i%3)*.018;box(scene,((i*17)%23-11)*.32,.2+(i%7)*.22,-2.2-(i%5)*.35,s,s,s,i%3?0x75416f:0x3b9993);}
-  }
+
   function buildModel(index){
-    if(modelRoot){scene.remove(modelRoot);modelRoot.traverse(o=>{o.geometry?.dispose();if(o.material&&!Array.isArray(o.material))o.material.dispose();});}
-    modelRoot=new THREE.Group();scene.add(modelRoot);
+    if(viewerRoot){viewerScene.remove(viewerRoot);viewerRoot.traverse(o=>{o.geometry?.dispose();if(o.material&&!Array.isArray(o.material))o.material.dispose();});}
+    viewerRoot=new THREE.Group();viewerScene.add(viewerRoot);
     const id=catalog[index].id;
-    if(id==="gpu")makeGPU(modelRoot);
-    else if(id==="trbx")makeBass(modelRoot,false);
-    else if(id==="pinkmist")makeBass(modelRoot,true);
-    else if(id==="macbook")makeMac(modelRoot);
-    else if(id==="stm32")makeBoard(modelRoot,false);
-    else makeBoard(modelRoot,true);
-    // Display plinth.
-    box(modelRoot,0,-.48,0,2.95,.22,1.8,0x34233f);
-    box(modelRoot,0,-.35,0,2.78,.08,1.65,0x6c3d6b);
-    for(const x of [-1.32,1.32])for(const z of [-.72,.72])voxel(modelRoot,x,-.20,z,0x58e8df,.07);
-    modelRoot.position.y=.0;
+    if(id==="gpu")makeGPU(viewerRoot);else if(id==="trbx")makeBass(viewerRoot,false);else if(id==="pinkmist")makeBass(viewerRoot,true);else if(id==="macbook")makeMac(viewerRoot);else makeBoard(viewerRoot,id==="esp32");
+    box(viewerRoot,0,-.48,0,2.95,.22,1.8,0x34233f);box(viewerRoot,0,-.35,0,2.78,.08,1.65,0x6c3d6b);
+    for(const x of [-1.32,1.32])for(const z of [-.72,.72])voxel(viewerRoot,x,-.20,z,0x58e8df,.07);
   }
-  function resize(){
-    if(!renderer||!opened)return;
-    const rect=opened.querySelector(".collection-stage-wrap").getBoundingClientRect();
-    if(rect.width<2||rect.height<2)return;
-    const scale=Math.min(1,window.devicePixelRatio||1);
-    renderer.setSize(Math.max(1,Math.floor(rect.width*.72)),Math.max(1,Math.floor(rect.height*.72)),false);
-    renderer.domElement.style.width="100%";renderer.domElement.style.height="100%";
-    camera.aspect=rect.width/rect.height;camera.updateProjectionMatrix();
+  function project(x,y){return {x:320+(x-y)*20,y:44+(x+y)*10};}
+  function diamond(ctx,x,y,rx,ry,color,stroke){ctx.beginPath();ctx.moveTo(x,y-ry);ctx.lineTo(x+rx,y);ctx.lineTo(x,y+ry);ctx.lineTo(x-rx,y);ctx.closePath();ctx.fillStyle=color;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}}
+  function rect(ctx,x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));}
+  function drawFloor(ctx){
+    rect(ctx,0,0,640,400,"#171321");
+    // dark outer void and checkerboard gallery floor
+    for(let y=0;y<10;y++)for(let x=0;x<14;x++){const p=project(x,y);diamond(ctx,p.x,p.y,20,10,(x+y)%2?"#45334f":"#392b47","#624365");}
+    // perimeter walls with pixel trim
+    for(let x=0;x<14;x++){const p=project(x,-.15);diamond(ctx,p.x,p.y-12,20,12,"#8b557f","#c17da8");rect(ctx,p.x-19,p.y-23,38,7,"#74476e");}
+    for(let y=0;y<10;y++){const p=project(-.15,y);diamond(ctx,p.x,p.y-12,20,12,"#6e456d","#b16b9a");}
+    // rear wall panels and stained-glass pixel windows
+    rect(ctx,70,20,500,14,"#523454");rect(ctx,70,34,500,4,"#d17aaa");
+    for(let i=0;i<8;i++){rect(ctx,88+i*62,24,30,5,i%2?"#5ce4dc":"#d67fae");}
+    // entrance carpet
+    const p=project(7,9);diamond(ctx,p.x,p.y,42,20,"#7d315f","#e18bb7");
+    diamond(ctx,p.x,p.y-1,30,14,"#a64c79","#f0b0ce");
+    // pillars
+    for(const [x,y] of [[1,1],[12,1],[1,8],[12,8]]){const q=project(x,y);rect(ctx,q.x-5,q.y-35,10,29,"#71516f");rect(ctx,q.x-8,q.y-38,16,5,"#d48ab4");}
+    // lamps
+    for(const [x,y] of [[4,1],[9,1],[4,8],[9,8]]){const q=project(x,y);rect(ctx,q.x-2,q.y-34,4,10,"#9e76aa");rect(ctx,q.x-5,q.y-26,10,4,"#ffdf91");}
   }
-  function renderInfo(){
-    const item=catalog[selected];
-    $("#collection-name",opened).textContent=item.name;
-    $("#collection-model",opened).textContent=item.model;
-    $("#collection-kicker",opened).textContent=item.category;
-    $("#collection-count",opened).textContent=String(selected+1).padStart(2,"0")+" / "+String(catalog.length).padStart(2,"0");
-    $("#collection-description",opened).textContent=item.description;
-    $("#collection-specs",opened).replaceChildren(...item.specs.map(([k,v])=>{const row=document.createElement("div");row.className="collection-spec";const a=document.createElement("span"),b=document.createElement("b");a.textContent=k;b.textContent=v;row.append(a,b);return row;}));
-    $$(".collection-select button",opened).forEach((b,i)=>b.setAttribute("aria-pressed",String(i===selected)));
-    buildModel(selected);
+  function drawItemPixel(ctx,index,x,y){
+    ctx.save();ctx.translate(x,y);
+    if(index===0){rect(ctx,-13,-13,26,9,"#343b4a");rect(ctx,-11,-18,22,5,"#252a35");for(const dx of [-6,6]){ctx.fillStyle="#111722";ctx.beginPath();ctx.arc(dx,-8,5,0,Math.PI*2);ctx.fill();ctx.fillStyle="#8994a5";ctx.fillRect(dx-2,-10,4,4);}}
+    else if(index===1||index===2){const c=index===1?"#f0eee8":"#e98fb5";rect(ctx,-3,-19,6,25,"#8f6a4d");rect(ctx,-9,-7,18,12,c);rect(ctx,-7,-13,14,7,c);rect(ctx,-4,-20,8,5,c);rect(ctx,-2,-17,4,18,"#272936");rect(ctx,-6,-5,12,2,"#34343b");}
+    else if(index===3){rect(ctx,-13,-15,26,18,"#b9c2cb");rect(ctx,-12,-28,24,15,"#9ba7b5");rect(ctx,-10,-26,20,11,"#24354a");rect(ctx,-8,-2,16,2,"#7e8792");}
+    else {rect(ctx,-7,-22,14,26,index===4?"#2a65a6":"#24604f");rect(ctx,-5,-18,10,12,"#202832");rect(ctx,-12,-19,4,22,"#c4b68f");rect(ctx,8,-19,4,22,"#c4b68f");rect(ctx,-3,-7,6,5,"#aab5bf");}
+    ctx.restore();
   }
-  function select(n){selected=(n+catalog.length)%catalog.length;renderInfo();}
-  function animate(){
-    if(!renderer||!opened?.isConnected)return;
-    frame=requestAnimationFrame(animate);
-    if(modelRoot&&!drag)modelRoot.rotation.y+=.003;
-    renderer.render(scene,camera);
+  function drawStand(ctx,index){
+    const s=stands[index],p=project(s.x,s.y);
+    diamond(ctx,p.x,p.y+1,20,10,"#22192c","#11101a");
+    rect(ctx,p.x-16,p.y-18,32,17,"#49314e");rect(ctx,p.x-18,p.y-21,36,5,"#a85f91");
+    drawItemPixel(ctx,index,p.x,p.y-24);
+    rect(ctx,p.x-18,p.y-32,36,3,"#f1c7e1");
+    // nameplate
+    rect(ctx,p.x-16,p.y+9,32,6,"#241a2e");rect(ctx,p.x-12,p.y+11,24,2,"#d88ab6");
   }
-  async function init3D(){
-    THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
-    if(!opened?.isConnected)return;
-    scene=new THREE.Scene();scene.background=new THREE.Color(0x100d18);scene.fog=new THREE.Fog(0x100d18,9,19);
-    camera=new THREE.PerspectiveCamera(34,1,.1,80);camera.position.set(4.8,3.5,6.5);camera.lookAt(0,.15,0);
-    renderer=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:"low-power"});
-    renderer.setPixelRatio(1);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-    renderer.outputColorSpace=THREE.SRGBColorSpace;
-    const wrap=opened.querySelector(".collection-stage-wrap");wrap.querySelector(".collection-fallback")?.remove();
-    wrap.append(renderer.domElement);renderer.domElement.className="collection-stage";
-    scene.add(new THREE.HemisphereLight(0xe8c9e8,0x1c1728,2.0));
-    const key=new THREE.DirectionalLight(0xffc9e4,3.2);key.position.set(4,7,5);key.castShadow=true;scene.add(key);
-    const fill=new THREE.PointLight(0x58e8df,22,12);fill.position.set(-4,2,1);scene.add(fill);
-    addVoxelRoom();renderInfo();
-    resizeObserver=new ResizeObserver(resize);resizeObserver.observe(wrap);resize();
-    const canvas=renderer.domElement;
-    canvas.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,rot:modelRoot.rotation.y};canvas.setPointerCapture(e.pointerId);});
-    canvas.addEventListener("pointermove",e=>{if(!drag)return;modelRoot.rotation.y=drag.rot+(e.clientX-drag.x)*.009;modelRoot.rotation.x=Math.max(-.35,Math.min(.35,(e.clientY-drag.y)*.004));});
-    const stop=()=>drag=null;canvas.addEventListener("pointerup",stop);canvas.addEventListener("pointercancel",stop);
-    canvas.addEventListener("wheel",e=>{e.preventDefault();camera.position.multiplyScalar(e.deltaY>0?1.08:.93);camera.position.clampLength(4.5,12);},{passive:false});
-    animate();
+  function drawMurasame(ctx,x,y,dir,step){
+    // A compact hand-authored pixel sprite: silver hair, dark ribbon, shrine maiden outfit.
+    const px=2,py=2;ctx.save();ctx.translate(Math.round(x-16),Math.round(y-42));
+    const R=(a,b,w,h,c)=>rect(ctx,a*px,b*py,w*px,h*py,c);
+    const hair="#d9dce8",shade="#9298b4",light="#f6f2fa",red="#a82e4f",red2="#d34c68",white="#f4eee9",skin="#f2c9b9",dark="#282438";
+    // long hair behind shoulders
+    R(3,4,3,11,shade);R(4,3,8,12,hair);R(10,5,3,10,shade);R(5,13,2,4,light);R(10,13,2,4,light);
+    // ribbon
+    R(3,1,3,2,dark);R(1,2,3,2,red);R(6,1,2,2,dark);R(7,2,3,2,red);
+    // face and fringe
+    R(4,3,7,5,hair);R(5,5,6,4,skin);R(5,4,6,2,hair);R(9,5,2,2,shade);
+    R(6,7,1,1,dark);R(9,7,1,1,dark);
+    // white sleeves
+    R(2,9,3,4,white);R(10,9,3,4,white);R(1,11,3,2,red2);R(11,11,3,2,red2);
+    // red hakama and waist
+    R(5,9,5,2,red2);R(4,11,7,5,red);R(5,12,2,4,red2);R(8,12,2,4,"#7d203e");
+    // step animation and shoes
+    const lift=step%2?1:0;R(4,16,3,2,dark);R(9,16-lift,3,2,dark);
+    // directional cue: hair ribbons / face visibility
+    if(dir==="up"){R(5,5,5,3,shade);R(5,8,5,2,hair);}
+    else if(dir==="left"){R(4,6,2,2,shade);R(10,7,1,1,dark);}
+    else if(dir==="right"){R(10,6,2,2,shade);R(6,7,1,1,dark);}
+    ctx.restore();
   }
-  function cleanup(){
-    cancelAnimationFrame(frame);resizeObserver?.disconnect();resizeObserver=null;
-    if(renderer){renderer.dispose();renderer.domElement.remove();renderer=null;}
-    scene=null;camera=null;modelRoot=null;drag=null;
+  function drawHud(ctx){
+    rect(ctx,8,8,208,31,"#17101fdc");rect(ctx,8,8,208,2,"#df8bb9");rect(ctx,8,37,208,2,"#6e477a");
+    ctx.font="8px monospace";ctx.fillStyle="#8cf3e8";ctx.fillText("MURASAME // OBJECT ARCHIVE",16,21);ctx.fillStyle="#f2dced";ctx.fillText("WASD / ARROWS  MOVE   E  INSPECT",16,32);
+    rect(ctx,516,8,116,25,"#17101fdc");ctx.fillStyle="#f1c9df";ctx.fillText("EXHIBITS  "+catalog.length+" / "+catalog.length,527,24);
+    if(nearby>=0){const item=catalog[nearby];rect(ctx,174,350,292,38,"#17101fee");rect(ctx,174,350,292,2,"#58e8df");ctx.fillStyle="#fff0f8";ctx.font="bold 10px monospace";ctx.textAlign="center";ctx.fillText("["+item.short+"]  "+item.name,320,366);ctx.fillStyle="#58e8df";ctx.font="9px monospace";ctx.fillText("PRESS  E  /  SPACE  TO INSPECT",320,380);ctx.textAlign="left";}
+    else {ctx.fillStyle="#c8b0c8";ctx.font="8px monospace";ctx.fillText("WANDER AROUND · FIND THE SIX EXHIBITS",16,389);}
   }
-  function close(){cleanup();opened?.remove();opened=null;}
+  function drawGame(){
+    if(!gameCtx)return;const c=gameCtx;c.imageSmoothingEnabled=false;
+    drawFloor(c);
+    // depth-sort stands and character by world diagonal
+    const things=stands.map((s,i)=>({sum:s.x+s.y,type:"stand",i}));things.push({sum:player.x+player.y,type:"player"});
+    things.sort((a,b)=>a.sum-b.sum);
+    for(const t of things){if(t.type==="stand")drawStand(c,t.i);else{const p=project(player.x,player.y);drawMurasame(c,p.x,p.y,player.dir,player.step);}}
+    drawHud(c);
+  }
+  function nearestExhibit(){let best=-1,dist=1.3;stands.forEach((s,i)=>{const d=Math.hypot(player.x-s.x,player.y-s.y);if(d<dist){dist=d;best=i;}});return best;}
+  function canMove(x,y){if(x<.55||y<.55||x>13.35||y>9.25)return false;return !stands.some(s=>Math.hypot(x-s.x,y-s.y)<.72);}
+  function tick(t){
+    if(!opened?.isConnected)return;raf=requestAnimationFrame(tick);const dt=Math.min(.04,(t-lastTime)/1000||0);lastTime=t;
+    let dx=0,dy=0;if(keys.has("ArrowLeft")||keys.has("a")){dx-=1;player.dir="left";}if(keys.has("ArrowRight")||keys.has("d")){dx+=1;player.dir="right";}if(keys.has("ArrowUp")||keys.has("w")){dy-=1;player.dir="up";}if(keys.has("ArrowDown")||keys.has("s")){dy+=1;player.dir="down";}
+    if(dx||dy){const len=Math.hypot(dx,dy);dx=dx/len*dt*3.0;dy=dy/len*dt*3.0;const nx=player.x+dx,ny=player.y+dy;if(canMove(nx,player.y))player.x=nx;if(canMove(player.x,ny))player.y=ny;player.moving=true;player.step=Math.floor(t/150)%2;}else player.moving=false;
+    nearby=nearestExhibit();drawGame();
+  }
+  function closeViewer(){cancelAnimationFrame(viewerFrame);viewerObserver?.disconnect();viewerObserver=null;if(viewerRenderer){viewerRenderer.dispose();viewerRenderer.domElement.remove();viewerRenderer=null;}viewerScene=null;viewerCamera=null;viewerRoot=null;viewerDrag=null;}
+  function closeDetail(){closeViewer();detail?.remove();detail=null;gameCanvas?.focus();}
+  async function initViewer(index){
+    try{
+      THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");if(!detail?.isConnected)return;
+      const host=$("#collection-detail-view",detail);viewerScene=new THREE.Scene();viewerScene.background=new THREE.Color(0x100d18);
+      viewerCamera=new THREE.PerspectiveCamera(35,1,.1,60);viewerCamera.position.set(4.5,3.1,5.8);viewerCamera.lookAt(0,.1,0);
+      viewerRenderer=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:"low-power"});viewerRenderer.setPixelRatio(1);viewerRenderer.shadowMap.enabled=true;viewerRenderer.outputColorSpace=THREE.SRGBColorSpace;host.append(viewerRenderer.domElement);
+      viewerScene.add(new THREE.HemisphereLight(0xe8c9e8,0x1c1728,2));const key=new THREE.DirectionalLight(0xffc9e4,3);key.position.set(4,7,5);key.castShadow=true;viewerScene.add(key);viewerScene.add(new THREE.PointLight(0x58e8df,18,12).position.set(-4,2,1));
+      buildModel(index);
+      const resize=()=>{if(!viewerRenderer||!detail?.isConnected)return;const r=host.getBoundingClientRect();if(r.width<2||r.height<2)return;viewerRenderer.setSize(Math.floor(r.width),Math.floor(r.height),false);viewerCamera.aspect=r.width/r.height;viewerCamera.updateProjectionMatrix();};viewerObserver=new ResizeObserver(resize);viewerObserver.observe(host);resize();
+      const canvas=viewerRenderer.domElement;canvas.style.width="100%";canvas.style.height="100%";canvas.addEventListener("pointerdown",e=>{viewerDrag={x:e.clientX,y:e.clientY,rot:viewerRoot.rotation.y};canvas.setPointerCapture(e.pointerId);});canvas.addEventListener("pointermove",e=>{if(viewerDrag){viewerRoot.rotation.y=viewerDrag.rot+(e.clientX-viewerDrag.x)*.009;viewerRoot.rotation.x=Math.max(-.35,Math.min(.35,(e.clientY-viewerDrag.y)*.004));}});canvas.addEventListener("pointerup",()=>viewerDrag=null);canvas.addEventListener("pointercancel",()=>viewerDrag=null);
+      const loop=()=>{if(!viewerRenderer||!detail?.isConnected)return;viewerFrame=requestAnimationFrame(loop);if(viewerRoot&&!viewerDrag)viewerRoot.rotation.y+=.004;viewerRenderer.render(viewerScene,viewerCamera);};loop();
+    }catch(e){const host=$("#collection-detail-view",detail);if(host)host.textContent="3D VIEW UNAVAILABLE · "+(e?.message||"WebGL unavailable");}
+  }
+  function showDetail(index){
+    if(detail)closeDetail();const item=catalog[index];detail=document.createElement("div");detail.className="collection-detail";detail.setAttribute("role","dialog");detail.setAttribute("aria-modal","true");detail.setAttribute("aria-label",item.name);
+    detail.innerHTML='<div class="collection-detail-panel"><header class="collection-detail-head"><span>EXHIBIT / '+String(index+1).padStart(2,"0")+'</span><button type="button" class="collection-detail-close" aria-label="Close details">×</button></header><div class="collection-detail-content"><div class="collection-detail-view" id="collection-detail-view"><span>LOADING 3D OBJECT...</span></div><section class="collection-detail-info"><div class="collection-detail-category">'+item.category+'</div><h2></h2><div class="collection-detail-model"></div><p class="collection-detail-description"></p><div class="collection-detail-specs"></div><div class="collection-detail-tip">DRAG THE OBJECT TO ROTATE · ESC TO RETURN</div></section></div></div>';
+    const panel=$(".collection-detail-panel",detail);$("h2",panel).textContent=item.name;$(".collection-detail-model",panel).textContent=item.model;$(".collection-detail-description",panel).textContent=item.description;
+    const specs=$(".collection-detail-specs",panel);item.specs.forEach(([k,v])=>{const row=document.createElement("div");row.className="collection-detail-spec";const a=document.createElement("span"),b=document.createElement("b");a.textContent=k;b.textContent=v;row.append(a,b);specs.append(row);});
+    opened.append(detail);$(".collection-detail-close",detail).addEventListener("click",closeDetail);detail.addEventListener("click",e=>{if(e.target===detail)closeDetail();});detail.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();closeDetail();}});initViewer(index);
+  }
+  function bindInput(){
+    document.addEventListener("keydown",e=>{
+      if(!opened?.isConnected)return;
+      if(detail){if(e.key==="Escape"){e.preventDefault();closeDetail();}return;}
+      const k=e.key.length===1?e.key.toLowerCase():e.key;
+      if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","w","a","s","d"," "].includes(k)){e.preventDefault();if(k===" "&&nearby>=0)showDetail(nearby);else keys.add(k);}
+      if(k==="e"||k==="Enter"){if(nearby>=0)showDetail(nearby);}
+    });
+    document.addEventListener("keyup",e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;keys.delete(k);});
+    window.addEventListener("blur",()=>keys.clear());
+  }
   function open(){
     if(opened){opened.classList.remove("is-hidden");return;}
-    opened=document.createElement("section");opened.className="collection-window";
-    opened.setAttribute("role","dialog");opened.setAttribute("aria-label","Pixel Object Archive");
-    opened.innerHTML='<header class="collection-titlebar"><i class="collection-led"></i><strong>OBJECT_ARCHIVE.EXE // PIXEL GALLERY</strong><span class="collection-kicker-small">BUILD 01</span><button class="collection-close" type="button" aria-label="Close archive">×</button></header><div class="collection-body"><div class="collection-stage-wrap"><div class="collection-stage-label">PERSONAL OBJECT ARCHIVE / 3D VIEW</div><div class="collection-fallback">LOADING VOXEL EXHIBITION...<br>WEBGL INITIALIZATION</div><div class="collection-stage-hint">DRAG TO ROTATE · SCROLL TO ZOOM</div></div><aside class="collection-side"><div class="collection-kicker" id="collection-kicker"></div><div class="collection-count" id="collection-count"></div><h1 class="collection-name" id="collection-name"></h1><div class="collection-model" id="collection-model"></div><p class="collection-description" id="collection-description"></p><div class="collection-specs" id="collection-specs"></div><div class="collection-controls"><button type="button" id="collection-prev">← PREV</button><button type="button" id="collection-next">NEXT →</button></div><div class="collection-select">'+catalog.map((x,i)=>'<button type="button" data-index="'+i+'" aria-label="'+x.name+'" aria-pressed="false">'+String(i+1).padStart(2,"0")+'</button>').join("")+'</div></aside></div><footer class="collection-footer">6 PHYSICAL OBJECTS · PROCEDURAL VOXEL MODELS · PERSONAL COLLECTION</footer>';
-    $("#window-layer")?.append(opened);
-    opened.querySelector(".collection-close").addEventListener("click",close);
-    opened.querySelector("#collection-prev").addEventListener("click",()=>select(selected-1));
-    opened.querySelector("#collection-next").addEventListener("click",()=>select(selected+1));
-    opened.querySelectorAll(".collection-select button").forEach(b=>b.addEventListener("click",()=>select(Number(b.dataset.index))));
-    opened.addEventListener("keydown",e=>{if(e.key==="Escape")close();if(e.key==="ArrowLeft")select(selected-1);if(e.key==="ArrowRight")select(selected+1);});
-    selected=0;
-    init3D().catch(err=>{const fallback=opened?.querySelector(".collection-fallback");if(fallback)fallback.textContent="3D VIEW UNAVAILABLE · "+(err?.message||"WebGL or module loading failed")+". The archive still needs a WebGL-capable browser and access to the Three.js CDN.";});
+    opened=document.createElement("section");opened.className="collection-window collection-rpg-window";opened.setAttribute("role","dialog");opened.setAttribute("aria-label","Murasame's Object Archive");
+    opened.innerHTML='<header class="collection-titlebar"><i class="collection-led"></i><strong>MURASAME’S OBJECT ARCHIVE // EXHIBITION HALL</strong><span class="collection-build">RPG BUILD 02</span><button class="collection-close" type="button" aria-label="Close archive">×</button></header><div class="collection-rpg-stage"><canvas class="collection-game-canvas" width="640" height="400" tabindex="0" aria-label="Pixel RPG exhibition hall. Use WASD or arrow keys to move, E to inspect exhibits."></canvas><div class="collection-mobile-pad"><button data-move="up">▲</button><div><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div><button class="collection-mobile-inspect">E / INSPECT</button></div><div class="collection-rpg-caption">OBJECT ARCHIVE · EXPLORE THE HALL AND APPROACH A DISPLAY</div></div><footer class="collection-footer">6 EXHIBITS · WALK AROUND WITH WASD / ARROW KEYS · PRESS E TO INSPECT · ESC TO CLOSE</footer>';
+    $("#window-layer")?.append(opened);gameCanvas=$(".collection-game-canvas",opened);gameCtx=gameCanvas.getContext("2d");gameCtx.imageSmoothingEnabled=false;
+    $(".collection-close",opened).addEventListener("click",close);$(".collection-mobile-inspect",opened).addEventListener("click",()=>{if(nearby>=0)showDetail(nearby);});
+    $$(".collection-mobile-pad [data-move]",opened).forEach(btn=>{const key={up:"ArrowUp",down:"ArrowDown",left:"ArrowLeft",right:"ArrowRight"}[btn.dataset.move];btn.addEventListener("pointerdown",e=>{e.preventDefault();keys.add(key);btn.setPointerCapture(e.pointerId);});const stop=()=>keys.delete(key);btn.addEventListener("pointerup",stop);btn.addEventListener("pointercancel",stop);btn.addEventListener("lostpointercapture",stop);});
+    gameCanvas.focus();bindInput();lastTime=0;raf=requestAnimationFrame(tick);
   }
-  function bindLaunchers(){
-    document.querySelectorAll('[data-app="collection"]').forEach(el=>el.addEventListener("click",open));
-    document.addEventListener("keydown",e=>{if(e.key==="Escape"&&opened)close();});
-  }
+  function close(){closeDetail();cancelAnimationFrame(raf);keys.clear();opened?.remove();opened=null;gameCanvas=null;gameCtx=null;nearby=-1;}
+  function bindLaunchers(){document.querySelectorAll('[data-app="collection"]').forEach(el=>el.addEventListener("click",open));}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bindLaunchers,{once:true});else bindLaunchers();
 })();
