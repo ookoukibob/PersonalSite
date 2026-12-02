@@ -9,7 +9,7 @@
     {id:"stm32",short:"STM32",name:"地阔星 · STM32F103",model:"嘉立创 · STM32F103C8T6 development board",category:"ELECTRONICS / MCU",description:"A compact blue development board based on STM32F103C8T6, with central MCU, dual pin rows and USB/power components. Board revision details remain approximate.",specs:[["MCU","STM32F103C8T6"],["BOARD","立创·地阔星"],["LOGIC","3.3 V"],["TYPE","Development board"]]},
     {id:"esp32",short:"ESP32",name:"ESP32-S3 N16R8",model:"Espressif · DevKitC-1 original layout",category:"ELECTRONICS / MCU",description:"The original ESP32-S3-DevKitC-1 layout, represented with its module, dual pin headers, USB connectors and antenna end.",specs:[["MODULE","ESP32-S3-WROOM-1"],["FLASH","16 MB"],["PSRAM","8 MB"],["LAYOUT","Original DevKitC-1"]]}
   ];
-  let opened=null,gameCanvas=null,gameCtx=null,raf=0,lastTime=0,keys=new Set(),player={x:7,y:9.2,dir:"up",moving:false,step:0},nearby=-1,detail=null;
+  let opened=null,gameCanvas=null,gameCtx=null,raf=0,lastTime=0,keys=new Set(),player={x:7,y:9.2,dir:"up",moving:false,step:0},nearby=-1,detail=null,visited=new Set();
   let THREE=null,viewerRenderer=null,viewerScene=null,viewerCamera=null,viewerRoot=null,viewerFrame=0,viewerDrag=null,viewerObserver=null;
   const stands=[{x:3,y:3},{x:10,y:3},{x:3,y:7},{x:10,y:7},{x:6,y:2},{x:7,y:8}];
   function material(color, extra={}) { return new THREE.MeshStandardMaterial({color,roughness:.82,metalness:0.12,...extra}); }
@@ -129,6 +129,12 @@
     rect(ctx,0,0,640,400,"#171321");
     // dark outer void and checkerboard gallery floor
     for(let y=0;y<10;y++)for(let x=0;x<14;x++){const p=project(x,y);diamond(ctx,p.x,p.y,20,10,(x+y)%2?"#45334f":"#392b47","#624365");}
+    // Differentiated museum wings.
+    for(let y=1;y<9;y++)for(let x=1;x<5;x++){const p=project(x,y);diamond(ctx,p.x,p.y,19,9,"#493248");}
+    for(let y=1;y<9;y++)for(let x=9;x<13;x++){const p=project(x,y);diamond(ctx,p.x,p.y,19,9,"#303b50");}
+    for(let y=3;y<8;y++)for(let x=5;x<9;x++){const p=project(x,y);diamond(ctx,p.x,p.y,19,9,"#3c3a50");}
+    const sign=(x,y,label,color)=>{const p=project(x,y);rect(ctx,p.x-32,p.y-45,64,13,"#21172d");rect(ctx,p.x-32,p.y-45,64,2,color);ctx.font="7px monospace";ctx.textAlign="center";ctx.fillStyle="#f4e3f0";ctx.fillText(label,p.x,p.y-36);ctx.textAlign="left";};
+    sign(3,1,"MUSIC WING","#e58ab7");sign(10,1,"TECH WING","#7ee6df");sign(7,4,"MAKER LAB","#b8a0e9");
     // perimeter walls with pixel trim
     for(let x=0;x<14;x++){const p=project(x,-.15);diamond(ctx,p.x,p.y-12,20,12,"#8b557f","#c17da8");rect(ctx,p.x-19,p.y-23,38,7,"#74476e");}
     for(let y=0;y<10;y++){const p=project(-.15,y);diamond(ctx,p.x,p.y-12,20,12,"#6e456d","#b16b9a");}
@@ -140,8 +146,10 @@
     diamond(ctx,p.x,p.y-1,30,14,"#a64c79","#f0b0ce");
     // pillars
     for(const [x,y] of [[1,1],[12,1],[1,8],[12,8]]){const q=project(x,y);rect(ctx,q.x-5,q.y-35,10,29,"#71516f");rect(ctx,q.x-8,q.y-38,16,5,"#d48ab4");}
-    // lamps
+    // lamps and decorative benches
     for(const [x,y] of [[4,1],[9,1],[4,8],[9,8]]){const q=project(x,y);rect(ctx,q.x-2,q.y-34,4,10,"#9e76aa");rect(ctx,q.x-5,q.y-26,10,4,"#ffdf91");}
+    for(const [x,y] of [[1.8,5],[11.8,5]]){const q=project(x,y);rect(ctx,q.x-15,q.y-4,30,5,"#68415f");rect(ctx,q.x-13,q.y-8,26,4,"#a66b8e");}
+    ctx.font="8px monospace";ctx.fillStyle="#f6c5df";ctx.textAlign="center";ctx.fillText("ENTRANCE",320,386);ctx.textAlign="left";
   }
   function drawItemPixel(ctx,index,x,y){
     ctx.save();ctx.translate(x,y);
@@ -152,13 +160,15 @@
     ctx.restore();
   }
   function drawStand(ctx,index){
-    const s=stands[index],p=project(s.x,s.y);
+    const s=stands[index],p=project(s.x,s.y),active=nearby===index;
+    if(active){ctx.globalAlpha=.35;diamond(ctx,p.x,p.y-10,31,17,"#58e8df");ctx.globalAlpha=1;}
     diamond(ctx,p.x,p.y+1,20,10,"#22192c","#11101a");
-    rect(ctx,p.x-16,p.y-18,32,17,"#49314e");rect(ctx,p.x-18,p.y-21,36,5,"#a85f91");
+    rect(ctx,p.x-16,p.y-18,32,17,"#49314e");rect(ctx,p.x-18,p.y-21,36,5,active?"#58e8df":"#a85f91");
     drawItemPixel(ctx,index,p.x,p.y-24);
     rect(ctx,p.x-18,p.y-32,36,3,"#f1c7e1");
     // nameplate
-    rect(ctx,p.x-16,p.y+9,32,6,"#241a2e");rect(ctx,p.x-12,p.y+11,24,2,"#d88ab6");
+    rect(ctx,p.x-16,p.y+9,32,6,"#241a2e");rect(ctx,p.x-12,p.y+11,24,2,visited.has(index)?"#58e8df":"#d88ab6");
+    if(active){ctx.font="7px monospace";ctx.textAlign="center";ctx.fillStyle="#8ff4e9";ctx.fillText("!",p.x,p.y-38);ctx.textAlign="left";}
   }
   function drawMurasame(ctx,x,y,dir,step){
     // A compact hand-authored pixel sprite: silver hair, dark ribbon, shrine maiden outfit.
@@ -187,7 +197,8 @@
   function drawHud(ctx){
     rect(ctx,8,8,208,31,"#17101fdc");rect(ctx,8,8,208,2,"#df8bb9");rect(ctx,8,37,208,2,"#6e477a");
     ctx.font="8px monospace";ctx.fillStyle="#8cf3e8";ctx.fillText("MURASAME // OBJECT ARCHIVE",16,21);ctx.fillStyle="#f2dced";ctx.fillText("WASD / ARROWS  MOVE   E  INSPECT",16,32);
-    rect(ctx,516,8,116,25,"#17101fdc");ctx.fillStyle="#f1c9df";ctx.fillText("EXHIBITS  "+catalog.length+" / "+catalog.length,527,24);
+    rect(ctx,516,8,116,25,"#17101fdc");ctx.fillStyle="#f1c9df";ctx.fillText("DISCOVERED  "+visited.size+" / "+catalog.length,524,24);
+    const wing=player.x<5.5?"MUSIC WING":player.x>8.5?"TECH WING":"MAKER LAB";rect(ctx,516,39,116,17,"#17101fdc");ctx.fillStyle="#8ff4e9";ctx.font="7px monospace";ctx.fillText(wing,524,50);
     if(nearby>=0){const item=catalog[nearby];rect(ctx,174,350,292,38,"#17101fee");rect(ctx,174,350,292,2,"#58e8df");ctx.fillStyle="#fff0f8";ctx.font="bold 10px monospace";ctx.textAlign="center";ctx.fillText("["+item.short+"]  "+item.name,320,366);ctx.fillStyle="#58e8df";ctx.font="9px monospace";ctx.fillText("PRESS  E  /  SPACE  TO INSPECT",320,380);ctx.textAlign="left";}
     else {ctx.fillStyle="#c8b0c8";ctx.font="8px monospace";ctx.fillText("WANDER AROUND · FIND THE SIX EXHIBITS",16,389);}
   }
@@ -204,8 +215,19 @@
   function canMove(x,y){if(x<.55||y<.55||x>13.35||y>9.25)return false;return !stands.some(s=>Math.hypot(x-s.x,y-s.y)<.72);}
   function tick(t){
     if(!opened?.isConnected)return;raf=requestAnimationFrame(tick);const dt=Math.min(.04,(t-lastTime)/1000||0);lastTime=t;
-    let dx=0,dy=0;if(keys.has("ArrowLeft")||keys.has("a")){dx-=1;player.dir="left";}if(keys.has("ArrowRight")||keys.has("d")){dx+=1;player.dir="right";}if(keys.has("ArrowUp")||keys.has("w")){dy-=1;player.dir="up";}if(keys.has("ArrowDown")||keys.has("s")){dy+=1;player.dir="down";}
-    if(dx||dy){const len=Math.hypot(dx,dy);dx=dx/len*dt*3.0;dy=dy/len*dt*3.0;const nx=player.x+dx,ny=player.y+dy;if(canMove(nx,player.y))player.x=nx;if(canMove(player.x,ny))player.y=ny;player.moving=true;player.step=Math.floor(t/150)%2;}else player.moving=false;
+    let sx=0,sy=0;
+    if(keys.has("ArrowLeft")||keys.has("a")){sx-=1;player.dir="left";}
+    if(keys.has("ArrowRight")||keys.has("d")){sx+=1;player.dir="right";}
+    if(keys.has("ArrowUp")||keys.has("w")){sy-=1;player.dir="up";}
+    if(keys.has("ArrowDown")||keys.has("s")){sy+=1;player.dir="down";}
+    if(sx||sy){
+      const len=Math.hypot(sx,sy);sx/=len;sy/=len;
+      const dx=(sx+sy)*.5*dt*4.2,dy=(sy-sx)*.5*dt*4.2;
+      const nx=player.x+dx,ny=player.y+dy;
+      if(canMove(nx,player.y))player.x=nx;
+      if(canMove(player.x,ny))player.y=ny;
+      player.moving=true;player.step=Math.floor(t/145)%2;
+    }else player.moving=false;
     nearby=nearestExhibit();drawGame();
   }
   function closeViewer(){cancelAnimationFrame(viewerFrame);viewerObserver?.disconnect();viewerObserver=null;if(viewerRoot){viewerRoot.traverse(o=>{o.geometry?.dispose();if(o.material&&!Array.isArray(o.material))o.material.dispose();});}if(viewerRenderer){viewerRenderer.dispose();viewerRenderer.domElement.remove();viewerRenderer=null;}viewerScene=null;viewerCamera=null;viewerRoot=null;viewerDrag=null;}
@@ -224,7 +246,7 @@
     }catch(e){const host=$("#collection-detail-view",detail);if(host)host.textContent="3D VIEW UNAVAILABLE · "+(e?.message||"WebGL unavailable");}
   }
   function showDetail(index){
-    if(detail)closeDetail();const item=catalog[index];detail=document.createElement("div");detail.className="collection-detail";detail.setAttribute("role","dialog");detail.setAttribute("aria-modal","true");detail.setAttribute("aria-label",item.name);
+    if(detail)closeDetail();visited.add(index);const item=catalog[index];detail=document.createElement("div");detail.className="collection-detail";detail.setAttribute("role","dialog");detail.setAttribute("aria-modal","true");detail.setAttribute("aria-label",item.name);
     detail.innerHTML='<div class="collection-detail-panel"><header class="collection-detail-head"><span>EXHIBIT / '+String(index+1).padStart(2,"0")+'</span><button type="button" class="collection-detail-close" aria-label="Close details">×</button></header><div class="collection-detail-content"><div class="collection-detail-view" id="collection-detail-view"><span>LOADING 3D OBJECT...</span></div><section class="collection-detail-info"><div class="collection-detail-category">'+item.category+'</div><h2></h2><div class="collection-detail-model"></div><p class="collection-detail-description"></p><div class="collection-detail-specs"></div><div class="collection-detail-tip">DRAG THE OBJECT TO ROTATE · ESC TO RETURN</div></section></div></div>';
     const panel=$(".collection-detail-panel",detail);$("h2",panel).textContent=item.name;$(".collection-detail-model",panel).textContent=item.model;$(".collection-detail-description",panel).textContent=item.description;
     const specs=$(".collection-detail-specs",panel);item.specs.forEach(([k,v])=>{const row=document.createElement("div");row.className="collection-detail-spec";const a=document.createElement("span"),b=document.createElement("b");a.textContent=k;b.textContent=v;row.append(a,b);specs.append(row);});
@@ -248,7 +270,7 @@
     $("#window-layer")?.append(opened);gameCanvas=$(".collection-game-canvas",opened);gameCtx=gameCanvas.getContext("2d");gameCtx.imageSmoothingEnabled=false;
     $(".collection-close",opened).addEventListener("click",close);$(".collection-mobile-inspect",opened).addEventListener("click",()=>{if(nearby>=0)showDetail(nearby);});
     $$(".collection-mobile-pad [data-move]",opened).forEach(btn=>{const key={up:"ArrowUp",down:"ArrowDown",left:"ArrowLeft",right:"ArrowRight"}[btn.dataset.move];btn.addEventListener("pointerdown",e=>{e.preventDefault();keys.add(key);btn.setPointerCapture(e.pointerId);});const stop=()=>keys.delete(key);btn.addEventListener("pointerup",stop);btn.addEventListener("pointercancel",stop);btn.addEventListener("lostpointercapture",stop);});
-    gameCanvas.focus();lastTime=0;raf=requestAnimationFrame(tick);
+    player={x:7,y:9.2,dir:"up",moving:false,step:0};nearby=-1;visited.clear();gameCanvas.focus();lastTime=0;raf=requestAnimationFrame(tick);
   }
   function close(){closeDetail();cancelAnimationFrame(raf);keys.clear();opened?.remove();opened=null;gameCanvas=null;gameCtx=null;nearby=-1;}
   function bindLaunchers(){document.querySelectorAll('[data-app="collection"]').forEach(el=>el.addEventListener("click",open));bindInput();}
