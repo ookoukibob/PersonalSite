@@ -9,6 +9,87 @@
   const contextMenu = $("#context-menu");
   const toast = $("#desktop-toast");
   let zIndex = 20;
+  const translations = {
+    "NEEDY / DESKTOP SYSTEM":"NEEDY / 桌面系统","PERSONAL WEBSPACE // 2009-2026":"个人网络空间 // 2009-2026",
+    "CONNECTION ESTABLISHED / USER DETECTED":"连接已建立 / 检测到用户","GOOD ":"晚安，","EVENING":"夜晚","INTERNET ANGEL.":"互联网天使。",
+    "Choose your identity to enter the desktop.":"选择身份以进入桌面。","ONLINE // LOCAL USER":"在线 // 本地用户",
+    "DON’T FORGET TO SAVE YOUR SANITY.":"别忘了保存你的理智。","© OOKOUKIBOB / NO FUTURE IS LOADING":"© OOKOUKIBOB / 未来仍未加载",
+    "PERSONAL WEBSPACE ":"个人网络空间 ","EST. 2009":"始于 2009","ALL SYSTEMS UNFINISHED":"所有系统尚未完成",
+    "PROJECTS.EXE":"项目.EXE","RESEARCH.EXE":"研究.EXE","NOTES.TXT — TEXT EDITOR":"笔记.TXT — 文本编辑器","MUSIC.PLAYER":"音乐播放器","ABOUT.EXE":"关于.EXE","BLOG.EXE":"博客.EXE","TERMINAL — COMMAND LINE":"终端 — 命令行","Projects":"项目","Research":"研究","Notes.txt":"笔记.txt","Music":"音乐","About":"关于","Blog":"博客","Terminal":"终端","GitHub":"GitHub","Whispr":"Whispr","X":"X","Browser":"浏览器",
+    "DESKTOP STATUS":"桌面状态","LIVE":"实时","LOADING DATE":"正在读取日期","NOW EXPLORING":"当前探索","SOFTWARE / SCIENCE":"软件 / 科学",
+    "OPEN TABS IN BRAIN":"脑内打开的标签页","curiosity.exe is still running":"curiosity.exe 仍在运行","Make something":"做点","interesting.":"有意思的事。","PERSONAL MOTTO / UNOFFICIAL":"个人座右铭 / 非正式",
+    "PROJECT SPOTLIGHT":"项目聚焦","OPEN PROJECT ↗":"查看项目 ↗","DOUBLE-CLICK TO OPEN":"双击打开","WELCOME TO MY LITTLE CORNER OF THE INTERNET":"欢迎来到我的互联网小角落",
+    "PINNED APPLICATIONS":"固定应用","PERSONAL DESKTOP":"个人桌面","SESSION: GUEST":"会话：访客","↻ RESTART":"↻ 重启","Open terminal":"打开终端","Refresh desktop":"刷新桌面","About this desktop":"关于此桌面",
+    "START":"开始","Switch interface language":"切换界面语言","Switch language":"切换语言",
+    "PREV":"上一首","PLAY":"播放","PAUSE":"暂停","NEXT":"下一首","VOLUME":"音量","NOW PLAYING":"正在播放",
+    "01 / PROJECT DIRECTORY":"01 / 项目目录","Things I made.":"我做过的东西。","A collection of tools, experiments and software projects. Select a repository to inspect the public source.":"这里收集了工具、实验和软件项目。选择仓库以查看公开源代码。",
+    "OPEN REPOSITORY ↗":"打开仓库 ↗","PUBLIC REPOSITORIES ONLY · PRIVATE WORK IS NOT LINKED":"仅列出公开仓库 · 不展示私人项目",
+    "02 / RESEARCH SOFTWARE":"02 / 研究软件","A computational neuropharmacology platform for exploring relationships between molecules and CNS-related targets.":"一个用于探索分子与中枢神经系统相关靶点关系的计算神经药理学平台。",
+    "FEATURED PROJECT / PRIVATE REPOSITORY":"重点项目 / 私有仓库","Evidence before confidence.":"证据先于置信度。","Designed to keep model predictions, measured experimental data and hypothesised mechanisms explicitly separate, with provenance attached to reported values.":"明确区分模型预测、实验测量数据与假设机制，并为报告值保留数据来源。",
+    "CNS TARGETS":"中枢神经系统靶点","MEASUREMENTS":"测量记录","COMPOUNDS":"化合物","TARGETS MODELLED":"已建模靶点",
+    "Research principles":"研究原则","Prediction ≠ measurement":"预测 ≠ 测量","Predicted activity and experimental records are represented as different evidence types.":"预测活性与实验记录作为不同证据类型呈现。",
+    "Score ≠ probability":"分数 ≠ 概率","Scores are not presented as probabilities unless calibrated for that interpretation.":"除非经过相应校准，否则不会将分数解释为概率。",
+    "Absence ≠ inactivity":"缺失 ≠ 无活性","Missing evidence is not treated as proof that a compound is inactive.":"不会将缺乏证据视为化合物无活性的证明。",
+    "Reproducibility":"可复现性","Reports are designed to retain dataset hashes, model versions and split manifests.":"报告会保留数据集哈希、模型版本与数据划分清单。",
+    "External validation remains pending. This is research software, not a clinical decision-support tool, diagnosis system or efficacy-prediction service. The repository is private and is intentionally not linked here.":"外部验证尚未完成。这是研究软件，不是临床决策支持、诊断或疗效预测工具。仓库为私有，因此不会在此提供链接。",
+    "03 / SCRATCHPAD":"03 / 备忘录","A small public notebook index. No private drafts or personal data live here.":"公开笔记索引。这里不存放私人草稿或个人数据。",
+    "How this desktop works":"桌面使用说明","Double-click desktop icons, use the Start menu, or type":"双击桌面图标、使用开始菜单，或在终端输入",
+    "Current interests":"当前兴趣","Software architecture · computational pharmacology · rhythm · philosophy.":"软件架构 · 计算药理学 · 节奏 · 哲学。",
+    "Keep making things":"继续创造","Build, test, document, repeat.":"构建、测试、记录、重复。","STATIC PUBLIC NOTES · EDITABLE NOTE STORAGE NOT ENABLED":"静态公开笔记 · 尚未启用可编辑存储",
+    "04 / AUDIO LIBRARY":"04 / 音频库","Three piano pieces":"三首钢琴曲","PREV":"上一首","VOLUME":"音量",
+    "05 / README":"05 / 自述","Curiosity first. Make it tangible.":"好奇心优先，让想法成为现实。","This desktop is a living index of projects, experiments and interests. A place to collect work, document what is being explored and leave room for whatever comes next.":"这个桌面是项目、实验与兴趣的动态索引，用来收集作品、记录正在探索的方向，也为下一步留出空间。",
+    "Interest inventory":"兴趣清单","Computer science & engineering":"计算机科学与工程","Software architecture, programming languages and embedded systems.":"软件架构、编程语言与嵌入式系统。",
+    "Pharmacology & life science":"药理学与生命科学","Neuropharmacology, molecular interactions and computational biology.":"神经药理学、分子相互作用与计算生物学。",
+    "Music & rhythm":"音乐与节奏","Woodwinds, drums, bass, unusual meters and sound.":"木管乐器、鼓、贝斯、非常规拍号与声音。",
+    "Philosophy & ideas":"哲学与思想","Mind, knowledge, causality and how we make sense of the world.":"心智、知识、因果关系，以及我们如何理解世界。",
+    "06 / TRANSMISSIONS":"06 / 讯息","Blog archive":"博客归档","Nothing published. Yet.":"尚未发布内容。","This corner is reserved for notes, write-ups and occasional transmissions.":"这里将用于发布笔记、文章与不定期的想法。","NO POSTS IN THE ARCHIVE":"归档中暂无文章",
+    "07 / SYSTEM CONSOLE":"07 / 系统控制台","A tiny shell for navigating this personal desktop.":"用于浏览个人桌面的小型命令行。","Type ":"输入 "," to see available commands.":" 查看可用命令。",
+    "Minimize":"最小化","Maximize":"最大化","Close":"关闭","Open terminal":"打开终端","Minimize / restore ":"最小化 / 恢复 ",
+    "Audio could not be loaded. Try again.":"音频加载失败，请重试。","Desktop session restarted.":"桌面会话已重启。","Desktop refreshed.":"桌面已刷新。",
+    "NOW PLAYING":"正在播放","DOCUMENT READY":"文档已就绪","ARCHIVED SITE MIRROR":"归档站点镜像","LOCAL ARCHIVE":"本地归档","Open archive in a new tab":"在新标签页打开归档",
+    "Back":"后退","Forward":"前进","Reload":"重新加载","Previous project":"上一个项目","Next project":"下一个项目"
+  };
+  const originalText = new WeakMap();
+  function localizeTree(root=document){
+    if(currentLanguage==="en")return;
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    let node;
+    while((node=walker.nextNode())){
+      if(!originalText.has(node))originalText.set(node,node.nodeValue);
+      const raw=originalText.get(node),trimmed=raw.trim();
+      if(translations[trimmed])node.nodeValue=raw.replace(trimmed,translations[trimmed]);
+    }
+    $("[title],[aria-label]",root).forEach(el=>{
+      for(const attr of ["title","aria-label"]){
+        const value=el.getAttribute(attr);
+        if(value&&translations[value])el.setAttribute(attr,translations[value]);
+      }
+    });
+  }
+  let currentLanguage=localStorage.getItem("ookouki-language")==="zh"?"zh":"en";
+  function setLanguage(language){
+    currentLanguage=language==="zh"?"zh":"en";
+    localStorage.setItem("ookouki-language",currentLanguage);
+    document.documentElement.lang=currentLanguage==="zh"?"zh-CN":"en";
+    const toggle=$("#language-toggle");
+    if(toggle){toggle.textContent=currentLanguage==="zh"?"中文 / EN":"EN / 中文";toggle.title=currentLanguage==="zh"?"切换界面语言":"Switch language";toggle.setAttribute("aria-label",toggle.title);}
+    if(currentLanguage==="en"){
+      location.reload();
+      return;
+    }
+    localizeTree(document.body);
+    updateClock();
+    const status=$("#status-rotation");
+    if(status)status.textContent="软件 / 科学";
+  }
+  $("#language-toggle")?.addEventListener("click",()=>setLanguage(currentLanguage==="en"?"zh":"en"));
+  if(currentLanguage==="zh"){
+    document.documentElement.lang="zh-CN";
+    const toggle=$("#language-toggle");
+    if(toggle){toggle.textContent="中文 / EN";toggle.title="切换界面语言";toggle.setAttribute("aria-label",toggle.title);}
+    localizeTree(document.body);
+  }
+
   let activeWindow = null;
   let toastTimer;
 
@@ -47,7 +128,8 @@
   };
 
   function notify(message){
-    toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);
+    const zhMessages={"Audio could not be loaded. Try again.":"音频加载失败，请重试。","Desktop session restarted.":"桌面会话已重启。","Desktop refreshed.":"桌面已刷新。"};
+    toast.textContent=currentLanguage==="zh"?(zhMessages[message]||message):message;toast.classList.add("show");clearTimeout(toastTimer);
     toastTimer=setTimeout(()=>toast.classList.remove("show"),2200);
   }
   function focusWindow(win){
@@ -99,7 +181,9 @@
     if(app.height)win.style.height="min("+app.height+"px, calc(100% - 92px))";
     win.innerHTML='<div class="app-titlebar"><span class="app-led"></span><span class="app-title">'+app.title+'</span><button class="window-control minimize" title="Minimize" aria-label="Minimize">—</button><button class="window-control maximize" title="Maximize" aria-label="Maximize">□</button><button class="window-control close" title="Close" aria-label="Close">×</button></div><div class="app-content">'+app.html()+'</div>';
     layer.append(win);
+    localizeTree(win);
     const task=document.createElement("button");task.className="task-app";task.dataset.window=id;task.innerHTML='<i>'+app.icon+'</i><span>'+app.title.replace(".EXE","").replace(" — COMMAND LINE","")+'</span>';task.title="Minimize / restore "+app.title;taskApps.append(task);
+    localizeTree(task);
     task.addEventListener("click",()=>{if(win.classList.contains("minimized")){win.classList.remove("minimized");focusWindow(win);}else if(activeWindow===win){minimizeWindow(win);}else focusWindow(win);});
     $(".close",win).addEventListener("click",()=>closeWindow(win));
     $(".minimize",win).addEventListener("click",()=>minimizeWindow(win));
@@ -240,9 +324,9 @@
     spotlightIndex=(index+projectData.length)%projectData.length;
     const p=projectData[spotlightIndex];
     $("#spotlight-counter").textContent=String(spotlightIndex+1).padStart(2,"0")+" / "+String(projectData.length).padStart(2,"0");
-    $("#spotlight-type").textContent=p.type;
+    $("#spotlight-type").textContent=currentLanguage==="zh"?({"DESKTOP + EMBEDDED":"桌面端 + 嵌入式","SCIENTIFIC SOFTWARE":"科学软件","MUSIC + WEB AUDIO":"音乐 + Web Audio","CREATIVE TOOLING":"创意工具","KNOWLEDGE + HARM REDUCTION":"知识库 + 减害"}[p.type]||p.type):p.type;
     $("#spotlight-title").textContent=p.name;
-    $("#spotlight-desc").textContent=p.desc;
+    $("#spotlight-desc").textContent=currentLanguage==="zh"?({"A Windows text-input toolkit with virtual HID, SendInput and ESP32-S3 backends, plus a flexible input-mapping engine.":"一套 Windows 文本输入工具，支持 virtual HID、SendInput、ESP32-S3 后端与灵活的输入映射引擎。","A transparent pharmacology calculation environment with explicit inputs, traceable calculations and data provenance.":"透明的药理学计算环境，提供明确输入、可追溯计算与数据溯源。","An offline metronome for arbitrary time signatures, custom groupings, accents and simultaneous rhythmic layers.":"支持任意拍号、自定义分组、重音与多层节奏的离线节拍器。","A Python tool that turns local video into looping animations built from GitHub-style contribution squares.":"将本地视频转换为 GitHub 贡献方格风格循环动画的 Python 工具。","A public knowledge base focused on psychoactive-substance safety, evidence-informed education and harm reduction.":"聚焦精神活性物质安全、循证教育与减害的公开知识库。"}[p.desc]||p.desc):p.desc;
     $("#spotlight-tags").replaceChildren(...p.tags.map(tag=>{const el=document.createElement("span");el.textContent=tag;return el;}));
     $("#spotlight-link").href=p.url;
     const bar=$("#spotlight-progress");
@@ -260,10 +344,11 @@
 
   function updateClock(){
     const now=new Date(),time=new Intl.DateTimeFormat(undefined,{hour:"2-digit",minute:"2-digit",hour12:false}).format(now);
-    const date=new Intl.DateTimeFormat(undefined,{weekday:"short",month:"short",day:"numeric"}).format(now).toUpperCase();
+    const date=new Intl.DateTimeFormat(currentLanguage==="zh"?"zh-CN":"en-US",{weekday:"short",month:"short",day:"numeric"}).format(now).toUpperCase();
     $("#clock").textContent=time;$("#tray-clock").textContent=time;$("#widget-clock").textContent=time;$("#widget-date").textContent=date;
   }
   updateClock();setInterval(updateClock,1000);
   const statuses=["SOFTWARE / SCIENCE","MUSIC / RHYTHM","STRANGE QUESTIONS","MAKING SMALL TOOLS"];
-  let statusIndex=0;setInterval(()=>{$("#status-rotation").textContent=statuses[++statusIndex%statuses.length];},4800);
+  const zhStatuses=["软件 / 科学","音乐 / 节奏","奇怪的问题","制作小工具"];
+  let statusIndex=0;setInterval(()=>{$("#status-rotation").textContent=(currentLanguage==="zh"?zhStatuses:statuses)[++statusIndex%statuses.length];},4800);
 })();
