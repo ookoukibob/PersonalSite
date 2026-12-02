@@ -2,8 +2,8 @@
   "use strict";
   const $=(q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
   const catalog=[
-    {id:"gpu",short:"GPU",name:"DUAL GeForce RTX 4070 SUPER",model:{en:"ASUS DUAL · NVIDIA Ada Lovelace",zh:"华硕 DUAL · NVIDIA Ada Lovelace"},category:"COMPUTING / GRAPHICS",description:{en:"A shard of the Silicon Age, forged for worlds that exist only in light. Twin axial fans guard its dark alloy heart; beneath the armour, twelve gigabytes of GDDR6X carry the weight of rendered realms. A prized engine for any maker's workshop.",zh:"硅之时代留下的造物，专为光影构筑的异世界而生。双风扇如守门者般护卫着深色合金核心，十二 GB GDDR6X 显存则承载着无数被渲染出的世界。对于任何造物者而言，这都是一件值得珍藏的动力核心。"},specs:[["GPU","GeForce RTX 4070 SUPER"],["COOLER","ASUS DUAL · 2 fans"],["MEMORY","12 GB GDDR6X"],["FORM","Dual-slot class"]]},
-    {id:"trbx",short:"BASS 01",name:"TRBX304 · White",model:{en:"Yamaha · 4-string electric bass",zh:"Yamaha · 四弦电贝斯"},category:"INSTRUMENTS / BASS",description:{en:"A companion for the low end of the world. Its pale body bears the scars of countless imagined rehearsals; four strings descend from a long, steady neck, ready to turn silence into a pulse. The twin pickups are its twin voices: one for weight, one for bite.",zh:"一件为世界低频而生的同行者。洁白的琴身仿佛承载着无数次尚未发生的排练；四根琴弦沿着修长而稳定的琴颈延伸，随时准备将寂静化作脉搏。双拾音器是它的两种声音：一者厚重，一者锋利。"},specs:[["MODEL","TRBX304"],["FINISH","White"],["STRINGS","4"],["MAKER","Yamaha"]]},
+    {id:"gpu",short:"GPU",name:"ASUS DUAL GeForce RTX 4070 SUPER",model:{en:"ASUS · DUAL-RTX4070S-O12G",zh:"华硕 · DUAL-RTX4070S-O12G"},category:"COMPUTING / GRAPHICS",description:{en:"The ASUS Dual GeForce RTX 4070 SUPER OC: a compact dual-fan card with a 2.56-slot cooler, protective backplate and 12 GB of GDDR6X memory.",zh:"华硕 DUAL GeForce RTX 4070 SUPER OC：双风扇紧凑型显卡，采用 2.56 槽散热器、金属背板与 12 GB GDDR6X 显存。"},specs:[["MODEL","DUAL-RTX4070S-O12G"],["DIMENSIONS","267 × 134 × 51 mm"],["COOLER","2 × Axial-tech fans"],["MEMORY","12 GB GDDR6X"],["POWER","16-pin · 2.56 slots"]]},
+    {id:"trbx",short:"BASS 01",name:"TRBX304 · White",model:{en:"Yamaha · 4-string active electric bass",zh:"Yamaha · 四弦主动式电贝斯"},category:"INSTRUMENTS / BASS",description:{en:"A white Yamaha TRBX304 with its sculpted mahogany body, two ceramic M3 humbuckers, rosewood fingerboard and five-way Performance EQ system.",zh:"白色 Yamaha TRBX304，采用立体切削桃花芯木琴身、两组陶瓷 M3 双线圈拾音器、玫瑰木指板与五档 Performance EQ 系统。"},specs:[["MODEL","TRBX304 WH"],["BODY","Mahogany · gloss"],["PICKUPS","2 × Ceramic humbuckers"],["FRETS","24"],["SCALE","34 in / 863.6 mm"],["CONTROLS","Volume · balance · 2-band EQ · 5-way EQ"]]},
     {id:"pinkmist",short:"BASS 02",name:"Jazz Bass · Pink Mist",model:{en:"Fender Made in Japan Hybrid II 2026 Collection",zh:"Fender 日本制造 Hybrid II 2026 限定系列"},category:"INSTRUMENTS / BASS",description:{en:"A 2026 limited-edition Made in Japan Hybrid II Jazz Bass in Pink Mist satin. Its alder body, eggshell pickguard, rosewood fingerboard and two Hybrid II single-coil pickups preserve the familiar Jazz Bass silhouette and layout.",zh:"Fender 日本制造 Hybrid II 2026 限定款 Jazz Bass，Pink Mist 缎面配色。桤木琴身、蛋壳白护板、玫瑰木指板与两组 Hybrid II 单线圈拾音器，保留了经典 Jazz Bass 的轮廓与布局。"},specs:[["MODEL","5662100394"],["COLLECTION","2026 Limited"],["FINISH","Pink Mist Satin"],["BODY","Alder"],["PICKUPS","2 × Single Coil"],["FINGERBOARD","Rosewood · 21 frets"],["SCALE","34 in / 864 mm"],["HARDWARE","Vintage-style · 4 saddle"]]},
     {id:"macbook",short:"MAC",name:"MacBook Air M4 · Silver",model:{en:"Apple · Silver",zh:"Apple · 银色"},category:"COMPUTING / LAPTOP",description:{en:"A travelling scriptorium from the modern age. Silent, light and impossibly composed, its M4 heart turns sketches into systems and passing thoughts into finished work. The silver shell has seen many journeys; the next page is still unwritten.",zh:"来自现代的便携书斋。静默、轻盈而从容，M4 核心能将草图化为系统，将一闪而过的念头变成完整作品。银色外壳已走过许多旅途，而下一页仍等待书写。"},specs:[["CHIP","Apple M4"],["FINISH","Silver"],["FORM","MacBook Air"],["GENERATION","M4"]]},
     {id:"stm32",short:"STM32",name:{en:"JLC Blue Pill · STM32F103",zh:"地阔星 · STM32F103"},model:{en:"嘉立创 · STM32F103C8T6 development board",zh:"嘉立创 · STM32F103C8T6 开发板"},category:"ELECTRONICS / MCU",description:{en:"A small blue altar to deliberate machines. At its centre rests the STM32F103C8T6, surrounded by rows of exposed pins like dormant runes. Apply power, write the incantation, and the board will answer in logic levels.",zh:"一座献给精密机器的蓝色小祭坛。STM32F103C8T6 静卧于中央，两侧引脚如沉睡的符文排列。接通电源，写下指令，这块电路板便会以逻辑电平回应。"},specs:[["MCU","STM32F103C8T6"],["BOARD","立创·地阔星"],["LOGIC","3.3 V"],["TYPE","Development board"]]},
@@ -11,7 +11,7 @@
   ];
   const language=()=>document.documentElement.lang==="zh-CN"?"zh":"en";
   const local=value=>value&&typeof value==="object"?(value[language()]||value.en):value;
-  const labels={zh:{category:{"COMPUTING / GRAPHICS":"计算机 / 图形处理","INSTRUMENTS / BASS":"乐器 / 贝斯","COMPUTING / LAPTOP":"计算机 / 笔记本","ELECTRONICS / MCU":"电子 / 微控制器"},spec:{"COOLER":"散热器","MEMORY":"显存","FORM":"规格","FINISH":"表面颜色","STRINGS":"弦数","MAKER":"制造商","COLLECTION":"系列","MODEL":"型号","CHIP":"芯片","GENERATION":"代际","BOARD":"开发板","LOGIC":"逻辑电压","TYPE":"类型","MODULE":"模组","FLASH":"闪存","PSRAM":"伪静态内存","LAYOUT":"布局"},value:{"ASUS DUAL · 2 fans":"ASUS DUAL · 双风扇","Dual-slot class":"双槽规格","White":"白色","Silver":"银色","Original DevKitC-1":"DevKitC-1 原版布局"}}};
+  const labels={zh:{category:{"COMPUTING / GRAPHICS":"计算机 / 图形处理","INSTRUMENTS / BASS":"乐器 / 贝斯","COMPUTING / LAPTOP":"计算机 / 笔记本","ELECTRONICS / MCU":"电子 / 微控制器"},spec:{"COOLER":"散热器","MEMORY":"显存","FORM":"规格","FINISH":"表面颜色","STRINGS":"弦数","MAKER":"制造商","COLLECTION":"系列","MODEL":"型号","CHIP":"芯片","GENERATION":"代际","BOARD":"开发板","LOGIC":"逻辑电压","TYPE":"类型","MODULE":"模组","FLASH":"闪存","PSRAM":"伪静态内存","LAYOUT":"布局"},value:{"ASUS DUAL · 2 fans":"ASUS DUAL · 双风扇","Dual-slot class":"双槽规格","White":"白色","Silver":"银色","Original DevKitC-1":"DevKitC-1 原版布局","Pink Mist Satin":"Pink Mist 缎面粉雾色","Alder":"桤木","2 × Single Coil":"两组单线圈","Rosewood · 21 frets":"玫瑰木 · 21 品","34 in / 864 mm":"34 英寸 / 864 mm","Vintage-style · 4 saddle":"复古式四鞍琴桥","267 × 134 × 51 mm":"267 × 134 × 51 毫米","2 × Axial-tech fans":"两组 Axial-tech 风扇","12 GB GDDR6X":"12 GB GDDR6X","16-pin · 2.56 slots":"16 针供电 · 2.56 槽","Mahogany · gloss":"桃花芯木 · 亮光漆","2 × Ceramic humbuckers":"两组陶瓷双线圈","24":"24 品","34 in / 863.6 mm":"34 英寸 / 863.6 毫米","Volume · balance · 2-band EQ · 5-way EQ":"音量 · 平衡 · 双段 EQ · 五档 EQ"}}};
   const t=(en,zh)=>language()==="zh"?zh:en;
   let opened=null,gameStage=null,gameCanvas=null,gameCtx=null,raf=0,lastTime=0,keys=new Set(),player={x:7,y:9.2,dir:"up",moving:false,step:0},nearby=-1,detail=null,visited=new Set();
   let THREE=null,viewerRenderer=null,viewerScene=null,viewerCamera=null,viewerRoot=null,viewerFrame=0,viewerDrag=null,viewerObserver=null;
@@ -198,38 +198,104 @@
     return g;
   }
 
+  function makeTRBX304(parent){
+    const g=new THREE.Group();parent.add(g);g.position.y=.38;
+    const bodyShape=new THREE.Shape();
+    // Yamaha TRBX304's compact, sculpted double-cutaway silhouette.
+    bodyShape.moveTo(-.19,.53);
+    bodyShape.bezierCurveTo(-.34,.70,-.50,.77,-.58,.62);
+    bodyShape.bezierCurveTo(-.66,.48,-.54,.25,-.48,.08);
+    bodyShape.bezierCurveTo(-.42,-.10,-.50,-.28,-.58,-.46);
+    bodyShape.bezierCurveTo(-.66,-.67,-.39,-.83,-.08,-.84);
+    bodyShape.bezierCurveTo(.28,-.85,.56,-.69,.54,-.43);
+    bodyShape.bezierCurveTo(.53,-.24,.43,-.08,.45,.09);
+    bodyShape.bezierCurveTo(.48,.28,.65,.49,.57,.64);
+    bodyShape.bezierCurveTo(.49,.79,.32,.70,.18,.54);
+    bodyShape.bezierCurveTo(.10,.45,.04,.41,-.04,.42);
+    bodyShape.closePath();
+    const body=new THREE.Mesh(new THREE.ExtrudeGeometry(bodyShape,{depth:.22,bevelEnabled:true,bevelSegments:6,steps:1,bevelSize:.055,bevelThickness:.04}),material(0xf0f0ed,{metalness:.04,roughness:.24}));
+    body.position.z=-.12;body.castShadow=true;body.receiveShadow=true;g.add(body);
+
+    // Five-piece maple/mahogany neck and rosewood fingerboard.
+    const neckShape=new THREE.Shape();
+    neckShape.moveTo(-.105,.39);neckShape.lineTo(.105,.39);neckShape.lineTo(.082,2.58);neckShape.lineTo(-.082,2.58);neckShape.closePath();
+    const neck=new THREE.Mesh(new THREE.ExtrudeGeometry(neckShape,{depth:.11,bevelEnabled:false}),material(0x9d7558,{roughness:.58}));
+    neck.position.z=-.01;g.add(neck);
+    const boardShape=new THREE.Shape();
+    boardShape.moveTo(-.086,.42);boardShape.lineTo(.086,.42);boardShape.lineTo(.073,2.52);boardShape.lineTo(-.073,2.52);boardShape.closePath();
+    const board=new THREE.Mesh(new THREE.ShapeGeometry(boardShape),material(0x302a29,{roughness:.78}));
+    board.position.z=.105;g.add(board);
+
+    // 24 frets and pearl position markers.
+    const fretStart=.48,fretLength=1.90;
+    for(let fret=1;fret<=24;fret++){
+      const y=fretStart+fretLength*(1-Math.pow(2,-fret/12));
+      const w=.17-(y-fretStart)*.006;
+      box(g,0,y,.12,w,.009,.012,0xbcc4cb,{metalness:.88,roughness:.22});
+    }
+    for(const fret of [3,5,7,9,12,15,17,19,21,24]){
+      const y=fretStart+fretLength*(1-Math.pow(2,-fret/12));
+      if(fret===12){cylinder(g,-.03,y,.12,.012,.008,0xd9dce0,"z",16);cylinder(g,.03,y,.12,.012,.008,0xd9dce0,"z",16);}
+      else cylinder(g,0,y,.12,.013,.008,0xd9dce0,"z",16);
+    }
+
+    // Two Yamaha M3 ceramic double-coil pickups in black soapbar housings.
+    for(const y of [-.02,-.27]){
+      box(g,0,y,.15,.30,.105,.045,0x171a20,{metalness:.28,roughness:.42});
+      for(let i=0;i<4;i++)cylinder(g,-.09+i*.06,y,.178,.013,.012,0x9da5ae,"z",12);
+    }
+
+    // High-mass die-cast bridge, four saddles and 19 mm string spacing.
+    box(g,0,-.57,.14,.37,.075,.06,0x22262d,{metalness:.78,roughness:.3});
+    for(let i=0;i<4;i++){
+      const x=-.095+i*.063;
+      box(g,x,-.54,.18,.045,.045,.04,0x7e8790,{metalness:.82});
+      box(g,x,-.61,.17,.018,.07,.02,0xb5bdc5,{metalness:.9});
+    }
+
+    // Four rotary controls: master volume, pickup balancer and 2-band EQ.
+    for(const [x,y] of [[.39,-.17],[.45,-.34],[.35,-.48],[.23,-.34]]){
+      cylinder(g,x,y,.16,.052,.045,0x17191e,"z",24);
+      cylinder(g,x,y,.188,.012,.008,0x8b929a,"z",16);
+    }
+    // Five-position Performance EQ selector.
+    const switchBase=box(g,.13,-.56,.145,.12,.07,.035,0x20242b,{metalness:.5});
+    switchBase.rotation.z=-.3;
+    const lever=box(g,.13,-.56,.19,.018,.11,.018,0xc0c7ce,{metalness:.9});
+    lever.rotation.z=-.65;
+
+    // Four strings across pickups and nut.
+    const strings=material(0xdde2e6,{metalness:.95,roughness:.18});
+    for(let i=0;i<4;i++){
+      const x=-.045+i*.03;
+      const line=new THREE.Mesh(new THREE.CylinderGeometry(.0035,.0035,2.98,8),strings);
+      line.position.set(x,.91,.135);g.add(line);
+    }
+
+    // TRBX paddle headstock and 2+2 covered die-cast tuners.
+    box(g,0,2.54,.105,.18,.035,.045,0xe3e4e2);
+    const headShape=new THREE.Shape();
+    headShape.moveTo(-.08,2.54);headShape.lineTo(.08,2.54);
+    headShape.lineTo(.14,2.70);headShape.lineTo(.17,2.89);
+    headShape.quadraticCurveTo(.12,3.00,0,3.02);
+    headShape.quadraticCurveTo(-.15,2.99,-.16,2.86);
+    headShape.lineTo(-.12,2.69);headShape.closePath();
+    const head=new THREE.Mesh(new THREE.ExtrudeGeometry(headShape,{depth:.11,bevelEnabled:true,bevelSegments:3,bevelSize:.02,bevelThickness:.015}),material(0xf0f0ed,{roughness:.25}));
+    head.position.z=-.01;g.add(head);
+    for(let i=0;i<4;i++){
+      const side=i%2===0?-1:1,y=2.68+Math.floor(i/2)*.16,x=side*.15;
+      cylinder(g,x,y,.035,.035,.045,0x8c959f,"z",16);
+      box(g,x+side*.07,y,.035,.12,.024,.035,0x9da6af,{metalness:.88});
+    }
+    // Metal output-jack plate on the lower body edge.
+    box(g,.46,-.63,.105,.12,.13,.025,0x858d96,{metalness:.82});
+    cylinder(g,.46,-.63,.13,.035,.02,0x171b20,"z",16);
+    return g;
+  }
+
   function makeBass(parent,pink=false){
     if(pink){makePinkMistJazzBass(parent);return;}
-    const g=new THREE.Group();parent.add(g);
-    const bodyColor=0xf1eee8,edge=0x77716d,dark=0x272a32;
-    const body=new THREE.Shape();
-    body.moveTo(-.37,.28);body.bezierCurveTo(-.53,.53,-.38,.72,-.16,.67);
-    body.lineTo(-.10,.48);body.bezierCurveTo(-.04,.43,.04,.43,.10,.48);
-    body.lineTo(.16,.67);body.bezierCurveTo(.38,.72,.53,.53,.37,.28);
-    body.bezierCurveTo(.34,.10,.48,-.10,.42,-.30);body.bezierCurveTo(.37,-.55,.16,-.65,0,-.57);
-    body.bezierCurveTo(-.16,-.65,-.37,-.55,-.42,-.30);body.bezierCurveTo(-.48,-.10,-.34,.10,-.37,.28);
-    const bodyMesh=new THREE.Mesh(new THREE.ExtrudeGeometry(body,{depth:.20,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.045,bevelThickness:.035}),material(bodyColor,{metalness:.12,roughness:.34}));
-    bodyMesh.position.z=-.10;bodyMesh.castShadow=true;bodyMesh.receiveShadow=true;g.add(bodyMesh);
-    const guard=new THREE.Shape();guard.moveTo(-.20,.28);guard.quadraticCurveTo(0,.40,.22,.22);guard.lineTo(.25,-.24);guard.quadraticCurveTo(0,-.42,-.25,-.22);guard.closePath();
-    const guardMesh=new THREE.Mesh(new THREE.ShapeGeometry(guard),material(0xd8d9d7,{side:THREE.DoubleSide,roughness:.55}));
-    guardMesh.position.z=.145;g.add(guardMesh);
-    box(g,0,.83,-.005,.16,1.82,.13,0x9b704c,{roughness:.58});
-    box(g,0,.83,.075,.145,1.80,.025,0x282a32);
-    for(let i=0;i<17;i++){const y=.02+i*.097;box(g,0,y,.094,.148,.012,.012,0xc3c9d1,{metalness:.75});}
-    for(let i=0;i<4;i++){const x=-.045+i*.03;const wire=new THREE.Mesh(new THREE.CylinderGeometry(.006,.006,1.92,6),material(0xe1e5e8,{metalness:.85}));wire.position.set(x,.63,.12);g.add(wire);}
-    for(const y of [-.17,.08]){
-      box(g,0,y,.17,.31,.085,.045,0x181b22);
-      for(let i=0;i<4;i++)cylinder(g,-.105+i*.07,y,.202,.018,.012,0x929ba7,"z",10);
-    }
-    box(g,0,-.34,.17,.34,.045,.055,0xb8c1cb,{metalness:.78});
-    for(let i=0;i<3;i++)cylinder(g,.23+i*.065,-.25,.18,.032,.028,0xcbd0d6,"z",12);
-    box(g,0,1.77,0,.22,.14,.19,bodyColor);
-    for(let i=0;i<4;i++){
-      const x=-.09+i*.06;
-      box(g,x,1.82,.02,.035,.10,.10,0x9ca7b2,{metalness:.7});
-      box(g,x+(i%2?-.09:.09),1.82,.02,.10,.025,.035,0xcbd1d7,{metalness:.8});
-    }
-    g.rotation.x=-.035;g.rotation.z=-.10;return g;
+    makeTRBX304(parent);
   }
 
   function makeGPU(parent){
@@ -521,7 +587,7 @@
     try{
       THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");if(!detail?.isConnected)return;
       const host=$("#collection-detail-view",detail);viewerScene=new THREE.Scene();viewerScene.background=new THREE.Color(0x100d18);
-      viewerCamera=new THREE.PerspectiveCamera(35,1,.1,60);viewerCamera.position.set(4.5,3.1,5.8);viewerCamera.lookAt(0,.1,0);
+      viewerCamera=new THREE.PerspectiveCamera(35,1,.1,60);const isBass=catalog[index].id==="trbx"||catalog[index].id==="pinkmist";viewerCamera.position.set(4.5,isBass?4.0:3.1,isBass?6.8:5.8);viewerCamera.lookAt(0,isBass?1.12:.1,0);
       viewerRenderer=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:"low-power"});viewerRenderer.setPixelRatio(1);viewerRenderer.shadowMap.enabled=true;viewerRenderer.outputColorSpace=THREE.SRGBColorSpace;host.append(viewerRenderer.domElement);
       viewerScene.add(new THREE.HemisphereLight(0xe8c9e8,0x1c1728,2));const key=new THREE.DirectionalLight(0xffc9e4,3);key.position.set(4,7,5);key.castShadow=true;viewerScene.add(key);const fill=new THREE.PointLight(0x58e8df,18,12);fill.position.set(-4,2,1);viewerScene.add(fill);
       buildModel(index);
