@@ -1,31 +1,27 @@
-# OokoukiBob — Personal Site
+# OokoukiBob — Personal Webspace
 
-A static personal portfolio built with HTML, CSS and vanilla JavaScript.
+Welcome to my little corner of the internet: a personal desktop for projects, research, music, experiments and unfinished ideas.
 
-## Deploy to GitHub Pages
+**Curiosity first. Make it tangible.**
 
-1. Open **Settings → Pages**.
-2. Under **Build and deployment**, choose **GitHub Actions** as the source.
-3. The workflow at `.github/workflows/pages.yml` deploys the repository root on every push to `main`.
-4. Once the first deployment succeeds, the site will be available at:
+## Explore
 
-   `https://ookoukibob.github.io/PersonalSite/`
+- **Projects** — small tools and software built to solve problems, explore ideas and make things work.
+- **Research** — computational pharmacology and experiments at the intersection of software and life science.
+- **Notes** — a public notebook of interests, observations and things worth keeping.
+- **Music** — a small listening room for pieces that deserve another play.
+- **Collection** — a pixel-art exhibition hall. Walk around, meet the exhibits and inspect the objects up close.
+- **About** — a little more about the interests behind this space.
+- **Blog** — reserved for future notes and transmissions.
 
-If this repository is renamed to `ookoukibob.github.io`, the site URL becomes `https://ookoukibob.github.io/`.
+## A few things you'll find here
 
-## Privacy
+- **TextDeck** — a flexible text-input toolkit connecting Windows, virtual keyboards and embedded hardware.
+- **Neuropharmacology Sandbox** — a computational workspace for exploring pharmacology data and traceable calculations.
+- **Polyrhythmic Metronome** — an offline rhythm playground for unusual meters, layered patterns and custom accents.
+- **Contribution Grid GIF** — turns video into looping mosaics inspired by GitHub contribution graphs.
+- **PsyDrugs Wiki** — an archived community knowledge project focused on safer-use information and harm reduction.
 
-The public site currently includes only:
-- The public GitHub projects linked in the project section.
-- The interests section.
-- The display name **OokoukiBob**.
+This space is always a work in progress. Look around, open a few windows, and stay curious.
 
-No legal name, school, location, email address, phone number, private repository, or personal photo is published. The public X profile link is `https://x.com/OokoukiBob`.
-
-The site does not include analytics, tracking scripts, third-party embeds, or external font requests. The GitHub profile avatar is loaded from GitHub's avatar CDN.
-
-## Editing
-
-- Edit page content in `index.html`.
-- Edit visual styles in `styles.css`.
-- Edit small client-side behavior in `script.js`.
+[Enter the personal webspace](https://ookoukibob.github.io/PersonalSite/) · [GitHub](https://github.com/ookoukibob) · [X](https://x.com/OokoukiBob)
