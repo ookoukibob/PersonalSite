@@ -410,7 +410,7 @@
   }
 
   function buildModel(index){
-    if(viewerRoot){viewerScene.remove(viewerRoot);viewerRoot.traverse(o=>{o.geometry?.dispose();if(o.material&&!Array.isArray(o.material))o.material.dispose();});}
+    if(viewerRoot){viewerScene.remove(viewerRoot);viewerRoot.traverse(o=>{o.geometry?.dispose();if(o.material&&!Array.isArray(o.material)){o.material.map?.dispose();o.material.dispose();}});}
     viewerRoot=new THREE.Group();viewerScene.add(viewerRoot);
     const id=catalog[index].id;
     if(id==="gpu")makeGPU(viewerRoot);else if(id==="trbx")makeBass(viewerRoot,false);else if(id==="pinkmist")makeBass(viewerRoot,true);else if(id==="macbook")makeMac(viewerRoot);else makeBoard(viewerRoot,id==="esp32");
@@ -591,7 +591,7 @@
     }else player.moving=false;
     nearby=nearestExhibit();drawGame(t);
   }
-  function closeViewer(){cancelAnimationFrame(viewerFrame);viewerObserver?.disconnect();viewerObserver=null;if(viewerRoot){viewerRoot.traverse(o=>{o.geometry?.dispose();if(o.material&&!Array.isArray(o.material))o.material.dispose();});}if(viewerRenderer){viewerRenderer.dispose();viewerRenderer.domElement.remove();viewerRenderer=null;}viewerScene=null;viewerCamera=null;viewerRoot=null;viewerDrag=null;}
+  function closeViewer(){cancelAnimationFrame(viewerFrame);viewerObserver?.disconnect();viewerObserver=null;if(viewerRoot){viewerRoot.traverse(o=>{o.geometry?.dispose();if(o.material&&!Array.isArray(o.material)){o.material.map?.dispose();o.material.dispose();}});}if(viewerRenderer){viewerRenderer.dispose();viewerRenderer.domElement.remove();viewerRenderer=null;}viewerScene=null;viewerCamera=null;viewerRoot=null;viewerDrag=null;}
   function closeDetail(){closeViewer();detail?.remove();detail=null;gameCanvas?.focus();}
   async function initViewer(index){
     try{
