@@ -2,13 +2,17 @@
   "use strict";
   const $=(q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
   const catalog=[
-    {id:"gpu",short:"GPU",name:"DUAL GeForce RTX 4070 SUPER",model:"ASUS DUAL · NVIDIA Ada Lovelace",category:"COMPUTING / GRAPHICS",description:"A compact dual-fan graphics card. Its twin fans, angular shroud, heatsink body and PCI bracket are represented in a chunky voxel model.",specs:[["GPU","GeForce RTX 4070 SUPER"],["COOLER","ASUS DUAL · 2 fans"],["MEMORY","12 GB GDDR6X"],["FORM","Dual-slot class"]]},
-    {id:"trbx",short:"BASS 01",name:"TRBX304 · White",model:"Yamaha · 4-string electric bass",category:"INSTRUMENTS / BASS",description:"A white TRBX-series bass with a sculpted double-cutaway body, twin humbuckers, long neck and compact control cluster.",specs:[["MODEL","TRBX304"],["FINISH","White"],["STRINGS","4"],["MAKER","Yamaha"]]},
-    {id:"pinkmist",short:"BASS 02",name:"Fusion II · Pink Mist",model:"2026 Collection · 日芬融合二代",category:"INSTRUMENTS / BASS",description:"The 2026 Collection Pink Mist finish. The silhouette is represented in voxel form; small hardware details can be refined against product photographs later.",specs:[["COLLECTION","2026 Collection"],["FINISH","Pink Mist"],["STRINGS","4"],["MODEL","Fusion II"]]},
-    {id:"macbook",short:"MAC",name:"MacBook Air M4 · Silver",model:"Apple · Silver",category:"COMPUTING / LAPTOP",description:"A silver, fanless notebook shown open, with a dark display, keyboard deck, trackpad and thin tapered chassis.",specs:[["CHIP","Apple M4"],["FINISH","Silver"],["FORM","MacBook Air"],["GENERATION","M4"]]},
-    {id:"stm32",short:"STM32",name:"地阔星 · STM32F103",model:"嘉立创 · STM32F103C8T6 development board",category:"ELECTRONICS / MCU",description:"A compact blue development board based on STM32F103C8T6, with central MCU, dual pin rows and USB/power components. Board revision details remain approximate.",specs:[["MCU","STM32F103C8T6"],["BOARD","立创·地阔星"],["LOGIC","3.3 V"],["TYPE","Development board"]]},
-    {id:"esp32",short:"ESP32",name:"ESP32-S3 N16R8",model:"Espressif · DevKitC-1 original layout",category:"ELECTRONICS / MCU",description:"The original ESP32-S3-DevKitC-1 layout, represented with its module, dual pin headers, USB connectors and antenna end.",specs:[["MODULE","ESP32-S3-WROOM-1"],["FLASH","16 MB"],["PSRAM","8 MB"],["LAYOUT","Original DevKitC-1"]]}
+    {id:"gpu",short:"GPU",name:"DUAL GeForce RTX 4070 SUPER",model:{en:"ASUS DUAL · NVIDIA Ada Lovelace",zh:"华硕 DUAL · NVIDIA Ada Lovelace"},category:"COMPUTING / GRAPHICS",description:{en:"A shard of the Silicon Age, forged for worlds that exist only in light. Twin axial fans guard its dark alloy heart; beneath the armour, twelve gigabytes of GDDR6X carry the weight of rendered realms. A prized engine for any maker's workshop.",zh:"硅之时代留下的造物，专为光影构筑的异世界而生。双风扇如守门者般护卫着深色合金核心，十二 GB GDDR6X 显存则承载着无数被渲染出的世界。对于任何造物者而言，这都是一件值得珍藏的动力核心。"},specs:[["GPU","GeForce RTX 4070 SUPER"],["COOLER","ASUS DUAL · 2 fans"],["MEMORY","12 GB GDDR6X"],["FORM","Dual-slot class"]]},
+    {id:"trbx",short:"BASS 01",name:"TRBX304 · White",model:{en:"Yamaha · 4-string electric bass",zh:"Yamaha · 四弦电贝斯"},category:"INSTRUMENTS / BASS",description:{en:"A companion for the low end of the world. Its pale body bears the scars of countless imagined rehearsals; four strings descend from a long, steady neck, ready to turn silence into a pulse. The twin pickups are its twin voices: one for weight, one for bite.",zh:"一件为世界低频而生的同行者。洁白的琴身仿佛承载着无数次尚未发生的排练；四根琴弦沿着修长而稳定的琴颈延伸，随时准备将寂静化作脉搏。双拾音器是它的两种声音：一者厚重，一者锋利。"},specs:[["MODEL","TRBX304"],["FINISH","White"],["STRINGS","4"],["MAKER","Yamaha"]]},
+    {id:"pinkmist",short:"BASS 02",name:"Fusion II · Pink Mist",model:{en:"2026 Collection · 日芬融合二代",zh:"2026 Collection · 日芬融合二代"},category:"INSTRUMENTS / BASS",description:{en:"A limited relic from the 2026 Collection, finished in Pink Mist. Softer in colour, never in spirit: its four strings are a quiet invitation to make something strange, warm and entirely your own. The archive records it as a one-of-a-kind instrument.",zh:"来自 2026 Collection 的特别藏品，以 Pink Mist 粉雾色泽封存。颜色温柔，性格却不必温顺：四根琴弦邀请持有者创造一些奇异、温暖、只属于自己的声音。档案将其记为独一无二的乐器。"},specs:[["COLLECTION","2026 Collection"],["FINISH","Pink Mist"],["STRINGS","4"],["MODEL","Fusion II"]]},
+    {id:"macbook",short:"MAC",name:"MacBook Air M4 · Silver",model:{en:"Apple · Silver",zh:"Apple · 银色"},category:"COMPUTING / LAPTOP",description:{en:"A travelling scriptorium from the modern age. Silent, light and impossibly composed, its M4 heart turns sketches into systems and passing thoughts into finished work. The silver shell has seen many journeys; the next page is still unwritten.",zh:"来自现代的便携书斋。静默、轻盈而从容，M4 核心能将草图化为系统，将一闪而过的念头变成完整作品。银色外壳已走过许多旅途，而下一页仍等待书写。"},specs:[["CHIP","Apple M4"],["FINISH","Silver"],["FORM","MacBook Air"],["GENERATION","M4"]]},
+    {id:"stm32",short:"STM32",name:{en:"JLC Blue Pill · STM32F103",zh:"地阔星 · STM32F103"},model:{en:"嘉立创 · STM32F103C8T6 development board",zh:"嘉立创 · STM32F103C8T6 开发板"},category:"ELECTRONICS / MCU",description:{en:"A small blue altar to deliberate machines. At its centre rests the STM32F103C8T6, surrounded by rows of exposed pins like dormant runes. Apply power, write the incantation, and the board will answer in logic levels.",zh:"一座献给精密机器的蓝色小祭坛。STM32F103C8T6 静卧于中央，两侧引脚如沉睡的符文排列。接通电源，写下指令，这块电路板便会以逻辑电平回应。"},specs:[["MCU","STM32F103C8T6"],["BOARD","立创·地阔星"],["LOGIC","3.3 V"],["TYPE","Development board"]]},
+    {id:"esp32",short:"ESP32",name:"ESP32-S3 N16R8",model:{en:"Espressif · DevKitC-1 original layout",zh:"Espressif · DevKitC-1 原版布局"},category:"ELECTRONICS / MCU",description:{en:"A compact signal beacon built for the unseen network. The ESP32-S3 listens, calculates and speaks across the air; sixteen megabytes of flash and eight of PSRAM keep its little world in motion. A fitting tool for restless inventors.",zh:"一座为无形网络而造的信号灯塔。ESP32-S3 倾听、运算，并向空气中发出讯息；16 MB Flash 与 8 MB PSRAM 维持着它的小小世界。它属于那些永不安分的发明者。"},specs:[["MODULE","ESP32-S3-WROOM-1"],["FLASH","16 MB"],["PSRAM","8 MB"],["LAYOUT","Original DevKitC-1"]]}
   ];
+  const language=()=>document.documentElement.lang==="zh-CN"?"zh":"en";
+  const local=value=>value&&typeof value==="object"?(value[language()]||value.en):value;
+  const labels={zh:{category:{"COMPUTING / GRAPHICS":"计算机 / 图形处理","INSTRUMENTS / BASS":"乐器 / 贝斯","COMPUTING / LAPTOP":"计算机 / 笔记本","ELECTRONICS / MCU":"电子 / 微控制器"},spec:{"COOLER":"散热器","MEMORY":"显存","FORM":"规格","FINISH":"表面颜色","STRINGS":"弦数","MAKER":"制造商","COLLECTION":"系列","MODEL":"型号","CHIP":"芯片","GENERATION":"代际","BOARD":"开发板","LOGIC":"逻辑电压","TYPE":"类型","MODULE":"模组","FLASH":"闪存","PSRAM":"伪静态内存","LAYOUT":"布局"}}};
+  const t=(en,zh)=>language()==="zh"?zh:en;
   let opened=null,gameStage=null,gameCanvas=null,gameCtx=null,raf=0,lastTime=0,keys=new Set(),player={x:7,y:9.2,dir:"up",moving:false,step:0},nearby=-1,detail=null,visited=new Set();
   let THREE=null,viewerRenderer=null,viewerScene=null,viewerCamera=null,viewerRoot=null,viewerFrame=0,viewerDrag=null,viewerObserver=null;
   const stands=[{x:3,y:3},{x:10,y:3},{x:3,y:7},{x:10,y:7},{x:6,y:2},{x:7,y:8}];
@@ -24,54 +28,74 @@
   }
   function voxel(parent,x,y,z,color,size=.11){return box(parent,x,y,z,size,size,size,color);}
   function makeGPU(parent) {
-    const g=new THREE.Group(); parent.add(g);
-    // Main dual-slot shroud and exposed heatsink edge.
-    box(g,0,0,0,2.55,.38,.94,0x252832);
-    box(g,0,-.22,0,2.42,.10,.86,0x11141c);
-    box(g,0,.205,0,2.42,.055,.84,0x414653);
-    // Twin fans, front-facing toward camera (+Z).
-    for (const x of [-.62,.62]) {
-      cylinder(g,x,.015,.49,.365,.055,0x0c0e14,"z",24);
-      cylinder(g,x,.015,.53,.295,.035,0x69717b,"z",24);
-      cylinder(g,x,.015,.555,.105,.045,0x202631,"z",20);
-      for(let i=0;i<8;i++){
-        const a=i*Math.PI/4;
-        const blade=box(g,x+Math.cos(a)*.205,.015+Math.sin(a)*.205,.579,.17,.055,.025,0x252d39);
-        blade.rotation.z=a+.32;
+    const g=new THREE.Group();parent.add(g);
+    // A cleaner, sculpted dual-fan cooler with a bevelled outer shroud.
+    const outline=new THREE.Shape();
+    outline.moveTo(-1.30,-.36);outline.lineTo(1.30,-.36);outline.quadraticCurveTo(1.43,-.36,1.43,-.22);
+    outline.lineTo(1.43,.28);outline.quadraticCurveTo(1.43,.40,1.29,.40);outline.lineTo(-1.29,.40);
+    outline.quadraticCurveTo(-1.43,.40,-1.43,.26);outline.lineTo(-1.43,-.22);outline.quadraticCurveTo(-1.43,-.36,-1.30,-.36);
+    const shell=new THREE.Mesh(new THREE.ExtrudeGeometry(outline,{depth:.82,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.055,bevelThickness:.045}),material(0x303743,{metalness:.42,roughness:.48}));
+    shell.position.z=-.41;shell.castShadow=true;shell.receiveShadow=true;g.add(shell);
+    box(g,0,-.34,0,2.55,.10,.76,0x171c26);
+    box(g,0,.34,-.02,2.56,.075,.72,0x596474,{metalness:.55,roughness:.38});
+    // Twin fan wells: concentric metal rings, recessed hubs and swept blades.
+    for(const x of [-.66,.66]){
+      cylinder(g,x,.02,.445,.405,.045,0x111720,"z",40);
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(.365,.035,8,40),material(0x8c98a7,{metalness:.72,roughness:.3}));
+      ring.position.set(x,.02,.475);g.add(ring);
+      cylinder(g,x,.02,.485,.315,.025,0x252d39,"z",40);
+      for(let i=0;i<9;i++){
+        const a=i*Math.PI*2/9;
+        const bladeShape=new THREE.Shape();bladeShape.moveTo(0,0);bladeShape.quadraticCurveTo(.12,.10,.31,.035);bladeShape.quadraticCurveTo(.28,-.10,.06,-.13);bladeShape.closePath();
+        const blade=new THREE.Mesh(new THREE.ShapeGeometry(bladeShape),material(0x687687,{side:THREE.DoubleSide,metalness:.55,roughness:.38}));
+        blade.position.set(x,.02,.505);blade.rotation.z=a;g.add(blade);
       }
-      cylinder(g,x,.015,.61,.055,.035,0xb8c2cc,"z",16);
+      cylinder(g,x,.02,.535,.095,.055,0x1b222d,"z",24);
+      cylinder(g,x,.02,.568,.043,.025,0xc5d1dc,"z",24);
     }
-    // Top edge, PCI bracket and connector accents.
-    box(g,0,.245,-.40,2.45,.06,.08,0x8c96a2);
-    box(g,-1.31,-.03,0,.10,.47,.91,0x9299a2);
-    for(let i=0;i<6;i++)box(g,-1.34,-.14,-.32+i*.12,.035,.11,.035,0xd2b16d);
-    box(g,.05,-.25,-.39,.72,.055,.12,0xc4a45c);
-    for(let i=0;i<5;i++)box(g,.65+i*.12,.25,-.43,.06,.035,.035,0x58e8df);
-    // Pixel accents on the backplate.
-    for(let i=0;i<8;i++)voxel(g,-1.02+i*.13,.25,.43,i%2?0x69717b:0x353b46,.075);
-    g.rotation.y=-.18; g.rotation.x=.05; return g;
+    // Bracket, PCIe contacts, power socket and understated cyan status detail.
+    box(g,-1.48,0,-.02,.09,.60,.88,0xa8b2bd,{metalness:.8});
+    for(let i=0;i<7;i++)box(g,-1.50,-.20,-.31+i*.105,.035,.12,.045,0xd5b36c);
+    box(g,.20,-.405,-.28,.62,.07,.18,0xd1b16d);
+    box(g,0,.405,-.36,2.38,.035,.07,0x9da8b5);
+    for(let i=0;i<5;i++)voxel(g,.73+i*.12,.405,-.39,0x58e8df,.045);
+    g.rotation.y=-.16;g.rotation.x=.045;return g;
   }
   function makeBass(parent,pink=false){
     const g=new THREE.Group();parent.add(g);
-    const bodyColor=pink?0xe98fb5:0xf0eee9, dark=pink?0x8e426c:0x34343b;
-    // Blocky double-cutaway body silhouette.
-    box(g,0,0,0,.88,.22,.56,bodyColor);
-    box(g,-.31,.16,0,.48,.12,.56,bodyColor);box(g,.31,.16,0,.48,.12,.56,bodyColor);
-    box(g,-.36,-.16,0,.42,.12,.56,bodyColor);box(g,.36,-.16,0,.42,.12,.56,bodyColor);
-    box(g,0,-.31,0,.42,.18,.54,bodyColor);
-    box(g,0,.02,.30,.45,.035,.06,dark);
-    // Neck and fretboard.
-    box(g,0,.76,0,.19,1.55,.16,0x9b704c);
-    box(g,0,.76,.095,.16,1.52,.035,0x292b32);
-    for(let i=0;i<13;i++)box(g,0,.12+i*.105,.119,.17,.018,.018,0xc4c8cc);
-    box(g,0,1.57,0,.28,.12,.2,bodyColor);
-    for(let i=0;i<4;i++){box(g,-.055+i*.037,.83,.145,.009,1.7,.009,0xd7d9db);}
-    // Two pickups, bridge, knobs and tuning pegs.
-    for(const y of [-.16,.06]){box(g,0,y,.34,.34,.095,.07,0x151820);for(let i=0;i<4;i++)voxel(g,-.12+i*.08,y,.38,0x8c929c,.035);}
-    box(g,0,-.29,.32,.38,.055,.09,0xb7bec5);
-    for(let i=0;i<3;i++)cylinder(g,.26+i*.08,-.25,.33,.035,.04,0xc4c8cc,"z",10);
-    for(let i=0;i<4;i++){box(g,-.10+i*.065,1.58,.02,.06,.07,.12,0x9da5ae);box(g,-.19+i*.12,1.58,.02,.10,.035,.035,0xc5cbd0);}
-    g.rotation.x=-.03;g.rotation.z=-.12;return g;
+    const bodyColor=pink?0xe99abd:0xf2f0eb,edge=pink?0x9a5276:0x77716d,dark=pink?0x743c5b:0x272a32;
+    // One continuous, bevelled double-cutaway body instead of stacked cubes.
+    const body=new THREE.Shape();
+    body.moveTo(-.37,.28);body.bezierCurveTo(-.53,.53,-.38,.72,-.16,.67);
+    body.lineTo(-.10,.48);body.bezierCurveTo(-.04,.43,.04,.43,.10,.48);
+    body.lineTo(.16,.67);body.bezierCurveTo(.38,.72,.53,.53,.37,.28);
+    body.bezierCurveTo(.34,.10,.48,-.10,.42,-.30);body.bezierCurveTo(.37,-.55,.16,-.65,0,-.57);
+    body.bezierCurveTo(-.16,-.65,-.37,-.55,-.42,-.30);body.bezierCurveTo(-.48,-.10,-.34,.10,-.37,.28);
+    const bodyMesh=new THREE.Mesh(new THREE.ExtrudeGeometry(body,{depth:.20,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.045,bevelThickness:.035}),material(bodyColor,{metalness:.12,roughness:.34}));
+    bodyMesh.position.z=-.10;bodyMesh.castShadow=true;bodyMesh.receiveShadow=true;g.add(bodyMesh);
+    // Subtle binding around the body and a shaped pickguard.
+    const guard=new THREE.Shape();guard.moveTo(-.20,.28);guard.quadraticCurveTo(0,.40,.22,.22);guard.lineTo(.25,-.24);guard.quadraticCurveTo(0,-.42,-.25,-.22);guard.closePath();
+    const guardMesh=new THREE.Mesh(new THREE.ShapeGeometry(guard),material(pink?0xf5c4d7:0xd8d9d7,{side:THREE.DoubleSide,roughness:.55}));
+    guardMesh.position.z=.145;g.add(guardMesh);
+    // Neck and dark fretboard, with four visible strings and metal frets.
+    box(g,0,.83,-.005,.16,1.82,.13,0x9b704c,{roughness:.58});
+    box(g,0,.83,.075,.145,1.80,.025,0x282a32);
+    for(let i=0;i<17;i++){const y=.02+i*.097;box(g,0,y,.094,.148,.012,.012,0xc3c9d1,{metalness:.75});}
+    for(let i=0;i<4;i++){const x=-.045+i*.03;const wire=new THREE.Mesh(new THREE.CylinderGeometry(.006,.006,1.92,6),material(0xe1e5e8,{metalness:.85}));wire.position.set(x,.63,.12);g.add(wire);}
+    // Two humbuckers, bridge, knobs and four-in-line tuners.
+    for(const y of [-.17,.08]){
+      box(g,0,y,.17,.31,.085,.045,0x181b22);
+      for(let i=0;i<4;i++)cylinder(g,-.105+i*.07,y,.202,.018,.012,0x929ba7,"z",10);
+    }
+    box(g,0,-.34,.17,.34,.045,.055,0xb8c1cb,{metalness:.78});
+    for(let i=0;i<3;i++)cylinder(g,.23+i*.065,-.25,.18,.032,.028,0xcbd0d6,"z",12);
+    box(g,0,1.77,0,.22,.14,.19,bodyColor);
+    for(let i=0;i<4;i++){
+      const x=-.09+i*.06;
+      box(g,x,1.82,.02,.035,.10,.10,0x9ca7b2,{metalness:.7});
+      box(g,x+(i%2?-.09:.09),1.82,.02,.10,.025,.035,0xcbd1d7,{metalness:.8});
+    }
+    g.rotation.x=-.035;g.rotation.z=-.10;return g;
   }
   function makeMac(parent){
     const g=new THREE.Group();parent.add(g);
@@ -134,7 +158,7 @@
     for(let y=1;y<9;y++)for(let x=9;x<13;x++){const p=project(x,y);diamond(ctx,p.x,p.y,19,9,"#303b50");}
     for(let y=3;y<8;y++)for(let x=5;x<9;x++){const p=project(x,y);diamond(ctx,p.x,p.y,19,9,"#3c3a50");}
     const sign=(x,y,label,color)=>{const p=project(x,y);rect(ctx,p.x-32,p.y-45,64,13,"#21172d");rect(ctx,p.x-32,p.y-45,64,2,color);ctx.font="7px monospace";ctx.textAlign="center";ctx.fillStyle="#f4e3f0";ctx.fillText(label,p.x,p.y-36);ctx.textAlign="left";};
-    sign(3,1,"MUSIC WING","#e58ab7");sign(10,1,"TECH WING","#7ee6df");sign(7,4,"MAKER LAB","#b8a0e9");
+    const zh=language()==="zh";sign(3,1,zh?"音乐展区":"MUSIC WING","#e58ab7");sign(10,1,zh?"科技展区":"TECH WING","#7ee6df");sign(7,4,zh?"创客工坊":"MAKER LAB","#b8a0e9");
     // perimeter walls with pixel trim
     for(let x=0;x<14;x++){const p=project(x,-.15);diamond(ctx,p.x,p.y-12,20,12,"#8b557f","#c17da8");rect(ctx,p.x-19,p.y-23,38,7,"#74476e");}
     for(let y=0;y<10;y++){const p=project(-.15,y);diamond(ctx,p.x,p.y-12,20,12,"#6e456d","#b16b9a");}
@@ -146,7 +170,7 @@
     diamond(ctx,p.x,p.y-1,30,14,"#a64c79","#f0b0ce");
     // Architectural props are rendered in the world depth pass, not baked into the floor.
     // This lets the player pass behind pillars and benches naturally.
-    ctx.font="8px monospace";ctx.fillStyle="#f6c5df";ctx.textAlign="center";ctx.fillText("ENTRANCE",320,386);ctx.textAlign="left";
+    ctx.font="8px monospace";ctx.fillStyle="#f6c5df";ctx.textAlign="center";ctx.fillText(language()==="zh"?"入口":"ENTRANCE",320,386);ctx.textAlign="left";
   }
   function drawItemPixel(ctx,index,x,y){
     ctx.save();ctx.translate(x,y);
@@ -193,18 +217,19 @@
   }
   function drawHud(ctx){
     rect(ctx,8,8,208,31,"#17101fdc");rect(ctx,8,8,208,2,"#df8bb9");rect(ctx,8,37,208,2,"#6e477a");
-    ctx.font="8px monospace";ctx.fillStyle="#8cf3e8";ctx.fillText("MURASAME // OBJECT ARCHIVE",16,21);ctx.fillStyle="#f2dced";ctx.fillText("WASD / ARROWS  MOVE   E  INSPECT",16,32);
-    rect(ctx,516,8,116,25,"#17101fdc");ctx.fillStyle="#f1c9df";ctx.fillText("DISCOVERED  "+visited.size+" / "+catalog.length,524,24);
-    const screenX=player.x-player.y;const wing=screenX<1?"MUSIC WING":screenX>5?"TECH WING":"MAKER LAB";rect(ctx,516,39,116,17,"#17101fdc");ctx.fillStyle="#8ff4e9";ctx.font="7px monospace";ctx.fillText(wing,524,50);
-    if(nearby>=0){const item=catalog[nearby];rect(ctx,174,350,292,38,"#17101fee");rect(ctx,174,350,292,2,"#58e8df");ctx.fillStyle="#fff0f8";ctx.font="bold 10px monospace";ctx.textAlign="center";ctx.fillText("["+item.short+"]  "+item.name,320,366);ctx.fillStyle="#58e8df";ctx.font="9px monospace";ctx.fillText("PRESS  E  /  SPACE  TO INSPECT",320,380);ctx.textAlign="left";}
-    else {ctx.fillStyle="#c8b0c8";ctx.font="8px monospace";ctx.fillText("WANDER AROUND · FIND THE SIX EXHIBITS",16,389);}
+    const zh=language()==="zh";
+    ctx.font="8px monospace";ctx.fillStyle="#8cf3e8";ctx.fillText(zh?"村雨 // 物品档案馆":"MURASAME // OBJECT ARCHIVE",16,21);ctx.fillStyle="#f2dced";ctx.fillText(zh?"WASD / 方向键 移动   E 查看":"WASD / ARROWS  MOVE   E  INSPECT",16,32);
+    rect(ctx,516,8,116,25,"#17101fdc");ctx.fillStyle="#f1c9df";ctx.fillText((zh?"已发现  ":"DISCOVERED  ")+visited.size+" / "+catalog.length,524,24);
+    const screenX=player.x-player.y;const wing=screenX<1?(zh?"音乐展区":"MUSIC WING"):screenX>5?(zh?"科技展区":"TECH WING"):(zh?"创客工坊":"MAKER LAB");rect(ctx,516,39,116,17,"#17101fdc");ctx.fillStyle="#8ff4e9";ctx.font="7px monospace";ctx.fillText(wing,524,50);
+    if(nearby>=0){const item=catalog[nearby];rect(ctx,174,350,292,38,"#17101fee");rect(ctx,174,350,292,2,"#58e8df");ctx.fillStyle="#fff0f8";ctx.font="bold 10px monospace";ctx.textAlign="center";ctx.fillText("["+item.short+"]  "+local(item.name),320,366);ctx.fillStyle="#58e8df";ctx.font="9px monospace";ctx.fillText(zh?"按 E / 空格键 检视":"PRESS  E  /  SPACE  TO INSPECT",320,380);ctx.textAlign="left";}
+    else {ctx.fillStyle="#c8b0c8";ctx.font="8px monospace";ctx.fillText(zh?"在展厅中漫步，寻找六件藏品":"WANDER AROUND · FIND THE SIX EXHIBITS",16,389);}
   }
   function drawMinimap(ctx){
     const x=535,y=275,w=92,h=66;rect(ctx,x,y,w,h,"#17101fe8");rect(ctx,x,y,w,2,"#d77cac");
-    ctx.font="7px monospace";ctx.fillStyle="#cdb2c9";ctx.fillText("FLOOR PLAN",x+6,y+10);
+    ctx.font="7px monospace";ctx.fillStyle="#cdb2c9";ctx.fillText(language()==="zh"?"展厅地图":"FLOOR PLAN",x+6,y+10);
     for(let i=0;i<stands.length;i++){const p=stands[i];rect(ctx,x+8+p.x*5,y+16+p.y*4,4,4,visited.has(i)?"#58e8df":"#d77cac");}
     rect(ctx,x+8+player.x*5-1,y+16+player.y*4-1,5,5,"#fff2a8");
-    rect(ctx,x+7,y+59,4,2,"#58e8df");ctx.fillStyle="#bfa9bc";ctx.fillText("YOU",x+14,y+62);
+    rect(ctx,x+7,y+59,4,2,"#58e8df");ctx.fillStyle="#bfa9bc";ctx.fillText(language()==="zh"?"你":"YOU",x+14,y+62);
   }
   const architecture=[
     {kind:"pillar",x:1,y:1},{kind:"pillar",x:12,y:1},{kind:"pillar",x:1,y:8},{kind:"pillar",x:12,y:8},
@@ -300,13 +325,14 @@
       const resize=()=>{if(!viewerRenderer||!detail?.isConnected)return;const r=host.getBoundingClientRect();if(r.width<2||r.height<2)return;viewerRenderer.setSize(Math.floor(r.width),Math.floor(r.height),false);viewerCamera.aspect=r.width/r.height;viewerCamera.updateProjectionMatrix();};viewerObserver=new ResizeObserver(resize);viewerObserver.observe(host);resize();
       const canvas=viewerRenderer.domElement;canvas.style.width="100%";canvas.style.height="100%";canvas.addEventListener("pointerdown",e=>{viewerDrag={x:e.clientX,y:e.clientY,rot:viewerRoot.rotation.y};canvas.setPointerCapture(e.pointerId);});canvas.addEventListener("pointermove",e=>{if(viewerDrag){viewerRoot.rotation.y=viewerDrag.rot+(e.clientX-viewerDrag.x)*.009;viewerRoot.rotation.x=Math.max(-.35,Math.min(.35,(e.clientY-viewerDrag.y)*.004));}});canvas.addEventListener("pointerup",()=>viewerDrag=null);canvas.addEventListener("pointercancel",()=>viewerDrag=null);
       const loop=()=>{if(!viewerRenderer||!detail?.isConnected)return;viewerFrame=requestAnimationFrame(loop);if(viewerRoot&&!viewerDrag)viewerRoot.rotation.y+=.004;viewerRenderer.render(viewerScene,viewerCamera);};loop();
-    }catch(e){const host=$("#collection-detail-view",detail);if(host)host.textContent="3D VIEW UNAVAILABLE · "+(e?.message||"WebGL unavailable");}
+    }catch(e){const host=$("#collection-detail-view",detail);if(host)host.textContent=t("3D VIEW UNAVAILABLE · "+(e?.message||"WebGL unavailable"),"3D 模型不可用 · "+(e?.message||"WebGL 不可用"));}
   }
   function showDetail(index){
-    if(detail)closeDetail();visited.add(index);const item=catalog[index];detail=document.createElement("div");detail.className="collection-detail";detail.setAttribute("role","dialog");detail.setAttribute("aria-modal","true");detail.setAttribute("aria-label",item.name);
-    detail.innerHTML='<div class="collection-detail-panel"><header class="collection-detail-head"><span>EXHIBIT / '+String(index+1).padStart(2,"0")+'</span><button type="button" class="collection-detail-close" aria-label="Close details">×</button></header><div class="collection-detail-content"><div class="collection-detail-view" id="collection-detail-view"><span>LOADING 3D OBJECT...</span></div><section class="collection-detail-info"><div class="collection-detail-category">'+item.category+'</div><h2></h2><div class="collection-detail-model"></div><p class="collection-detail-description"></p><div class="collection-detail-specs"></div><div class="collection-detail-tip">DRAG THE OBJECT TO ROTATE · ESC TO RETURN</div></section></div></div>';
-    const panel=$(".collection-detail-panel",detail);$("h2",panel).textContent=item.name;$(".collection-detail-model",panel).textContent=item.model;$(".collection-detail-description",panel).textContent=item.description;
-    const specs=$(".collection-detail-specs",panel);item.specs.forEach(([k,v])=>{const row=document.createElement("div");row.className="collection-detail-spec";const a=document.createElement("span"),b=document.createElement("b");a.textContent=k;b.textContent=v;row.append(a,b);specs.append(row);});
+    if(detail)closeDetail();visited.add(index);const item=catalog[index];detail=document.createElement("div");detail.className="collection-detail";detail.setAttribute("role","dialog");detail.setAttribute("aria-modal","true");detail.setAttribute("aria-label",local(item.name));
+    const zh=language()==="zh";
+    detail.innerHTML='<div class="collection-detail-panel"><header class="collection-detail-head"><span>'+(zh?"展品档案 / ":"EXHIBIT / ")+String(index+1).padStart(2,"0")+'</span><button type="button" class="collection-detail-close" aria-label="'+(zh?"关闭详情":"Close details")+'">×</button></header><div class="collection-detail-content"><div class="collection-detail-view" id="collection-detail-view"><span>'+(zh?"正在唤醒 3D 藏品…":"AWAKENING 3D RELIC...")+'</span></div><section class="collection-detail-info"><div class="collection-detail-category">'+(zh?({"COMPUTING / GRAPHICS":"计算机 / 图形处理","INSTRUMENTS / BASS":"乐器 / 贝斯","COMPUTING / LAPTOP":"计算机 / 笔记本","ELECTRONICS / MCU":"电子 / 微控制器"}[item.category]||item.category):item.category)+'</div><h2></h2><div class="collection-detail-model"></div><p class="collection-detail-description"></p><div class="collection-detail-specs"></div><div class="collection-detail-tip">'+(zh?"拖动藏品以旋转 · 按 ESC 返回展厅":"DRAG TO ROTATE · ESC TO RETURN TO THE HALL")+'</div></section></div></div>';
+    const panel=$(".collection-detail-panel",detail);$("h2",panel).textContent=local(item.name);$(".collection-detail-model",panel).textContent=local(item.model);$(".collection-detail-description",panel).textContent=local(item.description);
+    const specs=$(".collection-detail-specs",panel);item.specs.forEach(([k,v])=>{const row=document.createElement("div");row.className="collection-detail-spec";const a=document.createElement("span"),b=document.createElement("b");a.textContent=zh?(labels.zh.spec[k]||k):k;b.textContent=v;row.append(a,b);specs.append(row);});
     gameStage.append(detail);
     const closeButton=$(".collection-detail-close",detail);
     closeButton.addEventListener("click",closeDetail);
@@ -336,12 +362,12 @@
     gameCanvas=$(".collection-game-canvas",win);
     if(!gameStage||!gameCanvas)return;
     gameCtx=gameCanvas.getContext("2d");
-    if(!gameCtx){gameStage.textContent="CANVAS NOT AVAILABLE";return;}
+    if(!gameCtx){gameStage.textContent=t("CANVAS NOT AVAILABLE","画布不可用");return;}
     gameCtx.imageSmoothingEnabled=false;
-    $(".collection-mobile-inspect",win)?.addEventListener("click",()=>{if(nearby>=0)showDetail(nearby);});
+    const inspectButton=$(".collection-mobile-inspect",win);if(inspectButton){inspectButton.textContent=t("E / INSPECT","E / 检视");inspectButton.setAttribute("aria-label",t("Inspect nearby exhibit","检视附近的展品"));inspectButton.addEventListener("click",()=>{if(nearby>=0)showDetail(nearby);});}
     $$(".collection-mobile-pad [data-move]",win).forEach(btn=>{
       const key={up:"ArrowUp",down:"ArrowDown",left:"ArrowLeft",right:"ArrowRight"}[btn.dataset.move];
-      btn.setAttribute("aria-label","Move "+btn.dataset.move);
+      const direction={up:["Move up","向上移动"],down:["Move down","向下移动"],left:["Move left","向左移动"],right:["Move right","向右移动"]}[btn.dataset.move];btn.setAttribute("aria-label",t(direction[0],direction[1]));
       btn.addEventListener("pointerdown",e=>{e.preventDefault();keys.add(key);btn.setPointerCapture(e.pointerId);});
       const stop=()=>keys.delete(key);
       btn.addEventListener("pointerup",stop);btn.addEventListener("pointercancel",stop);btn.addEventListener("lostpointercapture",stop);
