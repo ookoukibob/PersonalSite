@@ -27,55 +27,6 @@
     mesh.castShadow=true;parent.add(mesh);return mesh;
   }
   function voxel(parent,x,y,z,color,size=.11){return box(parent,x,y,z,size,size,size,color);}
-  function makeGPU(parent) {
-    const g=new THREE.Group();parent.add(g);
-    // ASUS DUAL-inspired compact card: a proper shroud, two recessed fans and a deep fin stack.
-    const frame=new THREE.Shape();
-    frame.moveTo(-1.34,-.39);frame.lineTo(1.30,-.39);frame.quadraticCurveTo(1.43,-.39,1.43,-.25);
-    frame.lineTo(1.43,.25);frame.quadraticCurveTo(1.43,.39,1.29,.39);frame.lineTo(-1.30,.39);
-    frame.quadraticCurveTo(-1.43,.39,-1.43,.25);frame.lineTo(-1.43,-.25);frame.quadraticCurveTo(-1.43,-.39,-1.34,-.39);
-    const body=new THREE.Mesh(new THREE.ExtrudeGeometry(frame,{depth:.82,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:.055,bevelThickness:.045}),material(0x252b35,{metalness:.48,roughness:.38}));
-    body.position.z=-.41;body.castShadow=true;body.receiveShadow=true;g.add(body);
-    // Brushed backplate and a recessed front fascia.
-    box(g,0,.02,-.425,2.58,.69,.035,0x303844,{metalness:.7,roughness:.42});
-    box(g,0,-.355,.015,2.55,.075,.78,0x171c25);
-    box(g,0,.365,.015,2.52,.055,.77,0x687381,{metalness:.7,roughness:.32});
-    // Fine cooling fins visible along the lower edge.
-    for(let i=0;i<27;i++)box(g,-1.17+i*.09,-.30,-.34,.026,.24,.08,0x89939f,{metalness:.72,roughness:.4});
-    // Two fan assemblies with concentric rings and individually swept blades.
-    for(const x of [-.66,.66]){
-      const fan=new THREE.Group();fan.position.set(x,.015,.455);g.add(fan);
-      cylinder(fan,0,0,0,.365,.045,0x111720,"z",48);
-      const outer=new THREE.Mesh(new THREE.TorusGeometry(.355,.035,10,56),material(0xaab4c0,{metalness:.82,roughness:.25}));
-      outer.position.z=.032;fan.add(outer);
-      const inner=new THREE.Mesh(new THREE.TorusGeometry(.292,.012,6,48),material(0x566270,{metalness:.75,roughness:.3}));
-      inner.position.z=.06;fan.add(inner);
-      cylinder(fan,0,0,.04,.286,.022,0x202833,"z",48);
-      for(let i=0;i<9;i++){
-        const bladeShape=new THREE.Shape();
-        bladeShape.moveTo(.075,-.035);
-        bladeShape.bezierCurveTo(.14,-.11,.27,-.14,.315,-.055);
-        bladeShape.bezierCurveTo(.275,.025,.18,.085,.09,.105);
-        bladeShape.bezierCurveTo(.11,.045,.10,.005,.075,-.035);
-        const blade=new THREE.Mesh(new THREE.ShapeGeometry(bladeShape),material(0x8995a4,{side:THREE.DoubleSide,metalness:.66,roughness:.34}));
-        blade.position.z=.075;blade.rotation.z=i*Math.PI*2/9;fan.add(blade);
-      }
-      cylinder(fan,0,0,.095,.105,.055,0x303946,"z",32);
-      cylinder(fan,0,0,.128,.052,.018,0xc4ced8,"z",32);
-      const hubRing=new THREE.Mesh(new THREE.TorusGeometry(.075,.009,6,32),material(0xe0e6eb,{metalness:.85}));
-      hubRing.position.z=.14;fan.add(hubRing);
-    }
-    // ASUS-style angular accents, PCI bracket and power connector.
-    const stripe=box(g,0,.402,-.05,2.22,.018,.04,0x9da9b7,{metalness:.8});stripe.rotation.z=0;
-    for(let i=0;i<5;i++)box(g,.84+i*.09,.407,-.07,.035,.018,.045,0x5ee7df);
-    box(g,-1.49,0,-.02,.11,.62,.88,0xb8c0c9,{metalness:.82,roughness:.32});
-    for(let i=0;i<8;i++)box(g,-1.50,-.23,-.32+i*.09,.035,.105,.045,0xd7b66d,{metalness:.8});
-    box(g,.20,-.405,-.28,.58,.075,.17,0xd3b66f,{metalness:.8});
-    // A subtle illuminated edge gives the silhouette separation from the dark viewer.
-    box(g,0,-.415,.02,2.38,.018,.72,0x0e1219);
-    g.rotation.y=-.13;g.rotation.x=.035;return g;
-  }
-
   function makePinkMistJazzBass(parent){
     const g=new THREE.Group();parent.add(g);g.position.y=.38;
     const bodyColor=0xe8b9c9;
@@ -155,8 +106,8 @@
     // Two Hybrid II Custom Voiced single-coil Jazz Bass pickups (not humbuckers).
     for(const y of [-.03,-.27]){
       box(g,0,y,.145,.29,.075,.035,0x17191e,{metalness:.16,roughness:.48});
-      for(let i=0;i<4;i++){
-        cylinder(g,-.09+i*.06,y,.166,.010,.009,0xb7bec5,"z",12);
+      for(let row=0;row<2;row++)for(let i=0;i<4;i++){
+        cylinder(g,-.09+i*.06,y+(row?-.014:.014),.166,.009,.009,0xb7bec5,"z",12);
       }
     }
 
@@ -252,7 +203,7 @@
     // Two Yamaha M3 ceramic double-coil pickups in black soapbar housings.
     for(const y of [-.02,-.27]){
       box(g,0,y,.15,.30,.105,.045,0x171a20,{metalness:.28,roughness:.42});
-      for(let i=0;i<4;i++)cylinder(g,-.09+i*.06,y,.178,.013,.012,0x9da5ae,"z",12);
+      for(let row=0;row<2;row++)for(let i=0;i<4;i++)cylinder(g,-.09+i*.06,y+(row?-.018:.018),.178,.011,.012,0x9da5ae,"z",12);
     }
 
     // High-mass die-cast bridge, four saddles and 19 mm string spacing.
