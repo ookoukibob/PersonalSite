@@ -128,7 +128,8 @@
   };
 
   function notify(message){
-    toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);
+    const zhMessages={"Audio could not be loaded. Try again.":"音频加载失败，请重试。","Desktop session restarted.":"桌面会话已重启。","Desktop refreshed.":"桌面已刷新。"};
+    toast.textContent=currentLanguage==="zh"?(zhMessages[message]||message):message;toast.classList.add("show");clearTimeout(toastTimer);
     toastTimer=setTimeout(()=>toast.classList.remove("show"),2200);
   }
   function focusWindow(win){
@@ -179,8 +180,10 @@
     if(app.width)win.style.width="min("+app.width+"px, calc(100% - 210px))";
     if(app.height)win.style.height="min("+app.height+"px, calc(100% - 92px))";
     win.innerHTML='<div class="app-titlebar"><span class="app-led"></span><span class="app-title">'+app.title+'</span><button class="window-control minimize" title="Minimize" aria-label="Minimize">—</button><button class="window-control maximize" title="Maximize" aria-label="Maximize">□</button><button class="window-control close" title="Close" aria-label="Close">×</button></div><div class="app-content">'+app.html()+'</div>';
-    layer.append(win);\n    localizeTree(win);
-    const task=document.createElement("button");task.className="task-app";task.dataset.window=id;task.innerHTML='<i>'+app.icon+'</i><span>'+app.title.replace(".EXE","").replace(" — COMMAND LINE","")+'</span>';task.title="Minimize / restore "+app.title;taskApps.append(task);\n    localizeTree(task);
+    layer.append(win);
+    localizeTree(win);
+    const task=document.createElement("button");task.className="task-app";task.dataset.window=id;task.innerHTML='<i>'+app.icon+'</i><span>'+app.title.replace(".EXE","").replace(" — COMMAND LINE","")+'</span>';task.title="Minimize / restore "+app.title;taskApps.append(task);
+    localizeTree(task);
     task.addEventListener("click",()=>{if(win.classList.contains("minimized")){win.classList.remove("minimized");focusWindow(win);}else if(activeWindow===win){minimizeWindow(win);}else focusWindow(win);});
     $(".close",win).addEventListener("click",()=>closeWindow(win));
     $(".minimize",win).addEventListener("click",()=>minimizeWindow(win));
@@ -346,5 +349,6 @@
   }
   updateClock();setInterval(updateClock,1000);
   const statuses=["SOFTWARE / SCIENCE","MUSIC / RHYTHM","STRANGE QUESTIONS","MAKING SMALL TOOLS"];
-  let statusIndex=0;setInterval(()=>{$("#status-rotation").textContent=statuses[++statusIndex%statuses.length];},4800);
+  const zhStatuses=["软件 / 科学","音乐 / 节奏","奇怪的问题","制作小工具"];
+  let statusIndex=0;setInterval(()=>{$("#status-rotation").textContent=(currentLanguage==="zh"?zhStatuses:statuses)[++statusIndex%statuses.length];},4800);
 })();
