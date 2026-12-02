@@ -200,7 +200,7 @@
     for(const t of things){if(t.type==="stand")drawStand(c,t.i);else{const p=project(player.x,player.y);drawMurasame(c,p.x,p.y,player.dir,player.step);}}
     drawHud(c);
   }
-  function nearestExhibit(){let best=-1,dist=1.3;stands.forEach((s,i)=>{const d=Math.hypot(player.x-s.x,player.y-s.y);if(d<dist){dist=d;best=i;}});return best;}
+  function nearestExhibit(){let best=-1,dist=1.05;stands.forEach((s,i)=>{const d=Math.hypot(player.x-s.x,player.y-s.y);if(d<dist){dist=d;best=i;}});return best;}
   function canMove(x,y){if(x<.55||y<.55||x>13.35||y>9.25)return false;return !stands.some(s=>Math.hypot(x-s.x,y-s.y)<.72);}
   function tick(t){
     if(!opened?.isConnected)return;raf=requestAnimationFrame(tick);const dt=Math.min(.04,(t-lastTime)/1000||0);lastTime=t;
@@ -208,7 +208,7 @@
     if(dx||dy){const len=Math.hypot(dx,dy);dx=dx/len*dt*3.0;dy=dy/len*dt*3.0;const nx=player.x+dx,ny=player.y+dy;if(canMove(nx,player.y))player.x=nx;if(canMove(player.x,ny))player.y=ny;player.moving=true;player.step=Math.floor(t/150)%2;}else player.moving=false;
     nearby=nearestExhibit();drawGame();
   }
-  function closeViewer(){cancelAnimationFrame(viewerFrame);viewerObserver?.disconnect();viewerObserver=null;if(viewerRenderer){viewerRenderer.dispose();viewerRenderer.domElement.remove();viewerRenderer=null;}viewerScene=null;viewerCamera=null;viewerRoot=null;viewerDrag=null;}
+  function closeViewer(){cancelAnimationFrame(viewerFrame);viewerObserver?.disconnect();viewerObserver=null;if(viewerRoot){viewerRoot.traverse(o=>{o.geometry?.dispose();if(o.material&&!Array.isArray(o.material))o.material.dispose();});}if(viewerRenderer){viewerRenderer.dispose();viewerRenderer.domElement.remove();viewerRenderer=null;}viewerScene=null;viewerCamera=null;viewerRoot=null;viewerDrag=null;}
   function closeDetail(){closeViewer();detail?.remove();detail=null;gameCanvas?.focus();}
   async function initViewer(index){
     try{
