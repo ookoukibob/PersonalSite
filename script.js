@@ -16,8 +16,8 @@
     "DON’T FORGET TO SAVE YOUR SANITY.":"别忘了保存你的理智。","© OOKOUKIBOB / NO FUTURE IS LOADING":"© OOKOUKIBOB / 未来仍未加载",
     "PERSONAL WEBSPACE":"个人网络空间","PERSONAL WEBSPACE ":"个人网络空间 ","EST. 2009":"始于 2009","GOOD":"晚安，","ALL SYSTEMS UNFINISHED":"所有系统尚未完成",
     "PROJECTS":"项目","RESEARCH":"研究","NOTES":"笔记","MUSIC":"音乐","ABOUT":"关于","BLOG":"博客","TERMINAL":"终端","PROJECTS.EXE":"项目.EXE","RESEARCH.EXE":"研究.EXE","NOTES.TXT — TEXT EDITOR":"笔记.TXT — 文本编辑器","MUSIC.PLAYER":"音乐播放器","ABOUT.EXE":"关于.EXE","BLOG.EXE":"博客.EXE","TERMINAL — COMMAND LINE":"终端 — 命令行","Projects":"项目","Research":"研究","Notes.txt":"笔记.txt","Music":"音乐","About":"关于","Blog":"博客","Terminal":"终端","GitHub":"GitHub","Whispr":"Whispr","X":"X","Browser":"浏览器",
-    "DESKTOP STATUS":"桌面状态","LIVE":"实时","LOADING DATE":"正在读取日期","NOW EXPLORING":"当前探索","SOFTWARE / SCIENCE":"软件 / 科学",
-    "OPEN TABS IN BRAIN":"脑内打开的标签页","curiosity.exe is still running":"curiosity.exe 仍在运行","Make something":"做点","interesting.":"有意思的事。","PERSONAL MOTTO / UNOFFICIAL":"个人座右铭 / 非正式",
+    "DESKTOP STATUS":"桌面状态","LIVE":"实时","LOADING DATE":"正在读取日期","NOW EXPLORING":"当前探索","SOFTWARE / SCIENCE":"软件 / 科学","ACTIVITY MONITOR":"活动监视器","SESSION":"会话时长","NETWORK":"网络","ONLINE":"在线","OFFLINE":"离线","JS HEAP":"JS 堆内存","UNAVAILABLE":"不可用","PAGE ACTIVE":"页面活跃","PAGE BACKGROUND":"后台运行","BROWSER METRICS":"浏览器指标",
+    "OPEN TABS IN BRAIN":"脑内打开的标签页","curiosity.exe is still running":"curiosity.exe 仍在运行",
     "PROJECT SPOTLIGHT":"项目聚焦","OPEN PROJECT ↗":"查看项目 ↗","DOUBLE-CLICK TO OPEN":"双击打开","WELCOME TO MY LITTLE CORNER OF THE INTERNET":"欢迎来到我的互联网小角落",
     "PINNED APPLICATIONS":"固定应用","PERSONAL DESKTOP":"个人桌面","SESSION: GUEST":"会话：访客","↻ RESTART":"↻ 重启","Open terminal":"打开终端","Refresh desktop":"刷新桌面","About this desktop":"关于此桌面",
     "START":"开始","Switch interface language":"切换界面语言","Switch language":"切换语言",
@@ -343,6 +343,41 @@
     $("#clock").textContent=time;$("#tray-clock").textContent=time;$("#widget-clock").textContent=time;$("#widget-date").textContent=date;
   }
   updateClock();setInterval(updateClock,1000);
+
+  // Browser-visible activity only; browsers do not expose host CPU or total system RAM.
+  const activityStartedAt=Date.now();
+  const activitySession=$("#activity-session");
+  const activityNetwork=$("#activity-network");
+  const activityMemoryValue=$("#activity-memory-value");
+  const activityMemoryBar=$("#activity-memory-bar");
+  const activityState=$("#activity-state");
+  const activityStateDot=$("#activity-state-dot");
+  function updateActivity(){
+    const elapsed=Math.max(0,Math.floor((Date.now()-activityStartedAt)/1000));
+    const hours=String(Math.floor(elapsed/3600)).padStart(2,"0");
+    const minutes=String(Math.floor((elapsed%3600)/60)).padStart(2,"0");
+    const seconds=String(elapsed%60).padStart(2,"0");
+    if(activitySession)activitySession.textContent=hours+":"+minutes+":"+seconds;
+    if(activityNetwork)activityNetwork.textContent=navigator.onLine?(currentLanguage==="zh"?"在线":"ONLINE"):(currentLanguage==="zh"?"离线":"OFFLINE");
+    const memory=performance&&performance.memory;
+    if(activityMemoryValue){
+      if(memory&&Number.isFinite(memory.usedJSHeapSize)&&Number.isFinite(memory.jsHeapSizeLimit)){
+        const used=memory.usedJSHeapSize/1048576,limit=memory.jsHeapSizeLimit/1048576;
+        activityMemoryValue.textContent=used.toFixed(1)+" / "+Math.round(limit)+" MB";
+        if(activityMemoryBar)activityMemoryBar.style.width=Math.min(100,Math.max(0,used/limit*100))+"%";
+      }else{
+        activityMemoryValue.textContent=currentLanguage==="zh"?"不可用":"UNAVAILABLE";
+        if(activityMemoryBar)activityMemoryBar.style.width="0%";
+      }
+    }
+    const active=document.visibilityState==="visible";
+    if(activityState)activityState.textContent=active?(currentLanguage==="zh"?"页面活跃":"PAGE ACTIVE"):(currentLanguage==="zh"?"后台运行":"PAGE BACKGROUND");
+    if(activityStateDot)activityStateDot.classList.toggle("is-idle",!active);
+  }
+  window.addEventListener("online",updateActivity);
+  window.addEventListener("offline",updateActivity);
+  document.addEventListener("visibilitychange",updateActivity);
+  updateActivity();setInterval(updateActivity,1000);
   const statuses=["SOFTWARE / SCIENCE","MUSIC / RHYTHM","STRANGE QUESTIONS","MAKING SMALL TOOLS"];
   const zhStatuses=["软件 / 科学","音乐 / 节奏","奇怪的问题","制作小工具"];
   let statusIndex=0;setInterval(()=>{$("#status-rotation").textContent=(currentLanguage==="zh"?zhStatuses:statuses)[++statusIndex%statuses.length];},4800);
