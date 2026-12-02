@@ -9,7 +9,7 @@
     {id:"stm32",short:"STM32",name:"地阔星 · STM32F103",model:"嘉立创 · STM32F103C8T6 development board",category:"ELECTRONICS / MCU",description:"A compact blue development board based on STM32F103C8T6, with central MCU, dual pin rows and USB/power components. Board revision details remain approximate.",specs:[["MCU","STM32F103C8T6"],["BOARD","立创·地阔星"],["LOGIC","3.3 V"],["TYPE","Development board"]]},
     {id:"esp32",short:"ESP32",name:"ESP32-S3 N16R8",model:"Espressif · DevKitC-1 original layout",category:"ELECTRONICS / MCU",description:"The original ESP32-S3-DevKitC-1 layout, represented with its module, dual pin headers, USB connectors and antenna end.",specs:[["MODULE","ESP32-S3-WROOM-1"],["FLASH","16 MB"],["PSRAM","8 MB"],["LAYOUT","Original DevKitC-1"]]}
   ];
-  let opened=null,gameCanvas=null,gameCtx=null,raf=0,lastTime=0,keys=new Set(),player={x:7,y:8,dir:"up",moving:false,step:0},nearby=-1,detail=null;
+  let opened=null,gameCanvas=null,gameCtx=null,raf=0,lastTime=0,keys=new Set(),player={x:7,y:9.2,dir:"up",moving:false,step:0},nearby=-1,detail=null;
   let THREE=null,viewerRenderer=null,viewerScene=null,viewerCamera=null,viewerRoot=null,viewerFrame=0,viewerDrag=null,viewerObserver=null;
   const stands=[{x:3,y:3},{x:10,y:3},{x:3,y:7},{x:10,y:7},{x:6,y:2},{x:7,y:8}];
   function material(color, extra={}) { return new THREE.MeshStandardMaterial({color,roughness:.82,metalness:0.12,...extra}); }
@@ -216,7 +216,7 @@
       const host=$("#collection-detail-view",detail);viewerScene=new THREE.Scene();viewerScene.background=new THREE.Color(0x100d18);
       viewerCamera=new THREE.PerspectiveCamera(35,1,.1,60);viewerCamera.position.set(4.5,3.1,5.8);viewerCamera.lookAt(0,.1,0);
       viewerRenderer=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:"low-power"});viewerRenderer.setPixelRatio(1);viewerRenderer.shadowMap.enabled=true;viewerRenderer.outputColorSpace=THREE.SRGBColorSpace;host.append(viewerRenderer.domElement);
-      viewerScene.add(new THREE.HemisphereLight(0xe8c9e8,0x1c1728,2));const key=new THREE.DirectionalLight(0xffc9e4,3);key.position.set(4,7,5);key.castShadow=true;viewerScene.add(key);viewerScene.add(new THREE.PointLight(0x58e8df,18,12).position.set(-4,2,1));
+      viewerScene.add(new THREE.HemisphereLight(0xe8c9e8,0x1c1728,2));const key=new THREE.DirectionalLight(0xffc9e4,3);key.position.set(4,7,5);key.castShadow=true;viewerScene.add(key);const fill=new THREE.PointLight(0x58e8df,18,12);fill.position.set(-4,2,1);viewerScene.add(fill);
       buildModel(index);
       const resize=()=>{if(!viewerRenderer||!detail?.isConnected)return;const r=host.getBoundingClientRect();if(r.width<2||r.height<2)return;viewerRenderer.setSize(Math.floor(r.width),Math.floor(r.height),false);viewerCamera.aspect=r.width/r.height;viewerCamera.updateProjectionMatrix();};viewerObserver=new ResizeObserver(resize);viewerObserver.observe(host);resize();
       const canvas=viewerRenderer.domElement;canvas.style.width="100%";canvas.style.height="100%";canvas.addEventListener("pointerdown",e=>{viewerDrag={x:e.clientX,y:e.clientY,rot:viewerRoot.rotation.y};canvas.setPointerCapture(e.pointerId);});canvas.addEventListener("pointermove",e=>{if(viewerDrag){viewerRoot.rotation.y=viewerDrag.rot+(e.clientX-viewerDrag.x)*.009;viewerRoot.rotation.x=Math.max(-.35,Math.min(.35,(e.clientY-viewerDrag.y)*.004));}});canvas.addEventListener("pointerup",()=>viewerDrag=null);canvas.addEventListener("pointercancel",()=>viewerDrag=null);
@@ -248,9 +248,9 @@
     $("#window-layer")?.append(opened);gameCanvas=$(".collection-game-canvas",opened);gameCtx=gameCanvas.getContext("2d");gameCtx.imageSmoothingEnabled=false;
     $(".collection-close",opened).addEventListener("click",close);$(".collection-mobile-inspect",opened).addEventListener("click",()=>{if(nearby>=0)showDetail(nearby);});
     $$(".collection-mobile-pad [data-move]",opened).forEach(btn=>{const key={up:"ArrowUp",down:"ArrowDown",left:"ArrowLeft",right:"ArrowRight"}[btn.dataset.move];btn.addEventListener("pointerdown",e=>{e.preventDefault();keys.add(key);btn.setPointerCapture(e.pointerId);});const stop=()=>keys.delete(key);btn.addEventListener("pointerup",stop);btn.addEventListener("pointercancel",stop);btn.addEventListener("lostpointercapture",stop);});
-    gameCanvas.focus();bindInput();lastTime=0;raf=requestAnimationFrame(tick);
+    gameCanvas.focus();lastTime=0;raf=requestAnimationFrame(tick);
   }
   function close(){closeDetail();cancelAnimationFrame(raf);keys.clear();opened?.remove();opened=null;gameCanvas=null;gameCtx=null;nearby=-1;}
-  function bindLaunchers(){document.querySelectorAll('[data-app="collection"]').forEach(el=>el.addEventListener("click",open));}
+  function bindLaunchers(){document.querySelectorAll('[data-app="collection"]').forEach(el=>el.addEventListener("click",open));bindInput();}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bindLaunchers,{once:true});else bindLaunchers();
 })();
