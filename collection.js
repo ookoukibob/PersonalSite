@@ -357,5 +357,6 @@
   }
   window.mountCollectionGame=mount;
   window.unmountCollectionGame=unmount;
+  bindInput();
 
 })();
