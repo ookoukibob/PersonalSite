@@ -482,7 +482,7 @@ body{font-size:15px}
 .taskbar-shortcut{width:36px;height:35px;font-size:15px}
 .tray{height:35px;gap:9px;padding-inline:10px;font-size:15px}
 .tray time{font-size:14px}
-.language-toggle{height:29px;min-width:76px;padding:0 8px;border:1px solid #a45c91;background:#351b43;color:#58f5ee;font:15px "VT323",monospace;cursor:pointer;white-space:nowrap}
+.language-toggle{height:29px;min-width:84px;padding:0 8px;border:1px solid #a45c91;background:#351b43;color:#58f5ee;font:15px "VT323",monospace;cursor:pointer;white-space:nowrap}
 .language-toggle:hover,.language-toggle:focus-visible{background:#59264f;outline:1px solid #58f5ee}
 .start-menu{width:min(340px,calc(100vw - 16px));padding:15px}
 .start-user img{width:42px;height:42px}
@@ -551,7 +551,7 @@ body{font-size:15px}
  .task-app i{display:none}
  .taskbar-shortcut{width:31px;height:33px}
  .tray{height:33px;padding-inline:5px;gap:5px;font-size:12px}
- .language-toggle{height:29px;min-width:64px;padding-inline:5px;font-size:13px}
+ .language-toggle{height:29px;min-width:72px;padding-inline:5px;font-size:13px}
  .app-window{left:8px!important;top:8px!important;width:calc(100% - 16px)!important;max-width:none!important;height:calc(100% - 16px)!important;transform:none!important;min-width:0;min-height:0}
  .app-content,.app-window.maximized .app-content{padding:17px}
  .app-content h1{font-size:clamp(27px,8vw,38px)}
@@ -584,7 +584,7 @@ body{font-size:15px}
  .task-app{max-width:82px;font-size:11px}
  .tray{gap:4px;font-size:11px}
  .tray-indicator,.tray>span:nth-of-type(2){display:none}
- .language-toggle{min-width:58px;font-size:12px}
+ .language-toggle{min-width:66px;font-size:11px}
  .app-content,.app-window.maximized .app-content{padding:13px}
 }
 @media(prefers-reduced-motion:reduce){.language-toggle{transition:none}}
