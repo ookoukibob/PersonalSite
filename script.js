@@ -378,6 +378,13 @@
   window.addEventListener("offline",updateActivity);
   document.addEventListener("visibilitychange",updateActivity);
   updateActivity();setInterval(updateActivity,1000);
+  const desktopCat=$("#desktop-cat");
+  desktopCat?.addEventListener("click",()=>{
+    const peeking=desktopCat.classList.toggle("is-peeking");
+    desktopCat.setAttribute("aria-pressed",String(peeking));
+    desktopCat.setAttribute("aria-label",peeking?"Let the cat hide":"Let the cat peek out");
+    desktopCat.title=peeking?"Click to let the cat hide":"Click to let the cat peek out";
+  });
   const statuses=["SOFTWARE / SCIENCE","MUSIC / RHYTHM","STRANGE QUESTIONS","MAKING SMALL TOOLS"];
   const zhStatuses=["软件 / 科学","音乐 / 节奏","奇怪的问题","制作小工具"];
   let statusIndex=0;setInterval(()=>{$("#status-rotation").textContent=(currentLanguage==="zh"?zhStatuses:statuses)[++statusIndex%statuses.length];},4800);
