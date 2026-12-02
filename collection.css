@@ -1,0 +1,94 @@
+/* RPG-style pixel exhibition hall */
+.collection-rpg-window{inset:3% 5%;background:#120e1b;border-color:#d77cac;z-index:30}
+.collection-build{font-size:9px;color:#8ff4e9;letter-spacing:.08em}
+.collection-rpg-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#100d18}
+.collection-game-canvas{display:block;width:100%;height:100%;max-height:100%;object-fit:contain;image-rendering:pixelated;outline:none;touch-action:none}
+.collection-rpg-caption{position:absolute;left:10px;bottom:8px;padding:5px 7px;background:#17101fdc;border:1px solid #75436e;color:#d8b9d3;font:8px var(--mono);pointer-events:none}
+.collection-mobile-pad{display:none}
+.collection-footer{flex:none;padding:8px 10px;border-top:1px solid #75436e;background:#160f20;color:#b99bb5;font-size:8px;letter-spacing:.04em}
+.collection-detail{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:#090610d9;backdrop-filter:blur(2px)}
+.collection-detail-panel{width:min(760px,96%);max-height:94%;display:flex;flex-direction:column;background:#1b1424;border:2px solid #d77cac;box-shadow:7px 7px 0 #050208,0 0 30px #ff4fa333;overflow:hidden}
+.collection-detail-head{height:34px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 10px;background:linear-gradient(90deg,#7b326c,#351c53 70%,#182b49);border-bottom:1px solid #e58cbe;color:#fff0f8;font:10px var(--mono);letter-spacing:.08em}
+.collection-detail-close{width:23px;height:22px;border:1px solid #e58cbe;background:#4b234d;color:#fff;font:14px var(--mono);cursor:pointer}
+.collection-detail-content{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(240px,.95fr);min-height:0;overflow:auto}
+.collection-detail-view{position:relative;min-height:300px;background:#100d18;display:grid;place-items:center;color:#8ff4e9;font:9px var(--mono);overflow:hidden}
+.collection-detail-view canvas{display:block;image-rendering:pixelated;touch-action:none}
+.collection-detail-info{padding:18px;background:#211629;overflow:auto;color:#fff0f8}
+.collection-detail-category{font:9px var(--mono);letter-spacing:.1em;color:#58e8df}
+.collection-detail-info h2{margin:12px 0 5px;font: bold 21px var(--mono);line-height:1.2}
+.collection-detail-model{font:10px var(--mono);color:#ff91c7;line-height:1.5}
+.collection-detail-description{font:11px/1.65 Tahoma,Verdana,sans-serif;color:#d3bfd1;margin:14px 0}
+.collection-detail-specs{display:grid;gap:8px;padding:12px 0;border-top:1px dashed #a45c91;border-bottom:1px dashed #a45c91}
+.collection-detail-spec{display:flex;justify-content:space-between;gap:12px;font:9px var(--mono)}
+.collection-detail-spec span{color:#c2a9c0}.collection-detail-spec b{font-weight:normal;text-align:right;color:#fff}
+.collection-detail-tip{margin-top:13px;color:#8ff4e9;font:8px var(--mono);line-height:1.5}
+@media(max-width:760px){
+ .collection-rpg-window{inset:2% 2%}
+ .collection-rpg-stage{min-height:260px}
+ .collection-game-canvas{height:100%;width:100%;object-fit:contain}
+ .collection-rpg-caption{bottom:7px;left:7px;font-size:7px}
+ .collection-mobile-pad{display:flex;position:absolute;right:9px;bottom:34px;flex-direction:column;align-items:center;gap:4px;z-index:2}
+ .collection-mobile-pad>div{display:flex;gap:4px}
+ .collection-mobile-pad button{min-width:32px;height:30px;border:1px solid #bd77a5;background:#24172dcc;color:#fff;font:10px var(--mono);touch-action:none}
+ .collection-mobile-pad .collection-mobile-inspect{width:auto;padding:0 8px;color:#8ff4e9}
+ .collection-footer{font-size:7px;line-height:1.5}
+ .collection-detail{padding:7px}
+ .collection-detail-content{grid-template-columns:1fr;grid-template-rows:minmax(170px,36vh) auto}
+ .collection-detail-view{min-height:170px}
+ .collection-detail-info{padding:12px}
+ .collection-detail-info h2{font-size:17px;margin:7px 0 4px}
+ .collection-detail-description{margin:8px 0}
+ .collection-detail-panel{max-height:98%}
+}
+@media(prefers-reduced-motion:reduce){.collection-detail *{scroll-behavior:auto!important}}
+
+/* RPG Build 03 refinements */
+.collection-rpg-stage{border-inline:1px solid #35223f}
+.collection-game-canvas{image-rendering:pixelated;cursor:crosshair}
+.collection-game-canvas:focus-visible{outline:1px dashed #58e8df;outline-offset:-4px}
+.collection-rpg-caption{box-shadow:2px 2px 0 #08050d}
+.collection-mobile-pad button{box-shadow:2px 2px 0 #09060e;cursor:pointer;user-select:none;-webkit-user-select:none}
+.collection-mobile-pad button:active{transform:translate(1px,1px);background:#60365e;color:#8ff4e9}
+.collection-detail-panel{image-rendering:pixelated}
+.collection-detail-close:hover{background:#8c3d76;color:#fff}
+.collection-detail-view{border-right:1px solid #523450}
+@media(max-width:760px){
+ .collection-rpg-window .collection-titlebar strong{font-size:9px;max-width:66%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .collection-rpg-window .collection-build{font-size:7px}
+ .collection-detail-view{border-right:0;border-bottom:1px solid #523450}
+}
+@media(max-height:520px) and (min-width:761px){
+ .collection-rpg-window{inset:1% 4%}
+ .collection-rpg-stage{min-height:180px}
+ .collection-detail-content{grid-template-columns:minmax(0,1fr) minmax(220px,.9fr)}
+ .collection-detail-view{min-height:210px}
+}
+
+
+/* RPG Build 04 — architectural depth and ambient presentation */
+.collection-rpg-stage{
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(112,65,112,.16),transparent 62%),
+    linear-gradient(180deg,#171020 0%,#100d18 100%);
+}
+.collection-game-canvas{filter:drop-shadow(0 5px 0 rgba(0,0,0,.18))}
+.collection-rpg-window .collection-titlebar{background:linear-gradient(90deg,#45234c,#21182f 58%,#18283b)}
+.collection-rpg-window .collection-led{box-shadow:0 0 8px #ff8ac8,0 0 15px #d65caa}
+.collection-detail{animation:collection-fade-in .16s ease-out}
+.collection-detail-panel{animation:collection-panel-in .2s cubic-bezier(.2,.8,.2,1)}
+.collection-detail-view{background:
+  radial-gradient(ellipse at 50% 45%,rgba(88,232,223,.08),transparent 55%),
+  #100d18}
+.collection-detail-spec{padding-bottom:5px;border-bottom:1px solid rgba(255,255,255,.055)}
+.collection-detail-spec:last-child{border-bottom:0;padding-bottom:0}
+.collection-detail-close:focus-visible,
+.collection-mobile-pad button:focus-visible{outline:2px solid #8ff4e9;outline-offset:2px}
+@keyframes collection-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes collection-panel-in{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){
+ .collection-detail,.collection-detail-panel{animation:none}
+}
+@media(max-width:760px){
+ .collection-game-canvas{filter:none}
+ .collection-detail-panel{box-shadow:3px 3px 0 #050208}
+}
