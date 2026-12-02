@@ -401,3 +401,31 @@ body{font-family:var(--sans);font-size:13px}
 @media(prefers-reduced-motion:reduce){
   .desktop-shell:after,.login-screen:before{animation:none;background-position:0 0}
 }
+
+
+/* Satie Gymnopédies — built-in audio library */
+.satie-deck{padding:17px;background:linear-gradient(150deg,#1b1027,#100d1b 72%);border:1px solid #a94b8e;box-shadow:inset 0 0 28px #f56bb20c,3px 3px 0 #08050d}
+.satie-art{position:relative;display:grid;place-items:center;min-height:145px;overflow:hidden;background:linear-gradient(135deg,#d8cbb2,#a99a83 48%,#665b5a);color:#241b27;border:1px solid #e8d9c0;box-shadow:0 4px 15px #0008}
+.satie-art:before,.satie-art:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #40333b55;border-radius:50%;transform:rotate(-24deg)}
+.satie-art:after{width:130px;height:130px}
+.satie-art>span{font:italic 92px Georgia,serif;line-height:1;color:#493647;text-shadow:2px 2px #e8d9c0;z-index:1}
+.satie-art small{position:absolute;right:12px;bottom:10px;text-align:right;font:10px/1.35 "VT323",monospace;letter-spacing:.14em;color:#342936}
+.satie-track-meta{display:flex;flex-direction:column;gap:3px;margin:15px 0 12px}
+.satie-now{font:11px "VT323",monospace;letter-spacing:.15em;color:#58f5ee}
+.satie-track-meta strong{font:19px "Pixelify Sans",sans-serif;color:#fff}
+.satie-track-meta>span{font:12px "VT323",monospace;color:#c9a9c5}
+.satie-progress{display:grid;grid-template-columns:34px 1fr 34px;align-items:center;gap:8px;color:#c8b4cb;font:12px "VT323",monospace}
+.satie-progress input,.satie-volume input{width:100%;accent-color:#ff72b7;cursor:pointer}
+.satie-controls{justify-content:center;gap:12px;margin:13px 0}
+.satie-controls button{min-width:72px;padding:8px 10px;border:1px solid #a94b8e;background:#321a3b;color:#ffe8f5;font:13px "VT323",monospace;cursor:pointer}
+.satie-controls button:nth-child(2){min-width:100px;background:#8e356f;border-color:#ff8fc8;color:#fff}
+.satie-controls button:hover,.satie-controls button:focus-visible{filter:brightness(1.25);outline:1px solid #58f5ee}
+.satie-volume{display:grid;grid-template-columns:58px 1fr;align-items:center;gap:10px;margin:0 0 14px;color:#b99ab9;font:12px "VT323",monospace}
+.satie-playlist{display:grid;gap:5px}
+.satie-playlist button{display:grid;grid-template-columns:25px 1fr;gap:1px 8px;align-items:center;padding:7px 9px;text-align:left;background:#191222;border:1px solid #4b3151;color:#e9d8e8;cursor:pointer}
+.satie-playlist button>span{grid-row:span 2;color:#58f5ee;font:13px "VT323",monospace}
+.satie-playlist button>b{font:12px "Pixelify Sans",sans-serif}
+.satie-playlist button>small{font:11px "VT323",monospace;color:#a98ba9}
+.satie-playlist button.active{background:#32172f;border-color:#ff72b7;box-shadow:inset 3px 0 #ff72b7}
+.satie-playlist button:hover{border-color:#58f5ee}
+@media(max-width:760px){.satie-deck{padding:12px}.satie-art{min-height:115px}}
