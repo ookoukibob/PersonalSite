@@ -21,15 +21,154 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout personal site
         uses: actions/checkout@v4
+
+      - name: Checkout archived PsyDrugs Wiki source
+        uses: actions/checkout@v4
+        with:
+          repository: KrvyFT/archived-dosewiki
+          ref: 60045146eccb4d85916ac22908060ed1ae1b46c4
+          path: archived-dosewiki
+          persist-credentials: false
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
+
+      - name: Set up Node.js for archived site
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: archived-dosewiki/package-lock.json
+
+      - name: Build complete archived PsyDrugs Wiki
+        working-directory: archived-dosewiki
+        run: |
+          npm ci
+
+          # Repair the upstream absolute theme symlink for the hosted build.
+          rm -f themes/hexo-theme-stellar themes/stellar
+          ln -s ../node_modules/hexo-theme-stellar themes/hexo-theme-stellar
+          ln -s hexo-theme-stellar themes/stellar
+
+          python3 - <<'PY'
+          from pathlib import Path
+
+          mount = "/PersonalSite/psydrugs/"
+          public_url = "https://ookoukibob.github.io" + mount
+
+          # Keep the archived source's official origin while also allowing this
+          # clearly identified read-only mirror to render without clone warnings.
+          config = Path("_config.stellar.yml")
+          text = config.read_text(encoding="utf-8")
+          text = text.replace("](https://psydrugs.org)", f"]({public_url})")
+          host_line = "    - psydrugs.org"
+          if host_line in text and "    - ookoukibob.github.io" not in text:
+              text = text.replace(host_line, host_line + "\\n    - ookoukibob.github.io", 1)
+
+          license_line = (
+              '本站内容采用 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans" '
+              'target="_blank">署名-相同方式共享 4.0 国际 (CC BY-SA 4.0)</a> 协议；'
+              '站点代码遵循 MIT（见项目根目录 LICENSE）。'
+          )
+          if license_line not in text:
+              raise SystemExit("Could not find the upstream license footer; stop rather than publish without attribution.")
+          text = text.replace(
+              license_line,
+              license_line
+              + '<br>非商业附加条款：禁止直接或间接商业使用；衍生与再分发内容须保留相同限制（详见 LICENSE-CONTENT）。'
+              + '<br>归档来源：<a href="https://github.com/KrvyFT/archived-dosewiki">KrvyFT/archived-dosewiki</a>。此为只读静态镜像，原项目已归档。'
+          )
+          config.write_text(text, encoding="utf-8")
+
+          # Preserve old psydrugs.org links as local links inside this mirror.
+          source = Path("source")
+          for path in source.rglob("*"):
+              if not path.is_file():
+                  continue
+              try:
+                  body = path.read_text(encoding="utf-8")
+              except (UnicodeDecodeError, OSError):
+                  continue
+              updated = body.replace("https://psydrugs.org", public_url.rstrip("/"))
+              updated = updated.replace("http://psydrugs.org", public_url.rstrip("/"))
+              if updated != body:
+                  path.write_text(updated, encoding="utf-8")
+
+          Path("_config.personal-site.yml").write_text(
+              "url: https://ookoukibob.github.io\\n"
+              f"root: {mount}\\n"
+              "public_dir: ../psydrugs\\n",
+              encoding="utf-8",
+          )
+          PY
+
+          npx hexo clean --config _config.yml,_config.stellar.yml,_config.personal-site.yml
+          npx hexo generate --config _config.yml,_config.stellar.yml,_config.personal-site.yml
+
+          # Hexo content contains some intentionally root-relative links. Prefix
+          # those after generation so navigation, assets, and search stay inside
+          # the GitHub Pages project subpath.
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          mount = "/PersonalSite/psydrugs/"
+          root = Path("../psydrugs")
+          text_extensions = {".html", ".htm", ".css", ".js", ".json", ".xml", ".webmanifest", ".txt"}
+          for path in root.rglob("*"):
+              if not path.is_file() or path.suffix.lower() not in text_extensions:
+                  continue
+              try:
+                  body = path.read_text(encoding="utf-8")
+              except (UnicodeDecodeError, OSError):
+                  continue
+              body = re.sub(
+                  r"""(["'])/(?!/|PersonalSite/psydrugs/)""",
+                  lambda match: match.group(1) + mount,
+                  body,
+              )
+              body = re.sub(
+                  r"""url\((\\s*["']?)/(?!/|PersonalSite/psydrugs/)""",
+                  lambda match: "url(" + match.group(1) + mount,
+                  body,
+              )
+              path.write_text(body, encoding="utf-8")
+          PY
+
+          cp LICENSE ../psydrugs/LICENSE
+          cp LICENSE-CONTENT ../psydrugs/LICENSE-CONTENT
+          cp README.md ../psydrugs/UPSTREAM-README.md
+          cat > ../psydrugs/ARCHIVE-ATTRIBUTION.txt <<'EOF'
+          PsyDrugs Wiki — static archive copy
+
+          Original source:
+          https://github.com/KrvyFT/archived-dosewiki
+
+          Source commit:
+          60045146eccb4d85916ac22908060ed1ae1b46c4
+
+          This site is a non-commercial, read-only static build of the archived
+          upstream project, adapted only for hosting under:
+          https://ookoukibob.github.io/PersonalSite/psydrugs/
+
+          Content license: CC BY-SA 4.0 with the upstream Non-Commercial addendum.
+          Code license: see the upstream LICENSE file (MIT).
+          Retain LICENSE, LICENSE-CONTENT, this attribution, and the disclaimer.
+          The archive is not maintained as an active medical reference and is not
+          medical advice.
+          EOF
+
+      - name: Remove source checkout from deploy artifact
+        run: rm -rf archived-dosewiki
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
           name: github-pages-${{ github.run_attempt }}
+
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
