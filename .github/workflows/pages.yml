@@ -65,7 +65,7 @@ jobs:
           text = text.replace("](https://psydrugs.org)", f"]({public_url})")
           host_line = "    - psydrugs.org"
           if host_line in text and "    - ookoukibob.github.io" not in text:
-              text = text.replace(host_line, host_line + "\\n    - ookoukibob.github.io", 1)
+              text = text.replace(host_line, host_line + "\n    - ookoukibob.github.io", 1)
 
           license_line = (
               '本站内容采用 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans" '
@@ -97,9 +97,9 @@ jobs:
                   path.write_text(updated, encoding="utf-8")
 
           Path("_config.personal-site.yml").write_text(
-              "url: https://ookoukibob.github.io\\n"
-              f"root: {mount}\\n"
-              "public_dir: ../psydrugs\\n",
+              "url: https://ookoukibob.github.io\n"
+              f"root: {mount}\n"
+              "public_dir: ../psydrugs\n",
               encoding="utf-8",
           )
           PY
@@ -130,7 +130,7 @@ jobs:
                   body,
               )
               body = re.sub(
-                  r"""url\((\\s*["']?)/(?!/|PersonalSite/psydrugs/)""",
+                  r"""url\((\s*["']?)/(?!/|PersonalSite/psydrugs/)""",
                   lambda match: "url(" + match.group(1) + mount,
                   body,
               )
