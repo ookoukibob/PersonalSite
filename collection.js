@@ -9,7 +9,7 @@
     {id:"stm32",short:"STM32",name:"地阔星 · STM32F103",model:"嘉立创 · STM32F103C8T6 development board",category:"ELECTRONICS / MCU",description:"A compact blue development board based on STM32F103C8T6, with central MCU, dual pin rows and USB/power components. Board revision details remain approximate.",specs:[["MCU","STM32F103C8T6"],["BOARD","立创·地阔星"],["LOGIC","3.3 V"],["TYPE","Development board"]]},
     {id:"esp32",short:"ESP32",name:"ESP32-S3 N16R8",model:"Espressif · DevKitC-1 original layout",category:"ELECTRONICS / MCU",description:"The original ESP32-S3-DevKitC-1 layout, represented with its module, dual pin headers, USB connectors and antenna end.",specs:[["MODULE","ESP32-S3-WROOM-1"],["FLASH","16 MB"],["PSRAM","8 MB"],["LAYOUT","Original DevKitC-1"]]}
   ];
-  let opened=null,gameCanvas=null,gameCtx=null,raf=0,lastTime=0,keys=new Set(),player={x:7,y:9.2,dir:"up",moving:false,step:0},nearby=-1,detail=null,visited=new Set();
+  let opened=null,gameStage=null,gameCanvas=null,gameCtx=null,raf=0,lastTime=0,keys=new Set(),player={x:7,y:9.2,dir:"up",moving:false,step:0},nearby=-1,detail=null,visited=new Set();
   let THREE=null,viewerRenderer=null,viewerScene=null,viewerCamera=null,viewerRoot=null,viewerFrame=0,viewerDrag=null,viewerObserver=null;
   const stands=[{x:3,y:3},{x:10,y:3},{x:3,y:7},{x:10,y:7},{x:6,y:2},{x:7,y:8}];
   function material(color, extra={}) { return new THREE.MeshStandardMaterial({color,roughness:.82,metalness:0.12,...extra}); }
@@ -307,7 +307,7 @@
     detail.innerHTML='<div class="collection-detail-panel"><header class="collection-detail-head"><span>EXHIBIT / '+String(index+1).padStart(2,"0")+'</span><button type="button" class="collection-detail-close" aria-label="Close details">×</button></header><div class="collection-detail-content"><div class="collection-detail-view" id="collection-detail-view"><span>LOADING 3D OBJECT...</span></div><section class="collection-detail-info"><div class="collection-detail-category">'+item.category+'</div><h2></h2><div class="collection-detail-model"></div><p class="collection-detail-description"></p><div class="collection-detail-specs"></div><div class="collection-detail-tip">DRAG THE OBJECT TO ROTATE · ESC TO RETURN</div></section></div></div>';
     const panel=$(".collection-detail-panel",detail);$("h2",panel).textContent=item.name;$(".collection-detail-model",panel).textContent=item.model;$(".collection-detail-description",panel).textContent=item.description;
     const specs=$(".collection-detail-specs",panel);item.specs.forEach(([k,v])=>{const row=document.createElement("div");row.className="collection-detail-spec";const a=document.createElement("span"),b=document.createElement("b");a.textContent=k;b.textContent=v;row.append(a,b);specs.append(row);});
-    opened.append(detail);
+    gameStage.append(detail);
     const closeButton=$(".collection-detail-close",detail);
     closeButton.addEventListener("click",closeDetail);
     detail.addEventListener("click",e=>{if(e.target===detail)closeDetail();});
@@ -320,7 +320,7 @@
   }
   function bindInput(){
     document.addEventListener("keydown",e=>{
-      if(!opened?.isConnected)return;
+      if(!opened?.isConnected||opened.classList.contains("minimized")||!opened.contains(document.activeElement))return;
       if(detail){if(e.key==="Escape"){e.preventDefault();closeDetail();}return;}
       const k=e.key.length===1?e.key.toLowerCase():e.key;
       if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","w","a","s","d"," "].includes(k)){e.preventDefault();if(k===" "&&nearby>=0)showDetail(nearby);else keys.add(k);}
@@ -329,16 +329,33 @@
     document.addEventListener("keyup",e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;keys.delete(k);});
     window.addEventListener("blur",()=>keys.clear());
   }
-  function open(){
-    if(opened){opened.classList.remove("is-hidden");return;}
-    opened=document.createElement("section");opened.className="collection-window collection-rpg-window";opened.setAttribute("role","dialog");opened.setAttribute("aria-label","Murasame's Object Archive");
-    opened.innerHTML='<header class="collection-titlebar"><i class="collection-led"></i><strong>MURASAME’S OBJECT ARCHIVE // EXHIBITION HALL</strong><span class="collection-build">RPG BUILD 04</span><button class="collection-close" type="button" aria-label="Close archive">×</button></header><div class="collection-rpg-stage"><canvas class="collection-game-canvas" width="640" height="400" tabindex="0" aria-label="Pixel RPG exhibition hall. Use WASD or arrow keys to move, E to inspect exhibits."></canvas><div class="collection-mobile-pad"><button data-move="up">▲</button><div><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div><button class="collection-mobile-inspect" type="button" aria-label="Inspect nearby exhibit">E / INSPECT</button></div><div class="collection-rpg-caption">OBJECT ARCHIVE · EXPLORE THE HALL AND APPROACH A DISPLAY</div></div><footer class="collection-footer">6 EXHIBITS · WALK AROUND WITH WASD / ARROW KEYS · PRESS E TO INSPECT · ESC TO CLOSE</footer>';
-    $("#window-layer")?.append(opened);gameCanvas=$(".collection-game-canvas",opened);gameCtx=gameCanvas.getContext("2d");gameCtx.imageSmoothingEnabled=false;
-    $(".collection-close",opened).addEventListener("click",close);$(".collection-mobile-inspect",opened).addEventListener("click",()=>{if(nearby>=0)showDetail(nearby);});
-    $(".collection-mobile-pad [data-move]",opened).forEach(btn=>{const key={up:"ArrowUp",down:"ArrowDown",left:"ArrowLeft",right:"ArrowRight"}[btn.dataset.move];btn.setAttribute("aria-label","Move "+btn.dataset.move);btn.addEventListener("pointerdown",e=>{e.preventDefault();keys.add(key);btn.setPointerCapture(e.pointerId);});const stop=()=>keys.delete(key);btn.addEventListener("pointerup",stop);btn.addEventListener("pointercancel",stop);btn.addEventListener("lostpointercapture",stop);});
-    player={x:7,y:9.2,dir:"up",moving:false,step:0};nearby=-1;visited.clear();gameCanvas.focus();lastTime=0;raf=requestAnimationFrame(tick);
+  function mount(win){
+    if(opened)unmount(opened);
+    opened=win;
+    gameStage=$(".collection-rpg-stage",win);
+    gameCanvas=$(".collection-game-canvas",win);
+    if(!gameStage||!gameCanvas)return;
+    gameCtx=gameCanvas.getContext("2d");
+    if(!gameCtx){gameStage.textContent="CANVAS NOT AVAILABLE";return;}
+    gameCtx.imageSmoothingEnabled=false;
+    $(".collection-mobile-inspect",win)?.addEventListener("click",()=>{if(nearby>=0)showDetail(nearby);});
+    $$(".collection-mobile-pad [data-move]",win).forEach(btn=>{
+      const key={up:"ArrowUp",down:"ArrowDown",left:"ArrowLeft",right:"ArrowRight"}[btn.dataset.move];
+      btn.setAttribute("aria-label","Move "+btn.dataset.move);
+      btn.addEventListener("pointerdown",e=>{e.preventDefault();keys.add(key);btn.setPointerCapture(e.pointerId);});
+      const stop=()=>keys.delete(key);
+      btn.addEventListener("pointerup",stop);btn.addEventListener("pointercancel",stop);btn.addEventListener("lostpointercapture",stop);
+    });
+    gameCanvas.addEventListener("pointerdown",()=>gameCanvas.focus());
+    player={x:7,y:9.2,dir:"up",moving:false,step:0};nearby=-1;visited.clear();
+    gameCanvas.focus();lastTime=0;raf=requestAnimationFrame(tick);
   }
-  function close(){closeDetail();cancelAnimationFrame(raf);keys.clear();opened?.remove();opened=null;gameCanvas=null;gameCtx=null;nearby=-1;}
-  function bindLaunchers(){document.querySelectorAll('[data-app="collection"]').forEach(el=>el.addEventListener("click",open));bindInput();}
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bindLaunchers,{once:true});else bindLaunchers();
+  function unmount(win){
+    if(opened&&win&&opened!==win)return;
+    closeDetail();cancelAnimationFrame(raf);keys.clear();
+    opened=null;gameStage=null;gameCanvas=null;gameCtx=null;nearby=-1;
+  }
+  window.mountCollectionGame=mount;
+  window.unmountCollectionGame=unmount;
+
 })();
