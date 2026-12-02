@@ -445,4 +445,8 @@ body{font-family:var(--sans);font-size:13px}
 .satie-deck.is-playing .satie-record{animation:satie-vinyl-spin 3.2s linear infinite}
 @keyframes satie-vinyl-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.satie-deck.is-playing .satie-record{animation:none}}
+.satie-record-stage{display:grid;place-items:center;transition:transform .28s cubic-bezier(.2,.75,.25,1),opacity .22s ease,filter .22s ease;will-change:transform,opacity}
+.satie-deck.is-changing .satie-record-stage{transform:translateY(26px) scale(.78);opacity:0;filter:blur(2px)}
+.satie-deck.is-changing .satie-record{animation:none!important}
+@media(prefers-reduced-motion:reduce){.satie-record-stage{transition:none}.satie-deck.is-changing .satie-record-stage{transform:none;opacity:0;filter:none}}
 @media(max-width:760px){.satie-art{height:210px;min-height:210px}.satie-record{width:178px;height:178px}}
