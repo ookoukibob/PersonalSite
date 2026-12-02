@@ -423,7 +423,7 @@
     const hair="#cde9ae",hairLight="#eff6c8",hairMid="#9acb8d",hairDark="#679b70";
     const violet="#a84e91",violetDark="#542c67",ribbon="#b84c8b";
     const skin="#f4d1c0",skinShade="#dba494",eye="#b83f80";
-    const robe="#30283f",robeMid="#49334f",robeLight="#66506b",red="#a92f4c",redLight="#d85b69";
+    const robe="#30283f",robeDark="#211b2e",robeMid="#49334f",robeLight="#66506b",red="#a92f4c",redLight="#d85b69";
     const white="#f4eee8",whiteShade="#c9c2c8",gold="#e8bd60",goldLight="#ffe09a";
     const lift=moving&&step%2?1:0;
 
