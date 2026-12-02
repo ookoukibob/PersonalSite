@@ -803,3 +803,12 @@ body:before,body:after{content:none!important;display:none!important}
   .desktop-widgets>.spotlight-widget{order:-1}
   .desktop-widgets .spotlight-widget p{font-size:10px;line-height:1.35}
 }
+
+
+/* Prevent long application names from escaping their taskbar buttons. */
+.task-apps{min-width:0;max-width:calc(100% - 220px);overflow:hidden;flex:0 1 auto}
+.task-app{min-width:0;overflow:hidden}
+.task-app span{display:block;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Give the desktop widget column a little more vertical room before scrolling. */
+.desktop-widgets{bottom:22px}
