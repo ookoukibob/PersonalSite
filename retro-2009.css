@@ -27,7 +27,7 @@ button,a{font:inherit}button{color:inherit}
 .top-right{display:flex;align-items:center;gap:8px}.top-right time{color:var(--cyan);margin-left:9px;font-size:11px}
 .system-dot,.live-pill i{width:6px;height:6px;border-radius:0;background:var(--cyan);box-shadow:0 0 7px var(--cyan);display:inline-block}
 .desktop-area{position:absolute;inset:32px 0 42px}
-.desktop-icons{position:absolute;top:16px;left:14px;display:grid;grid-template-columns:repeat(1,82px);gap:5px;z-index:2}
+.desktop-icons{position:absolute;top:16px;left:14px;display:grid;grid-template-columns:repeat(2,82px);grid-template-rows:repeat(6,82px);grid-auto-flow:column;gap:5px;z-index:2}
 .desktop-icon{width:76px;min-height:76px;padding:5px 3px;border:1px solid transparent;background:transparent;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#fff;text-shadow:1px 1px #08020b;font-size:11px;cursor:default;text-align:center}
 .desktop-icon:hover,.desktop-icon:focus-visible,.desktop-icon.selected{outline:none;background:#ff69b522;border:1px dotted #ff9acb}
 .icon-art{height:39px;width:44px;display:grid;place-items:center;border-radius:0;font-size:29px;filter:drop-shadow(2px 2px 0 #08020b)}
@@ -125,6 +125,39 @@ button,a{font:inherit}button{color:inherit}
 .boot-screen p{font:8px var(--mono);letter-spacing:.12em;color:#d6a7ce}
 .boot-track{width:170px;height:5px;background:#3b2444;border:1px solid #a45c91;overflow:hidden}.boot-track i{display:block;width:100%;height:100%;background:var(--pink);transform:translateX(-100%);animation:boot 1.1s ease forwards}
 @keyframes blink{to{opacity:0}}@keyframes boot{to{transform:translateX(0)}}
+
+.archive-art{color:#ff9ed3;text-shadow:2px 2px #73345f,0 0 10px #ff7cbd}
+.memorial-page{max-width:860px;margin:0 auto;color:#ead6e6}
+.memorial-mast,.memorial-section-head,.memorial-footer{display:flex;justify-content:space-between;gap:12px;align-items:center;font:8px var(--mono);letter-spacing:.09em;color:#c18db7}
+.memorial-mast{padding:0 0 10px;border-bottom:1px solid #a85b8d66;margin-bottom:14px}
+.memorial-hero{position:relative;overflow:hidden;padding:24px 22px 18px;border:1px solid #df7bb5;background:radial-gradient(ellipse at 88% 12%,#a9478c55,transparent 42%),linear-gradient(135deg,#301a3c,#1c1329 70%);box-shadow:4px 4px 0 #09050d}
+.memorial-hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 3px,#07030b20 4px 5px)}
+.memorial-stamp{position:absolute;right:22px;top:20px;width:62px;height:62px;border:1px solid #ffb1dc88;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffd5eb;font:23px var(--mono);line-height:1;transform:rotate(7deg);text-shadow:0 0 10px #ff70b8}
+.memorial-stamp small{font-size:7px;letter-spacing:.12em;margin-top:5px}
+.memorial-kicker{margin:0 0 9px!important;color:#77e9e9!important;font:9px var(--mono)!important;letter-spacing:.14em}
+.memorial-hero h1{font:600 clamp(32px,6vw,54px) "Pixelify Sans",var(--mono);letter-spacing:-.06em;margin:0 70px 7px 0;color:#fff0fa;text-shadow:3px 3px #823769}
+.memorial-hero h1 em{font-style:normal;color:#ff8bc6}
+.memorial-manifesto{font:18px "Pixelify Sans",var(--mono)!important;color:#fff!important;margin:8px 0!important}
+.memorial-intro{max-width:590px;margin:8px 0 17px!important;color:#e3c6db!important}
+.memorial-rule{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:8px var(--mono);color:#dba7cf;letter-spacing:.07em}
+.memorial-rule i{width:4px;height:4px;background:#ff85c5;box-shadow:0 0 7px #ff85c5}
+.memorial-section-head{margin:19px 0 9px;color:#ffb2d9}
+.memorial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.memorial-tile{position:relative;padding:13px 14px 12px;border:1px solid #75476d;background:linear-gradient(145deg,#291a36,#1e152b);min-width:0;box-shadow:2px 2px 0 #09050d}
+.memorial-index{font:10px var(--mono);color:#70dddd}
+.memorial-tile h2{margin:8px 0 5px!important;color:#ffe2f1!important;font:16px "Pixelify Sans",var(--mono)!important}
+.memorial-tile p{margin:0 0 9px!important;font-size:11px!important}
+.memorial-tile small{font:7px var(--mono);letter-spacing:.08em;color:#bd8eaf}
+.memorial-epilogue{margin-top:17px;padding:16px;border-left:2px solid #ff86c5;background:#ff8dc10b}
+.memorial-epilogue h2{font:600 22px/1.25 "Pixelify Sans",var(--mono)!important;color:#fff!important;margin:0 0 9px!important}
+.memorial-epilogue>p:not(.memorial-kicker){max-width:650px}
+.memorial-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:13px;padding-top:11px;border-top:1px dashed #8e527d}
+.memorial-actions a{font:9px var(--mono);letter-spacing:.04em}
+.memorial-actions span{font:7px var(--mono);color:#b78bab}
+.memorial-disclaimer{margin:13px 0 10px!important;padding:8px 10px;border:1px solid #72516d;background:#130e1c;font:8px/1.6 var(--mono)!important;color:#b99bb4!important}
+.memorial-footer{padding-top:10px;border-top:1px solid #75476d;font-size:7px}
+@media(max-width:760px){.memorial-hero{padding:19px 15px 14px}.memorial-grid{grid-template-columns:1fr}.memorial-stamp{right:13px;top:15px;width:48px;height:48px;font-size:19px}.memorial-hero h1{font-size:35px}.memorial-footer{align-items:flex-start;flex-direction:column}}
+
 @media(max-width:760px){
  .top-strip{padding:0 9px}.top-center{display:none}.top-right{font-size:8px}
  .desktop-icons{top:12px;left:6px;grid-template-columns:repeat(2,70px);gap:2px}
