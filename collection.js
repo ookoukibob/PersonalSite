@@ -4,7 +4,7 @@
   const catalog=[
     {id:"gpu",short:"GPU",name:"DUAL GeForce RTX 4070 SUPER",model:{en:"ASUS DUAL · NVIDIA Ada Lovelace",zh:"华硕 DUAL · NVIDIA Ada Lovelace"},category:"COMPUTING / GRAPHICS",description:{en:"A shard of the Silicon Age, forged for worlds that exist only in light. Twin axial fans guard its dark alloy heart; beneath the armour, twelve gigabytes of GDDR6X carry the weight of rendered realms. A prized engine for any maker's workshop.",zh:"硅之时代留下的造物，专为光影构筑的异世界而生。双风扇如守门者般护卫着深色合金核心，十二 GB GDDR6X 显存则承载着无数被渲染出的世界。对于任何造物者而言，这都是一件值得珍藏的动力核心。"},specs:[["GPU","GeForce RTX 4070 SUPER"],["COOLER","ASUS DUAL · 2 fans"],["MEMORY","12 GB GDDR6X"],["FORM","Dual-slot class"]]},
     {id:"trbx",short:"BASS 01",name:"TRBX304 · White",model:{en:"Yamaha · 4-string electric bass",zh:"Yamaha · 四弦电贝斯"},category:"INSTRUMENTS / BASS",description:{en:"A companion for the low end of the world. Its pale body bears the scars of countless imagined rehearsals; four strings descend from a long, steady neck, ready to turn silence into a pulse. The twin pickups are its twin voices: one for weight, one for bite.",zh:"一件为世界低频而生的同行者。洁白的琴身仿佛承载着无数次尚未发生的排练；四根琴弦沿着修长而稳定的琴颈延伸，随时准备将寂静化作脉搏。双拾音器是它的两种声音：一者厚重，一者锋利。"},specs:[["MODEL","TRBX304"],["FINISH","White"],["STRINGS","4"],["MAKER","Yamaha"]]},
-    {id:"pinkmist",short:"BASS 02",name:"Fusion II · Pink Mist",model:{en:"2026 Collection · 日芬融合二代",zh:"2026 Collection · 日芬融合二代"},category:"INSTRUMENTS / BASS",description:{en:"A limited relic from the 2026 Collection, finished in Pink Mist. Softer in colour, never in spirit: its four strings are a quiet invitation to make something strange, warm and entirely your own. The archive records it as a one-of-a-kind instrument.",zh:"来自 2026 Collection 的特别藏品，以 Pink Mist 粉雾色泽封存。颜色温柔，性格却不必温顺：四根琴弦邀请持有者创造一些奇异、温暖、只属于自己的声音。档案将其记为独一无二的乐器。"},specs:[["COLLECTION","2026 Collection"],["FINISH","Pink Mist"],["STRINGS","4"],["MODEL","Fusion II"]]},
+    {id:"pinkmist",short:"BASS 02",name:"Jazz Bass · Pink Mist",model:{en:"Fender Made in Japan Hybrid II 2026 Collection",zh:"Fender 日本制造 Hybrid II 2026 限定系列"},category:"INSTRUMENTS / BASS",description:{en:"A 2026 limited-edition Made in Japan Hybrid II Jazz Bass in Pink Mist satin. Its alder body, eggshell pickguard, rosewood fingerboard and two Hybrid II single-coil pickups preserve the familiar Jazz Bass silhouette and layout.",zh:"Fender 日本制造 Hybrid II 2026 限定款 Jazz Bass，Pink Mist 缎面配色。桤木琴身、蛋壳白护板、玫瑰木指板与两组 Hybrid II 单线圈拾音器，保留了经典 Jazz Bass 的轮廓与布局。"},specs:[["MODEL","5662100394"],["COLLECTION","2026 Limited"],["FINISH","Pink Mist Satin"],["BODY","Alder"],["PICKUPS","2 × Single Coil"],["FINGERBOARD","Rosewood · 21 frets"],["SCALE","34 in / 864 mm"],["HARDWARE","Vintage-style · 4 saddle"]]},
     {id:"macbook",short:"MAC",name:"MacBook Air M4 · Silver",model:{en:"Apple · Silver",zh:"Apple · 银色"},category:"COMPUTING / LAPTOP",description:{en:"A travelling scriptorium from the modern age. Silent, light and impossibly composed, its M4 heart turns sketches into systems and passing thoughts into finished work. The silver shell has seen many journeys; the next page is still unwritten.",zh:"来自现代的便携书斋。静默、轻盈而从容，M4 核心能将草图化为系统，将一闪而过的念头变成完整作品。银色外壳已走过许多旅途，而下一页仍等待书写。"},specs:[["CHIP","Apple M4"],["FINISH","Silver"],["FORM","MacBook Air"],["GENERATION","M4"]]},
     {id:"stm32",short:"STM32",name:{en:"JLC Blue Pill · STM32F103",zh:"地阔星 · STM32F103"},model:{en:"嘉立创 · STM32F103C8T6 development board",zh:"嘉立创 · STM32F103C8T6 开发板"},category:"ELECTRONICS / MCU",description:{en:"A small blue altar to deliberate machines. At its centre rests the STM32F103C8T6, surrounded by rows of exposed pins like dormant runes. Apply power, write the incantation, and the board will answer in logic levels.",zh:"一座献给精密机器的蓝色小祭坛。STM32F103C8T6 静卧于中央，两侧引脚如沉睡的符文排列。接通电源，写下指令，这块电路板便会以逻辑电平回应。"},specs:[["MCU","STM32F103C8T6"],["BOARD","立创·地阔星"],["LOGIC","3.3 V"],["TYPE","Development board"]]},
     {id:"esp32",short:"ESP32",name:"ESP32-S3 N16R8",model:{en:"Espressif · DevKitC-1 original layout",zh:"Espressif · DevKitC-1 原版布局"},category:"ELECTRONICS / MCU",description:{en:"A compact signal beacon built for the unseen network. The ESP32-S3 listens, calculates and speaks across the air; sixteen megabytes of flash and eight of PSRAM keep its little world in motion. A fitting tool for restless inventors.",zh:"一座为无形网络而造的信号灯塔。ESP32-S3 倾听、运算，并向空气中发出讯息；16 MB Flash 与 8 MB PSRAM 维持着它的小小世界。它属于那些永不安分的发明者。"},specs:[["MODULE","ESP32-S3-WROOM-1"],["FLASH","16 MB"],["PSRAM","8 MB"],["LAYOUT","Original DevKitC-1"]]}
@@ -76,81 +76,220 @@
     g.rotation.y=-.13;g.rotation.x=.035;return g;
   }
 
-  function makeBass(parent,pink=false){
-    const g=new THREE.Group();parent.add(g);g.position.y=.22;
-    const bodyColor=pink?0xeaa3c1:0xf1eee8;
-    const edgeColor=pink?0x9d5877:0x8b847e;
-    const hardware=0xb9c1c9, dark=pink?0x553047:0x282a32;
-    // Carved double-cutaway body with a fuller lower bout and a sculpted waist.
-    const outline=new THREE.Shape();
-    outline.moveTo(-.22,.49);
-    outline.bezierCurveTo(-.42,.68,-.57,.57,-.55,.32);
-    outline.bezierCurveTo(-.54,.12,-.43,.03,-.45,-.20);
-    outline.bezierCurveTo(-.49,-.54,-.30,-.73,0,-.76);
-    outline.bezierCurveTo(.30,-.73,.49,-.54,.45,-.20);
-    outline.bezierCurveTo(.43,.03,.54,.12,.55,.32);
-    outline.bezierCurveTo(.57,.57,.42,.68,.22,.49);
-    outline.lineTo(.15,.30);outline.bezierCurveTo(.08,.22,-.08,.22,-.15,.30);
-    outline.closePath();
-    const bodyEdge=new THREE.Mesh(new THREE.ExtrudeGeometry(outline,{depth:.22,bevelEnabled:true,bevelSegments:6,steps:1,bevelSize:.055,bevelThickness:.045}),material(edgeColor,{metalness:.22,roughness:.3}));
-    bodyEdge.position.z=-.12;bodyEdge.castShadow=true;bodyEdge.receiveShadow=true;g.add(bodyEdge);
-    const face=new THREE.Mesh(new THREE.ExtrudeGeometry(outline,{depth:.10,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:.035,bevelThickness:.025}),material(bodyColor,{metalness:.12,roughness:.3}));
-    face.position.z=.015;face.castShadow=true;face.receiveShadow=true;g.add(face);
-    // Dark, shaped pickguard with a clean offset from the body contours.
+  function makePinkMistJazzBass(parent){
+    const g=new THREE.Group();parent.add(g);g.position.y=.38;
+    const bodyColor=0xe8b9c9;
+    const chrome=0xbfc7ce;
+    const body=new THREE.Shape();
+    // Fender Jazz Bass: long offset upper horn, shorter lower horn and the characteristic narrow waist.
+    body.moveTo(-.19,.56);
+    body.bezierCurveTo(-.31,.67,-.39,.79,-.51,.72);
+    body.bezierCurveTo(-.64,.64,-.60,.43,-.51,.25);
+    body.bezierCurveTo(-.45,.10,-.43,.00,-.49,-.18);
+    body.bezierCurveTo(-.59,-.47,-.43,-.77,-.13,-.82);
+    body.bezierCurveTo(.16,-.87,.48,-.72,.55,-.43);
+    body.bezierCurveTo(.59,-.26,.48,-.08,.43,.06);
+    body.bezierCurveTo(.40,.19,.48,.39,.57,.52);
+    body.bezierCurveTo(.62,.65,.53,.75,.42,.72);
+    body.bezierCurveTo(.31,.69,.27,.54,.18,.45);
+    body.lineTo(.10,.39);
+    body.bezierCurveTo(.04,.34,-.05,.34,-.12,.40);
+    body.closePath();
+    const bodyMesh=new THREE.Mesh(
+      new THREE.ExtrudeGeometry(body,{depth:.20,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:.035,bevelThickness:.025}),
+      material(bodyColor,{metalness:.04,roughness:.78})
+    );
+    bodyMesh.position.z=-.10;bodyMesh.castShadow=true;bodyMesh.receiveShadow=true;g.add(bodyMesh);
+
+    // One-piece eggshell pickguard: the broad, asymmetric Jazz Bass outline is a key visual cue.
     const guard=new THREE.Shape();
-    guard.moveTo(-.20,.37);guard.bezierCurveTo(-.05,.48,.15,.38,.22,.20);
-    guard.lineTo(.18,-.31);guard.bezierCurveTo(.04,-.44,-.18,-.40,-.25,-.19);
-    guard.lineTo(-.20,.37);guard.closePath();
-    const guardMesh=new THREE.Mesh(new THREE.ShapeGeometry(guard),material(pink?0x693d57:0x343943,{side:THREE.DoubleSide,roughness:.42}));
-    guardMesh.position.z=.145;g.add(guardMesh);
-    // Neck, rosewood fingerboard, binding and fretwire.
-    box(g,0,.99,-.005,.155,1.72,.115,0x9a704f,{roughness:.52});
-    box(g,0,.99,.065,.145,1.70,.025,0x292831);
-    box(g,-.079,.99,.066,.009,1.68,.018,0xd4c7a8);
-    box(g,.079,.99,.066,.009,1.68,.018,0xd4c7a8);
-    for(let i=0;i<19;i++){
-      const y=.20+i*.083;
-      box(g,0,y,.087,.145,.012,.012,0xcbd2d9,{metalness:.88,roughness:.24});
+    guard.moveTo(-.18,.43);
+    guard.bezierCurveTo(-.31,.54,-.43,.54,-.47,.42);
+    guard.bezierCurveTo(-.50,.29,-.37,.12,-.34,-.04);
+    guard.bezierCurveTo(-.30,-.23,-.38,-.42,-.25,-.57);
+    guard.bezierCurveTo(-.08,-.72,.20,-.66,.32,-.47);
+    guard.bezierCurveTo(.39,-.34,.28,-.17,.27,-.02);
+    guard.bezierCurveTo(.27,.15,.38,.36,.42,.48);
+    guard.bezierCurveTo(.30,.53,.20,.43,.12,.35);
+    guard.bezierCurveTo(.04,.29,-.05,.31,-.12,.38);
+    guard.closePath();
+    const pickguard=new THREE.Mesh(new THREE.ShapeGeometry(guard),material(0xf0e9dc,{roughness:.86,metalness:0}));
+    pickguard.position.z=.112;g.add(pickguard);
+
+    // Maple neck with rosewood fingerboard; 34-inch scale represented by the long neck/body ratio.
+    const neckShape=new THREE.Shape();
+    neckShape.moveTo(-.105,.38);neckShape.lineTo(.105,.38);neckShape.lineTo(.082,2.55);neckShape.lineTo(-.082,2.55);neckShape.closePath();
+    const neck=new THREE.Mesh(new THREE.ExtrudeGeometry(neckShape,{depth:.105,bevelEnabled:false}),material(0xb88a61,{roughness:.62}));
+    neck.position.z=-.005;g.add(neck);
+    const boardShape=new THREE.Shape();
+    boardShape.moveTo(-.085,.42);boardShape.lineTo(.085,.42);boardShape.lineTo(.071,2.48);boardShape.lineTo(-.071,2.48);boardShape.closePath();
+    const board=new THREE.Mesh(new THREE.ShapeGeometry(boardShape),material(0x332b2b,{roughness:.78}));
+    board.position.z=.105;g.add(board);
+
+    // 21 narrow-tall frets with progressively compressed spacing.
+    const scaleStart=.48,scaleLength=1.88;
+    for(let fret=1;fret<=21;fret++){
+      const y=scaleStart+scaleLength*(1-Math.pow(2,-fret/12));
+      const width=.17-(y-scaleStart)*.006;
+      box(g,0,y,.119,width,.009,.012,0xc7cdd2,{metalness:.88,roughness:.22});
     }
-    // Pearl position markers.
-    for(const [y,x] of [[.62,0],[.95,0],[1.28,0],[1.61,0],[1.94,-.035]]){
-      cylinder(g,x,y,.091,.022,.009,0xd7d9df,"z",12);
+    const markers=[3,5,7,9,12,15,17,19,21];
+    for(const fret of markers){
+      const y=scaleStart+scaleLength*(1-Math.pow(2,-fret/12));
+      if(fret===12){
+        cylinder(g,-.035,y,.119,.012,.008,0xe5e0d5,"z",16);
+        cylinder(g,.035,y,.119,.012,.008,0xe5e0d5,"z",16);
+      }else cylinder(g,0,y,.119,.014,.008,0xe5e0d5,"z",16);
     }
-    // Four strings run from the bridge, over the pickups and nut to the tuner end.
-    const stringMat=material(0xe2e6e9,{metalness:.94,roughness:.2});
+
+    // Two Hybrid II Custom Voiced single-coil Jazz Bass pickups (not humbuckers).
+    for(const y of [-.03,-.27]){
+      box(g,0,y,.145,.29,.075,.035,0x17191e,{metalness:.16,roughness:.48});
+      for(let i=0;i<4;i++){
+        cylinder(g,-.09+i*.06,y,.166,.010,.009,0xb7bec5,"z",12);
+      }
+    }
+
+    // Vintage-style four-saddle bridge and visible saddle hardware.
+    box(g,-.015,-.56,.135,.34,.075,.045,chrome,{metalness:.9,roughness:.24});
+    for(let i=0;i<4;i++){
+      const x=-.105+i*.06;
+      box(g,x,-.535,.165,.035,.035,.045,0xe1e5e8,{metalness:.94,roughness:.2});
+      box(g,x,-.585,.16,.018,.06,.018,0x8d969f,{metalness:.9});
+    }
+
+    // Eggshell control plate and three black Jazz Bass knobs, arranged on the lower horn.
+    const plate=new THREE.Shape();
+    plate.moveTo(.31,-.12);plate.quadraticCurveTo(.47,-.17,.48,-.31);
+    plate.lineTo(.45,-.57);plate.quadraticCurveTo(.43,-.63,.36,-.61);
+    plate.lineTo(.27,-.23);plate.closePath();
+    const controlPlate=new THREE.Mesh(new THREE.ShapeGeometry(plate),material(0xb8c0c8,{metalness:.82,roughness:.3}));
+    controlPlate.position.z=.12;g.add(controlPlate);
+    for(const [x,y] of [[.385,-.20],[.365,-.34],[.345,-.48]]){
+      cylinder(g,x,y,.165,.052,.035,0x17191d,"z",24);
+      cylinder(g,x,y,.187,.012,.008,0x555b63,"z",16);
+    }
+    // Four strings run from the vintage bridge across both single-coils to the nut.
+    const stringMaterial=material(0xe1e5e8,{metalness:.96,roughness:.18});
     for(let i=0;i<4;i++){
       const x=-.045+i*.03;
-      const wire=new THREE.Mesh(new THREE.CylinderGeometry(.0045,.0045,2.62,8),stringMat);
-      wire.position.set(x,.79,.112);g.add(wire);
+      const wire=new THREE.Mesh(new THREE.CylinderGeometry(.0035,.0035,2.92,8),stringMaterial);
+      wire.position.set(x,.92,.132);g.add(wire);
     }
-    // Two active humbuckers with individual pole pieces.
-    for(const y of [-.10,.13]){
-      box(g,0,y,.17,.32,.105,.055,0x171a20,{metalness:.38});
-      for(let i=0;i<4;i++)cylinder(g,-.105+i*.07,y,.205,.014,.012,0xabb4be,"z",12);
-    }
-    // Four-saddle bridge, saddles and control cluster.
-    box(g,0,-.39,.17,.37,.055,.085,hardware,{metalness:.88,roughness:.24});
-    for(let i=0;i<4;i++)box(g,-.12+i*.08,-.36,.225,.045,.035,.055,0xe0e4e8,{metalness:.9});
-    for(let i=0;i<3;i++){
-      cylinder(g,.255-i*.065,-.25,.18,.045,.035,0xc6cdd3,"z",20);
-      cylinder(g,.255-i*.065,-.25,.202,.012,.012,0x343943,"z",12);
-    }
-    // Nut and a recognisable angled headstock with four inline tuning machines.
-    box(g,0,1.86,.005,.19,.055,.14,0xd7dce0,{metalness:.6});
-    const head=new THREE.Shape();
-    head.moveTo(-.08,1.88);head.lineTo(.09,1.88);head.lineTo(.12,2.12);
-    head.quadraticCurveTo(.22,2.25,.10,2.30);head.lineTo(-.10,2.30);
-    head.quadraticCurveTo(-.21,2.25,-.12,2.12);head.closePath();
-    const headMesh=new THREE.Mesh(new THREE.ExtrudeGeometry(head,{depth:.12,bevelEnabled:true,bevelSegments:3,bevelSize:.025,bevelThickness:.02}),material(bodyColor,{metalness:.12,roughness:.34}));
-    headMesh.position.z=-.015;g.add(headMesh);
+
+    // Bone nut and Fender-style 4-in-line headstock with all tuners on one edge.
+    box(g,0,2.49,.105,.18,.035,.045,0xe8e1d5,{roughness:.5});
+    const headShape=new THREE.Shape();
+    headShape.moveTo(-.08,2.50);headShape.lineTo(.08,2.50);
+    headShape.lineTo(.09,2.64);headShape.quadraticCurveTo(.16,2.73,.13,2.84);
+    headShape.lineTo(.04,2.97);headShape.lineTo(-.10,2.97);
+    headShape.quadraticCurveTo(-.16,2.85,-.12,2.72);headShape.closePath();
+    const head=new THREE.Mesh(new THREE.ExtrudeGeometry(headShape,{depth:.105,bevelEnabled:true,bevelSegments:3,bevelSize:.018,bevelThickness:.012}),material(0xc99b70,{roughness:.6}));
+    head.position.z=-.005;g.add(head);
     for(let i=0;i<4;i++){
-      const y=1.98+i*.07,x=i%2?-.115:.115;
-      cylinder(g,x,y,.035,.035,.045,hardware,"z",16);
-      box(g,x+(x>0?.075:-.075),y,.035,.13,.025,.035,hardware,{metalness:.9});
+      const y=2.60+i*.085;
+      cylinder(g,.13,y,.035,.032,.04,chrome,"z",16);
+      box(g,.19,y,.035,.12,.022,.028,chrome,{metalness:.92,roughness:.22});
     }
-    // Small neck plate and rear strap buttons.
-    box(g,0,.17,-.14,.23,.13,.025,0x8b929c,{metalness:.8});
-    g.rotation.z=-.055;g.rotation.x=-.025;return g;
+    // Neck plate and strap buttons are restrained details, not decorative inventions.
+    box(g,0,.39,-.115,.22,.10,.025,chrome,{metalness:.82});
+    cylinder(g,-.49,-.45,-.12,.035,.05,chrome,"z",12);
+    cylinder(g,.49,.51,-.12,.035,.05,chrome,"z",12);
+    return g;
+  }
+
+  function makeBass(parent,pink=false){
+    if(pink){makePinkMistJazzBass(parent);return;}
+    const g=new THREE.Group();parent.add(g);
+    const bodyColor=0xf1eee8,edge=0x77716d,dark=0x272a32;
+    const body=new THREE.Shape();
+    body.moveTo(-.37,.28);body.bezierCurveTo(-.53,.53,-.38,.72,-.16,.67);
+    body.lineTo(-.10,.48);body.bezierCurveTo(-.04,.43,.04,.43,.10,.48);
+    body.lineTo(.16,.67);body.bezierCurveTo(.38,.72,.53,.53,.37,.28);
+    body.bezierCurveTo(.34,.10,.48,-.10,.42,-.30);body.bezierCurveTo(.37,-.55,.16,-.65,0,-.57);
+    body.bezierCurveTo(-.16,-.65,-.37,-.55,-.42,-.30);body.bezierCurveTo(-.48,-.10,-.34,.10,-.37,.28);
+    const bodyMesh=new THREE.Mesh(new THREE.ExtrudeGeometry(body,{depth:.20,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.045,bevelThickness:.035}),material(bodyColor,{metalness:.12,roughness:.34}));
+    bodyMesh.position.z=-.10;bodyMesh.castShadow=true;bodyMesh.receiveShadow=true;g.add(bodyMesh);
+    const guard=new THREE.Shape();guard.moveTo(-.20,.28);guard.quadraticCurveTo(0,.40,.22,.22);guard.lineTo(.25,-.24);guard.quadraticCurveTo(0,-.42,-.25,-.22);guard.closePath();
+    const guardMesh=new THREE.Mesh(new THREE.ShapeGeometry(guard),material(0xd8d9d7,{side:THREE.DoubleSide,roughness:.55}));
+    guardMesh.position.z=.145;g.add(guardMesh);
+    box(g,0,.83,-.005,.16,1.82,.13,0x9b704c,{roughness:.58});
+    box(g,0,.83,.075,.145,1.80,.025,0x282a32);
+    for(let i=0;i<17;i++){const y=.02+i*.097;box(g,0,y,.094,.148,.012,.012,0xc3c9d1,{metalness:.75});}
+    for(let i=0;i<4;i++){const x=-.045+i*.03;const wire=new THREE.Mesh(new THREE.CylinderGeometry(.006,.006,1.92,6),material(0xe1e5e8,{metalness:.85}));wire.position.set(x,.63,.12);g.add(wire);}
+    for(const y of [-.17,.08]){
+      box(g,0,y,.17,.31,.085,.045,0x181b22);
+      for(let i=0;i<4;i++)cylinder(g,-.105+i*.07,y,.202,.018,.012,0x929ba7,"z",10);
+    }
+    box(g,0,-.34,.17,.34,.045,.055,0xb8c1cb,{metalness:.78});
+    for(let i=0;i<3;i++)cylinder(g,.23+i*.065,-.25,.18,.032,.028,0xcbd0d6,"z",12);
+    box(g,0,1.77,0,.22,.14,.19,bodyColor);
+    for(let i=0;i<4;i++){
+      const x=-.09+i*.06;
+      box(g,x,1.82,.02,.035,.10,.10,0x9ca7b2,{metalness:.7});
+      box(g,x+(i%2?-.09:.09),1.82,.02,.10,.025,.035,0xcbd1d7,{metalness:.8});
+    }
+    g.rotation.x=-.035;g.rotation.z=-.10;return g;
+  }
+
+  function makeGPU(parent){
+    const g=new THREE.Group();parent.add(g);
+    // Reference proportions: 267.01 × 133.94 × 51.13 mm, 2.56-slot card.
+    const shroud=new THREE.Shape();
+    shroud.moveTo(-1.30,-.57);shroud.lineTo(-1.30,.48);
+    shroud.quadraticCurveTo(-1.30,.64,-1.14,.65);
+    shroud.lineTo(-.16,.65);shroud.lineTo(0,.52);shroud.lineTo(.16,.65);
+    shroud.lineTo(1.14,.65);shroud.quadraticCurveTo(1.30,.64,1.30,.48);
+    shroud.lineTo(1.30,-.54);shroud.quadraticCurveTo(1.27,-.66,1.13,-.66);
+    shroud.lineTo(-1.15,-.66);shroud.quadraticCurveTo(-1.30,-.66,-1.30,-.57);
+    const shell=new THREE.Mesh(new THREE.ExtrudeGeometry(shroud,{depth:.50,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.035,bevelThickness:.025}),material(0x242831,{metalness:.32,roughness:.48}));
+    shell.position.z=-.25;shell.castShadow=true;shell.receiveShadow=true;g.add(shell);
+
+    // Protective backplate: dark, nearly full-length plate with a clean geometric outline.
+    box(g,0,0,-.285,2.48,1.20,.035,0x30343d,{metalness:.62,roughness:.46});
+    box(g,-.90,.04,-.31,.48,.28,.018,0x242a34,{metalness:.5});
+    box(g,.90,-.04,-.31,.48,.28,.018,0x242a34,{metalness:.5});
+
+    // Two 100 mm Axial-tech fans. Keep blades dark; the silver centre caps are the visual anchor.
+    for(const x of [-.64,.64]){
+      const fan=new THREE.Group();fan.position.set(x,0,.275);g.add(fan);
+      cylinder(fan,0,0,0,.505,.035,0x11141a,"z",64);
+      const outer=new THREE.Mesh(new THREE.TorusGeometry(.485,.026,8,64),material(0x454b55,{metalness:.55,roughness:.42}));
+      outer.position.z=.025;fan.add(outer);
+      cylinder(fan,0,0,.027,.445,.018,0x1a1e26,"z",64);
+      for(let i=0;i<11;i++){
+        const bladeShape=new THREE.Shape();
+        bladeShape.moveTo(.09,-.055);
+        bladeShape.bezierCurveTo(.17,-.18,.34,-.25,.425,-.13);
+        bladeShape.bezierCurveTo(.40,-.015,.27,.11,.13,.14);
+        bladeShape.bezierCurveTo(.16,.045,.13,-.015,.09,-.055);
+        const blade=new THREE.Mesh(new THREE.ShapeGeometry(bladeShape),material(0x343a44,{side:THREE.DoubleSide,metalness:.28,roughness:.58}));
+        blade.position.z=.045;blade.rotation.z=i*Math.PI*2/11;fan.add(blade);
+      }
+      cylinder(fan,0,0,.065,.155,.055,0x8e969f,"z",48);
+      cylinder(fan,0,0,.098,.112,.018,0xc6cbd0,"z",48);
+      const hubCanvas=document.createElement("canvas");hubCanvas.width=256;hubCanvas.height=128;
+      const hctx=hubCanvas.getContext("2d");hctx.fillStyle="#b9c0c8";hctx.fillRect(0,0,256,128);
+      hctx.fillStyle="#20252d";hctx.font="bold 48px Arial";hctx.textAlign="center";hctx.textBaseline="middle";hctx.fillText("ASUS",128,64);
+      const hubTexture=new THREE.CanvasTexture(hubCanvas);hubTexture.colorSpace=THREE.SRGBColorSpace;
+      const logo=new THREE.Mesh(new THREE.CircleGeometry(.095,48),new THREE.MeshBasicMaterial({map:hubTexture}));
+      logo.position.z=.11;fan.add(logo);
+    }
+
+    // Angular front shroud accents and restrained model markings.
+    const trim=material(0x68717c,{metalness:.58,roughness:.4});
+    const leftSlash=box(g,-1.08,.42,.265,.035,.31,.018,0x707984);leftSlash.rotation.z=-.52;
+    const rightSlash=box(g,1.08,.42,.265,.035,.31,.018,0x707984);rightSlash.rotation.z=.52;
+    box(g,0,.625,.265,.78,.025,.018,0x59616d,{metalness:.6});
+    box(g,0,-.625,.265,1.65,.025,.018,0x4d5560,{metalness:.6});
+    // PCI bracket and gold PCIe edge connector.
+    box(g,-1.34,0,-.005,.09,1.25,.53,0xaeb6bf,{metalness:.88,roughness:.28});
+    for(let i=0;i<9;i++)box(g,-1.345,-.42+i*.105,-.285,.025,.075,.035,0xd9b96d,{metalness:.88});
+    // 16-pin power connector and top edge profile.
+    box(g,.86,.685,-.02,.32,.09,.22,0x171b22);
+    box(g,0,.685,-.01,1.78,.045,.20,0x20252d);
+    // The model is intentionally restrained: no invented cyan lighting or exposed decorative fins.
+    g.rotation.y=-.10;g.rotation.x=.025;return g;
   }
 
   function makeMac(parent){
