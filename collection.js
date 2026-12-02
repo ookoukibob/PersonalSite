@@ -95,10 +95,20 @@
     body.lineTo(.10,.39);
     body.bezierCurveTo(.04,.34,-.05,.34,-.12,.40);
     body.closePath();
-    const bodyMesh=new THREE.Mesh(
-      new THREE.ExtrudeGeometry(body,{depth:.20,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:.035,bevelThickness:.025}),
-      material(bodyColor,{metalness:.04,roughness:.78})
-    );
+    const bodyGeometry=new THREE.ExtrudeGeometry(body,{depth:.20,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:.035,bevelThickness:.025});
+    // Pink Mist is a pale, softly clouded satin finish rather than a saturated flat pink.
+    const positions=bodyGeometry.attributes.position;
+    const colors=[];
+    const pale=new THREE.Color(0xf2e8e9),mist=new THREE.Color(bodyColor);
+    for(let i=0;i<positions.count;i++){
+      const x=positions.getX(i),y=positions.getY(i);
+      const radius=Math.sqrt((x/.64)*(x/.64)+((y+.04)/.86)*((y+.04)/.86));
+      const amount=Math.max(0,Math.min(1,(.96-radius)/.38));
+      const shade=pale.clone().lerp(mist,amount);
+      colors.push(shade.r,shade.g,shade.b);
+    }
+    bodyGeometry.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));
+    const bodyMesh=new THREE.Mesh(bodyGeometry,material(0xffffff,{vertexColors:true,metalness:.02,roughness:.82}));
     bodyMesh.position.z=-.10;bodyMesh.castShadow=true;bodyMesh.receiveShadow=true;g.add(bodyMesh);
 
     // One-piece eggshell pickguard: the broad, asymmetric Jazz Bass outline is a key visual cue.
@@ -130,7 +140,7 @@
     const nutY=2.49,scaleLength=1.88;
     for(let fret=1;fret<=21;fret++){
       const y=nutY-scaleLength*(1-Math.pow(2,-fret/12));
-      const width=.17-(nutY-y)*.006;
+      const width=.16+(nutY-y)*.007;
       box(g,0,y,.119,width,.009,.012,0xc7cdd2,{metalness:.88,roughness:.22});
     }
     const markers=[3,5,7,9,12,15,17,19,21];
@@ -230,7 +240,7 @@
     const nutY=2.54,fretLength=1.90;
     for(let fret=1;fret<=24;fret++){
       const y=nutY-fretLength*(1-Math.pow(2,-fret/12));
-      const w=.17-(nutY-y)*.006;
+      const w=.16+(nutY-y)*.007;
       box(g,0,y,.12,w,.009,.012,0xbcc4cb,{metalness:.88,roughness:.22});
     }
     for(const fret of [3,5,7,9,12,15,17,19,21,24]){
