@@ -144,11 +144,8 @@
     // entrance carpet
     const p=project(7,9);diamond(ctx,p.x,p.y,42,20,"#7d315f","#e18bb7");
     diamond(ctx,p.x,p.y-1,30,14,"#a64c79","#f0b0ce");
-    // pillars
-    for(const [x,y] of [[1,1],[12,1],[1,8],[12,8]]){const q=project(x,y);rect(ctx,q.x-5,q.y-35,10,29,"#71516f");rect(ctx,q.x-8,q.y-38,16,5,"#d48ab4");}
-    // lamps and decorative benches
-    for(const [x,y] of [[4,1],[9,1],[4,8],[9,8]]){const q=project(x,y);rect(ctx,q.x-2,q.y-34,4,10,"#9e76aa");rect(ctx,q.x-5,q.y-26,10,4,"#ffdf91");}
-    for(const [x,y] of [[1.8,5],[11.8,5]]){const q=project(x,y);rect(ctx,q.x-15,q.y-4,30,5,"#68415f");rect(ctx,q.x-13,q.y-8,26,4,"#a66b8e");}
+    // Architectural props are rendered in the world depth pass, not baked into the floor.
+    // This lets the player pass behind pillars and benches naturally.
     ctx.font="8px monospace";ctx.fillStyle="#f6c5df";ctx.textAlign="center";ctx.fillText("ENTRANCE",320,386);ctx.textAlign="left";
   }
   function drawItemPixel(ctx,index,x,y){
@@ -170,7 +167,7 @@
     rect(ctx,p.x-16,p.y+9,32,6,"#241a2e");rect(ctx,p.x-12,p.y+11,24,2,visited.has(index)?"#58e8df":"#d88ab6");
     if(active){ctx.font="7px monospace";ctx.textAlign="center";ctx.fillStyle="#8ff4e9";ctx.fillText("!",p.x,p.y-38);ctx.textAlign="left";}
   }
-  function drawMurasame(ctx,x,y,dir,step){
+  function drawMurasame(ctx,x,y,dir,step,moving=false){
     // A compact hand-authored pixel sprite: silver hair, dark ribbon, shrine maiden outfit.
     const px=2,py=2;ctx.save();ctx.translate(Math.round(x-16),Math.round(y-42));
     const R=(a,b,w,h,c)=>rect(ctx,a*px,b*py,w*px,h*py,c);
@@ -187,7 +184,7 @@
     // red hakama and waist
     R(5,9,5,2,red2);R(4,11,7,5,red);R(5,12,2,4,red2);R(8,12,2,4,"#7d203e");
     // step animation and shoes
-    const lift=step%2?1:0;R(4,16,3,2,dark);R(9,16-lift,3,2,dark);
+    const lift=moving&&step%2?1:0;R(4,16-lift,3,2,dark);R(9,16-(moving?1-lift:0),3,2,dark);
     // directional cue: hair ribbons / face visibility
     if(dir==="up"){R(5,5,5,3,shade);R(5,8,5,2,hair);}
     else if(dir==="left"){R(4,6,2,2,shade);R(10,7,1,1,dark);}
@@ -209,13 +206,61 @@
     rect(ctx,x+8+player.x*5-1,y+16+player.y*4-1,5,5,"#fff2a8");
     rect(ctx,x+7,y+59,4,2,"#58e8df");ctx.fillStyle="#bfa9bc";ctx.fillText("YOU",x+14,y+62);
   }
-  function drawGame(){
+  const architecture=[
+    {kind:"pillar",x:1,y:1},{kind:"pillar",x:12,y:1},{kind:"pillar",x:1,y:8},{kind:"pillar",x:12,y:8},
+    {kind:"lamp",x:4,y:1},{kind:"lamp",x:9,y:1},{kind:"lamp",x:4,y:8},{kind:"lamp",x:9,y:8},
+    {kind:"bench",x:1.8,y:5},{kind:"bench",x:11.8,y:5}
+  ];
+  function drawArchitecture(ctx,item,time){
+    const p=project(item.x,item.y);
+    if(item.kind==="pillar"){
+      diamond(ctx,p.x,p.y,11,6,"#241a30","#100d18");
+      rect(ctx,p.x-7,p.y-34,14,31,"#64466d");rect(ctx,p.x-5,p.y-32,4,27,"#88618b");
+      rect(ctx,p.x-10,p.y-38,20,6,"#d48ab4");rect(ctx,p.x-8,p.y-40,16,2,"#f2c1dc");
+      rect(ctx,p.x-6,p.y-5,12,4,"#a66d9a");
+    }else if(item.kind==="lamp"){
+      const pulse=.5+.5*Math.sin(time*.002+item.x);
+      const glow=ctx.createRadialGradient(p.x,p.y-25,1,p.x,p.y-25,19+6*pulse);
+      glow.addColorStop(0,"rgba(255,220,150,.30)");glow.addColorStop(1,"rgba(255,190,130,0)");
+      ctx.fillStyle=glow;ctx.fillRect(p.x-28,p.y-54,56,56);
+      rect(ctx,p.x-2,p.y-31,4,13,"#9e76aa");rect(ctx,p.x-6,p.y-20,12,4,"#ffdf91");
+      rect(ctx,p.x-8,p.y-16,16,2,"#e8a9c9");
+    }else{
+      diamond(ctx,p.x,p.y,19,8,"#22192c");
+      rect(ctx,p.x-15,p.y-10,30,5,"#68415f");rect(ctx,p.x-13,p.y-14,26,5,"#a66b8e");
+      rect(ctx,p.x-12,p.y-5,3,6,"#4c3455");rect(ctx,p.x+9,p.y-5,3,6,"#4c3455");
+    }
+  }
+  function drawAtmosphere(ctx,time){
+    // Slow, deterministic dust motes: decorative only, with no per-frame allocations.
+    for(let i=0;i<12;i++){
+      const x=(i*83+Math.sin(time*.00035+i*2.1)*11+640)%640;
+      const y=(i*47-(time*.009+i*13)%420+420)%400;
+      ctx.globalAlpha=.18+.12*Math.sin(time*.001+i);
+      rect(ctx,x,y,2,2,i%3===0?"#8ff4e9":"#f2b7d4");
+    }
+    ctx.globalAlpha=1;
+  }
+  function drawGame(time=0){
     if(!gameCtx)return;const c=gameCtx;c.imageSmoothingEnabled=false;
     drawFloor(c);
-    // depth-sort stands and character by world diagonal
-    const things=stands.map((s,i)=>({sum:s.x+s.y,type:"stand",i}));things.push({sum:player.x+player.y,type:"player"});
+    // A single painter's pass gives the character, plinths and furniture consistent occlusion.
+    const things=[
+      ...stands.map((s,i)=>({sum:s.x+s.y,type:"stand",i})),
+      ...architecture.map((p,i)=>({sum:p.x+p.y,type:"architecture",item:p,i})),
+      {sum:player.x+player.y,type:"player"}
+    ];
     things.sort((a,b)=>a.sum-b.sum);
-    for(const t of things){if(t.type==="stand")drawStand(c,t.i);else{const p=project(player.x,player.y);drawMurasame(c,p.x,p.y,player.dir,player.step);}}
+    for(const t of things){
+      if(t.type==="stand")drawStand(c,t.i);
+      else if(t.type==="architecture")drawArchitecture(c,t.item,time);
+      else{
+        const p=project(player.x,player.y);
+        diamond(c,p.x,p.y+1,10,5,"#17101b");
+        drawMurasame(c,p.x,p.y,player.dir,player.step,player.moving);
+      }
+    }
+    drawAtmosphere(c,time);
     drawHud(c);drawMinimap(c);
   }
   function nearestExhibit(){let best=-1,dist=1.05;stands.forEach((s,i)=>{const d=Math.hypot(player.x-s.x,player.y-s.y);if(d<dist){dist=d;best=i;}});return best;}
@@ -240,7 +285,7 @@
       if(canMove(player.x,ny))player.y=ny;
       player.moving=true;player.step=Math.floor(t/145)%2;
     }else player.moving=false;
-    nearby=nearestExhibit();drawGame();
+    nearby=nearestExhibit();drawGame(t);
   }
   function closeViewer(){cancelAnimationFrame(viewerFrame);viewerObserver?.disconnect();viewerObserver=null;if(viewerRoot){viewerRoot.traverse(o=>{o.geometry?.dispose();if(o.material&&!Array.isArray(o.material))o.material.dispose();});}if(viewerRenderer){viewerRenderer.dispose();viewerRenderer.domElement.remove();viewerRenderer=null;}viewerScene=null;viewerCamera=null;viewerRoot=null;viewerDrag=null;}
   function closeDetail(){closeViewer();detail?.remove();detail=null;gameCanvas?.focus();}
@@ -278,7 +323,7 @@
   function open(){
     if(opened){opened.classList.remove("is-hidden");return;}
     opened=document.createElement("section");opened.className="collection-window collection-rpg-window";opened.setAttribute("role","dialog");opened.setAttribute("aria-label","Murasame's Object Archive");
-    opened.innerHTML='<header class="collection-titlebar"><i class="collection-led"></i><strong>MURASAME’S OBJECT ARCHIVE // EXHIBITION HALL</strong><span class="collection-build">RPG BUILD 02</span><button class="collection-close" type="button" aria-label="Close archive">×</button></header><div class="collection-rpg-stage"><canvas class="collection-game-canvas" width="640" height="400" tabindex="0" aria-label="Pixel RPG exhibition hall. Use WASD or arrow keys to move, E to inspect exhibits."></canvas><div class="collection-mobile-pad"><button data-move="up">▲</button><div><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div><button class="collection-mobile-inspect">E / INSPECT</button></div><div class="collection-rpg-caption">OBJECT ARCHIVE · EXPLORE THE HALL AND APPROACH A DISPLAY</div></div><footer class="collection-footer">6 EXHIBITS · WALK AROUND WITH WASD / ARROW KEYS · PRESS E TO INSPECT · ESC TO CLOSE</footer>';
+    opened.innerHTML='<header class="collection-titlebar"><i class="collection-led"></i><strong>MURASAME’S OBJECT ARCHIVE // EXHIBITION HALL</strong><span class="collection-build">RPG BUILD 04</span><button class="collection-close" type="button" aria-label="Close archive">×</button></header><div class="collection-rpg-stage"><canvas class="collection-game-canvas" width="640" height="400" tabindex="0" aria-label="Pixel RPG exhibition hall. Use WASD or arrow keys to move, E to inspect exhibits."></canvas><div class="collection-mobile-pad"><button data-move="up">▲</button><div><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div><button class="collection-mobile-inspect">E / INSPECT</button></div><div class="collection-rpg-caption">OBJECT ARCHIVE · EXPLORE THE HALL AND APPROACH A DISPLAY</div></div><footer class="collection-footer">6 EXHIBITS · WALK AROUND WITH WASD / ARROW KEYS · PRESS E TO INSPECT · ESC TO CLOSE</footer>';
     $("#window-layer")?.append(opened);gameCanvas=$(".collection-game-canvas",opened);gameCtx=gameCanvas.getContext("2d");gameCtx.imageSmoothingEnabled=false;
     $(".collection-close",opened).addEventListener("click",close);$(".collection-mobile-inspect",opened).addEventListener("click",()=>{if(nearby>=0)showDetail(nearby);});
     $$(".collection-mobile-pad [data-move]",opened).forEach(btn=>{const key={up:"ArrowUp",down:"ArrowDown",left:"ArrowLeft",right:"ArrowRight"}[btn.dataset.move];btn.addEventListener("pointerdown",e=>{e.preventDefault();keys.add(key);btn.setPointerCapture(e.pointerId);});const stop=()=>keys.delete(key);btn.addEventListener("pointerup",stop);btn.addEventListener("pointercancel",stop);btn.addEventListener("lostpointercapture",stop);});
