@@ -717,3 +717,47 @@ body:before,body:after{content:none!important;display:none!important}
   .desktop-widgets .widget-foot{margin-top:5px;padding-top:5px}
   .desktop-widgets .spotlight-tags{margin:4px 0}
 }
+
+
+/* Physical CRT cabinet: layered molded-plastic bevel, not a flat card border. */
+.desktop-shell,.login-screen{
+  border:18px solid #8d8775;
+  border-bottom-width:31px;
+  border-style:solid;
+  border-color:#b8b09b #77715f #5d584b #a49c88;
+  border-radius:13px;
+  box-shadow:
+    0 0 0 1px #292820,
+    0 0 0 3px #514d40,
+    0 3px 0 4px #c0b8a2,
+    0 7px 18px #0009,
+    inset 0 1px 0 #e0d9c6aa,
+    inset 1px 0 0 #d0c8b5,
+    inset -1px 0 0 #4e4a3e,
+    inset 0 2px 0 2px #5e594b,
+    inset 0 5px 0 3px #a49c88;
+  background-clip:padding-box;
+}
+.desktop-shell{
+  outline:1px solid #29271f;
+  outline-offset:3px;
+}
+.login-screen{
+  outline:1px solid #29271f;
+  outline-offset:3px;
+}
+@media(max-width:760px){
+  .desktop-shell,.login-screen{
+    border-width:11px;
+    border-bottom-width:19px;
+    border-radius:9px;
+    box-shadow:
+      0 0 0 1px #292820,
+      0 0 0 2px #514d40,
+      0 3px 0 3px #b8b09b,
+      0 5px 12px #0009,
+      inset 0 1px 0 #e0d9c688,
+      inset 0 2px 0 2px #5e594b,
+      inset 0 4px 0 3px #a49c88;
+  }
+}
