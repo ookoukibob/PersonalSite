@@ -26,6 +26,33 @@
     music:{title:"MUSIC.PLAYER",icon:"♫",width:440,height:480,html:() => '<p class="app-kicker">04 / AUDIO PLAYER</p><h1>Music player</h1><div class="music-deck"><div class="music-disc"></div><div class="music-empty">NO TRACK LOADED</div><p style="text-align:center">The player interface is ready, but no audio has been published here.</p><div class="music-controls"><button type="button" disabled>PREV</button><button type="button" disabled>PLAY</button><button type="button" disabled>NEXT</button></div></div><p class="fine-print">No fake playback, autoplay or third-party music embed. A real player can be connected when there is an audio library to publish.</p>'},
     about:{title:"ABOUT.EXE",icon:"◎",width:570,height:490,html:() => '<p class="app-kicker">05 / README</p><h1>OokoukiBob<span class="accent">.</span></h1><p class="lead">Curiosity first. Make it tangible.</p><p>This desktop is a living index of projects, experiments and interests. A place to collect work, document what is being explored and leave room for whatever comes next.</p><h2>Interest inventory</h2><div class="app-grid"><div class="app-card"><h3>Computer science & engineering</h3><p>Software architecture, programming languages and embedded systems.</p></div><div class="app-card"><h3>Pharmacology & life science</h3><p>Neuropharmacology, molecular interactions and computational biology.</p></div><div class="app-card"><h3>Music & rhythm</h3><p>Woodwinds, drums, bass, unusual meters and sound.</p></div><div class="app-card"><h3>Philosophy & ideas</h3><p>Mind, knowledge, causality and how we make sense of the world.</p></div></div><div class="app-footer"><a href="https://github.com/ookoukibob" target="_blank" rel="noreferrer">GITHUB ↗</a>　·　<a href="https://x.com/OokoukiBob" target="_blank" rel="noreferrer">X ↗</a></div>'},
     blog:{title:"BLOG.EXE",icon:"▧",width:540,height:420,html:() => '<p class="app-kicker">06 / TRANSMISSIONS</p><h1>Blog archive</h1><div class="blog-empty"><strong>Nothing published. Yet.</strong>This corner is reserved for notes, write-ups and occasional transmissions.<p class="fine-print">NO POSTS IN THE ARCHIVE</p></div>'},
+    psydrugs:{title:"PSYDRUGS WIKI // MEMORIAL",icon:"✶",width:760,height:640,html:() => `
+      <div class="memorial-page">
+        <div class="memorial-mast"><span>PERSONAL ARCHIVE / MEMORY NO. 01</span><span>PSYDRUGS.ORG</span></div>
+        <section class="memorial-hero">
+          <div class="memorial-stamp">PD<br><small>ARCHIVE</small></div>
+          <p class="memorial-kicker">A SMALL PIECE OF THE OLD WEB</p>
+          <h1>PsyDrugs <em>Wiki</em></h1>
+          <p class="memorial-manifesto">知情，是减害的起点。</p>
+          <p class="memorial-intro">一个围绕精神活性物质、风险认知与减害知识整理的中文知识库。它试图让分散的信息变得可读，让风险被认真看见。</p>
+          <div class="memorial-rule"><span>KNOWLEDGE</span><i></i><span>CONTEXT</span><i></i><span>HARM REDUCTION</span></div>
+        </section>
+        <div class="memorial-section-head"><span>01 / WHAT IT HELD</span><span>FOUR PILLARS</span></div>
+        <div class="memorial-grid">
+          <article class="memorial-tile"><span class="memorial-index">01</span><h2>药物百科</h2><p>整理药理信息与风险资料，让读者理解信息背后的证据与边界。</p><small>REFERENCE / KNOWLEDGE</small></article>
+          <article class="memorial-tile"><span class="memorial-index">02</span><h2>用户报告</h2><p>保存真实经历与警示，让个体经验成为理解风险的材料，而不是可复制的范本。</p><small>REPORTS / TESTIMONIES</small></article>
+          <article class="memorial-tile"><span class="memorial-index">03</span><h2>紧急处理</h2><p>把危险信号、应急意识与寻求专业帮助放在显眼的位置。</p><small>EMERGENCY / SAFETY</small></article>
+          <article class="memorial-tile"><span class="memorial-index">04</span><h2>恢复指南</h2><p>把关注延伸到风险发生之后：照护、恢复，以及重新建立生活。</p><small>RECOVERY / CARE</small></article>
+        </div>
+        <section class="memorial-epilogue">
+          <p class="memorial-kicker">02 / WHY REMEMBER</p>
+          <h2>Not to glorify.<br>Not to look away.</h2>
+          <p>关于精神活性物质，沉默和恐惧并不会自动带来安全。这个项目留下的核心想法，是尽可能用清晰、审慎、可追溯的信息帮助人们理解风险——不美化，也不妖魔化。</p>
+          <div class="memorial-actions"><a href="https://psydrugs.org/" target="_blank" rel="noreferrer">VISIT THE ORIGINAL SITE ↗</a><span>THIS IS A MEMORIAL, NOT A MIRROR</span></div>
+        </section>
+        <p class="memorial-disclaimer">本窗口是个人纪念页，不是实时药物数据库，也不构成医疗建议。内容不复刻具体用药方法或剂量；如需查看原站当前内容，请通过上方入口访问。</p>
+        <div class="memorial-footer"><span>PSYDRUGS WIKI</span><span>KEPT IN THIS LITTLE CORNER OF THE INTERNET · 2026</span></div>
+      </div>`},
     terminal:{title:"TERMINAL — COMMAND LINE",icon:">_",width:620,height:430,html:() => '<p class="app-kicker">07 / SYSTEM CONSOLE</p><div class="terminal-body"><div class="terminal-history" id="terminal-history">OokoukiBob [Version 2026.12]\nA tiny shell for navigating this personal desktop.\nType <b>help</b> to see available commands.\n\n</div><form class="terminal-input-row" id="terminal-form"><label for="terminal-input">&gt;</label><input id="terminal-input" autocomplete="off" spellcheck="false" aria-label="Terminal command"><button type="submit">RUN</button></form></div>'}
   };
 
