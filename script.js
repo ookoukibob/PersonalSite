@@ -28,13 +28,13 @@
     blog:{title:"BLOG.EXE",icon:"▧",width:540,height:420,html:() => '<p class="app-kicker">06 / TRANSMISSIONS</p><h1>Blog archive</h1><div class="blog-empty"><strong>Nothing published. Yet.</strong>This corner is reserved for notes, write-ups and occasional transmissions.<p class="fine-print">NO POSTS IN THE ARCHIVE</p></div>'},
     psydrugs:{title:"PSYDRUGS WIKI // MEMORIAL",icon:"✶",width:760,height:640,html:() => `
       <div class="memorial-page">
-        <div class="memorial-mast"><span>PERSONAL ARCHIVE / MEMORY NO. 01</span><span>PSYDRUGS.ORG</span></div>
+        <div class="memorial-mast"><span>PERSONAL ARCHIVE / MEMORY NO. 01</span><span>PROJECT CLOSED</span></div>
         <section class="memorial-hero">
           <div class="memorial-stamp">PD<br><small>ARCHIVE</small></div>
-          <p class="memorial-kicker">A SMALL PIECE OF THE OLD WEB</p>
+          <p class="memorial-kicker">ARCHIVED PROJECT / NO LONGER OPERATING</p>
           <h1>PsyDrugs <em>Wiki</em></h1>
           <p class="memorial-manifesto">知情，是减害的起点。</p>
-          <p class="memorial-intro">一个围绕精神活性物质、风险认知与减害知识整理的中文知识库。它试图让分散的信息变得可读，让风险被认真看见。</p>
+          <p class="memorial-intro">一个曾围绕精神活性物质、风险认知与减害知识整理的中文知识库。它试图让分散的信息变得可读，让风险被认真看见。如今项目已经关停，这里留下的是对它的纪念。</p>
           <div class="memorial-rule"><span>KNOWLEDGE</span><i></i><span>CONTEXT</span><i></i><span>HARM REDUCTION</span></div>
         </section>
         <div class="memorial-section-head"><span>01 / WHAT IT HELD</span><span>FOUR PILLARS</span></div>
@@ -47,10 +47,10 @@
         <section class="memorial-epilogue">
           <p class="memorial-kicker">02 / WHY REMEMBER</p>
           <h2>Not to glorify.<br>Not to look away.</h2>
-          <p>关于精神活性物质，沉默和恐惧并不会自动带来安全。这个项目留下的核心想法，是尽可能用清晰、审慎、可追溯的信息帮助人们理解风险——不美化，也不妖魔化。</p>
-          <div class="memorial-actions"><a href="https://psydrugs.org/" target="_blank" rel="noreferrer">VISIT THE ORIGINAL SITE ↗</a><span>THIS IS A MEMORIAL, NOT A MIRROR</span></div>
+          <p>关于精神活性物质，沉默和恐惧并不会自动带来安全。这个项目曾努力实践的核心想法，是尽可能用清晰、审慎、可追溯的信息帮助人们理解风险——不美化，也不妖魔化。项目已经结束，但这份初衷值得被记住。</p>
+          <div class="memorial-actions"><a href="https://github.com/ookoukibob/psydrugs.org" target="_blank" rel="noreferrer">VIEW PROJECT REPOSITORY ↗</a><span>THIS IS A MEMORIAL, NOT A MIRROR</span></div>
         </section>
-        <p class="memorial-disclaimer">本窗口是个人纪念页，不是实时药物数据库，也不构成医疗建议。内容不复刻具体用药方法或剂量；如需查看原站当前内容，请通过上方入口访问。</p>
+        <p class="memorial-disclaimer">PsyDrugs Wiki 已关停。本窗口仅用于纪念项目及回顾其内容结构，不是实时药物数据库，也不构成医疗建议；上方链接指向留存的 GitHub 项目仓库。</p>
         <div class="memorial-footer"><span>PSYDRUGS WIKI</span><span>KEPT IN THIS LITTLE CORNER OF THE INTERNET · 2026</span></div>
       </div>`},
     terminal:{title:"TERMINAL — COMMAND LINE",icon:">_",width:620,height:430,html:() => '<p class="app-kicker">07 / SYSTEM CONSOLE</p><div class="terminal-body"><div class="terminal-history" id="terminal-history">OokoukiBob [Version 2026.12]\nA tiny shell for navigating this personal desktop.\nType <b>help</b> to see available commands.\n\n</div><form class="terminal-input-row" id="terminal-form"><label for="terminal-input">&gt;</label><input id="terminal-input" autocomplete="off" spellcheck="false" aria-label="Terminal command"><button type="submit">RUN</button></form></div>'}
