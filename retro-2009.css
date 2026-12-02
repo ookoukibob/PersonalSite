@@ -435,14 +435,16 @@ body{font-family:var(--sans);font-size:13px}
 
 /* Satie vinyl — spins only while playback is active */
 .satie-art{position:relative;display:grid;place-items:center;height:226px;min-height:226px;overflow:hidden;background:radial-gradient(ellipse at center,#302039 0%,#171020 58%,#100c18 100%);border:1px solid #553653;box-shadow:inset 0 0 32px #0008}
-.satie-record{position:relative;width:196px;height:196px;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle at center,#29252d 0 1px,#111016 2px 4px,#24212a 5px 6px,#0d0c12 7px 9px);border:1px solid #514451;box-shadow:0 8px 20px #0009,0 0 0 5px #0c0a10,0 0 0 6px #5c4b5e}
-.satie-record:before{content:"";position:absolute;inset:12px;border-radius:50%;border:1px solid #ffffff12;box-shadow:inset 0 0 0 1px #0008}
+.satie-record{position:relative;width:196px;height:196px;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle at center,#45414a 0 1px,#17151c 2px 4px,#302c35 5px 7px,#0b0a10 8px 11px);border:1px solid #716575;box-shadow:0 8px 20px #0009,0 0 0 5px #0c0a10,0 0 0 6px #5c4b5e}
+.satie-record:before{content:"";position:absolute;inset:12px;border-radius:50%;border:1px solid #ffffff24;box-shadow:inset 0 0 0 1px #0008}
+/* An off-axis specular streak makes rotation perceptible against concentric grooves. */
+.satie-record:after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(from 18deg,transparent 0deg 34deg,#ffffff08 42deg,#ffffff55 52deg,#b8a8c822 67deg,transparent 82deg 188deg,#ffffff25 202deg,#ffffff05 218deg,transparent 232deg 360deg);-webkit-mask:radial-gradient(circle,transparent 0 39%,#000 43% 100%);mask:radial-gradient(circle,transparent 0 39%,#000 43% 100%);mix-blend-mode:screen;z-index:1}
 .satie-record-label{position:relative;width:76px;height:76px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;color:#291c2c;background:radial-gradient(circle at 35% 28%,#f0d9c7,#bd8fa9 72%,#8c5c82);border:3px double #55344f;box-shadow:0 0 0 1px #e9c9dd}
 .satie-record-label:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#17121c;border:1px solid #e5cadb}
 .satie-record-label span{font:9px "VT323",monospace;letter-spacing:.14em}
 .satie-record-label b{font:10px Georgia,serif;letter-spacing:.06em}
 .satie-record-label small{font:7px "VT323",monospace;letter-spacing:.08em}
-.satie-deck.is-playing .satie-record{animation:satie-vinyl-spin 3.2s linear infinite}
+.satie-deck.is-playing .satie-record{animation:satie-vinyl-spin 1.9s linear infinite}
 @keyframes satie-vinyl-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.satie-deck.is-playing .satie-record{animation:none}}
 .satie-record-stage{display:grid;place-items:center;transition:transform .28s cubic-bezier(.2,.75,.25,1),opacity .22s ease,filter .22s ease;will-change:transform,opacity}
