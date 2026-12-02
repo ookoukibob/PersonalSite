@@ -9,7 +9,7 @@
     {id:"stm32",short:"STM32",name:"地阔星 · STM32F103",model:"嘉立创 · STM32F103C8T6 development board",category:"ELECTRONICS / MCU",description:"A compact blue development board based on STM32F103C8T6, with central MCU, dual pin rows and USB/power components. Board revision details remain approximate.",specs:[["MCU","STM32F103C8T6"],["BOARD","立创·地阔星"],["LOGIC","3.3 V"],["TYPE","Development board"]]},
     {id:"esp32",short:"ESP32",name:"ESP32-S3 N16R8",model:"Espressif · DevKitC-1 original layout",category:"ELECTRONICS / MCU",description:"The original ESP32-S3-DevKitC-1 layout, represented with its module, dual pin headers, USB connectors and antenna end. Not a generic ESP32 carrier board.",specs:[["MODULE","ESP32-S3-WROOM-1"],["FLASH","16 MB"],["PSRAM","8 MB"],["LAYOUT","Original DevKitC-1"]]}
   ];
-  let opened = null, renderer = null, scene = null, camera = null, modelRoot = null, frame = 0, selected = 0, drag = null, resizeObserver = null;
+  let THREE = null, opened = null, renderer = null, scene = null, camera = null, modelRoot = null, frame = 0, selected = 0, drag = null, resizeObserver = null;
   const palette = {ink:0x15121d,pink:0xe94d9d,cyan:0x58e8df,cream:0xf4e7d2,white:0xe8e8e5,black:0x171820,metal:0x7d8794,pcb:0x245c50,blue:0x2765a3};
   function material(color, extra={}) { return new THREE.MeshStandardMaterial({color,roughness:.82,metalness:0.12,...extra}); }
   function box(parent,x,y,z,w,h,d,color,extra={}) {
@@ -166,7 +166,7 @@
     renderer.render(scene,camera);
   }
   async function init3D(){
-    const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
+    THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
     if(!opened?.isConnected)return;
     scene=new THREE.Scene();scene.background=new THREE.Color(0x100d18);scene.fog=new THREE.Fog(0x100d18,9,19);
     camera=new THREE.PerspectiveCamera(34,1,.1,80);camera.position.set(4.8,3.5,6.5);camera.lookAt(0,.15,0);
