@@ -127,9 +127,9 @@
     board.position.z=.105;g.add(board);
 
     // 21 narrow-tall frets with progressively compressed spacing.
-    const scaleStart=.48,scaleLength=1.88;
+    const nutY=2.49,scaleLength=1.88;
     for(let fret=1;fret<=21;fret++){
-      const y=scaleStart+scaleLength*(1-Math.pow(2,-fret/12));
+      const y=nutY-scaleLength*(1-Math.pow(2,-fret/12));
       const width=.17-(y-scaleStart)*.006;
       box(g,0,y,.119,width,.009,.012,0xc7cdd2,{metalness:.88,roughness:.22});
     }
@@ -173,8 +173,8 @@
     const stringMaterial=material(0xe1e5e8,{metalness:.96,roughness:.18});
     for(let i=0;i<4;i++){
       const x=-.045+i*.03;
-      const wire=new THREE.Mesh(new THREE.CylinderGeometry(.0035,.0035,2.92,8),stringMaterial);
-      wire.position.set(x,.92,.132);g.add(wire);
+      const wire=new THREE.Mesh(new THREE.CylinderGeometry(.0035,.0035,3.10,8),stringMaterial);
+      wire.position.set(x,.97,.132);g.add(wire);
     }
 
     // Bone nut and Fender-style 4-in-line headstock with all tuners on one edge.
@@ -227,9 +227,9 @@
     board.position.z=.105;g.add(board);
 
     // 24 frets and pearl position markers.
-    const fretStart=.48,fretLength=1.90;
+    const nutY=2.54,fretLength=1.90;
     for(let fret=1;fret<=24;fret++){
-      const y=fretStart+fretLength*(1-Math.pow(2,-fret/12));
+      const y=nutY-fretLength*(1-Math.pow(2,-fret/12));
       const w=.17-(y-fretStart)*.006;
       box(g,0,y,.12,w,.009,.012,0xbcc4cb,{metalness:.88,roughness:.22});
     }
@@ -268,8 +268,8 @@
     const strings=material(0xdde2e6,{metalness:.95,roughness:.18});
     for(let i=0;i<4;i++){
       const x=-.045+i*.03;
-      const line=new THREE.Mesh(new THREE.CylinderGeometry(.0035,.0035,2.98,8),strings);
-      line.position.set(x,.91,.135);g.add(line);
+      const line=new THREE.Mesh(new THREE.CylinderGeometry(.0035,.0035,3.12,8),strings);
+      line.position.set(x,.98,.135);g.add(line);
     }
 
     // TRBX paddle headstock and 2+2 covered die-cast tuners.
