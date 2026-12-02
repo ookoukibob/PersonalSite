@@ -632,3 +632,52 @@ body{font-size:15px}
  .activity-metric>b{font-size:11px}
  .activity-memory-head>b{font-size:9px}
 }
+
+
+/* Warm ivory CRT monitor enclosure: the login and desktop share one physical display. */
+body{
+  background:
+    radial-gradient(ellipse at 50% 24%,#f0ead9 0%,#c7bea8 68%,#aaa18d 100%);
+}
+body:before{
+  content:"";position:fixed;z-index:-1;left:50%;bottom:25px;transform:translateX(-50%);
+  width:clamp(118px,20vw,220px);height:58px;
+  background:linear-gradient(90deg,#a9a18d 0%,#e2dac5 18%,#c9c0aa 52%,#a69d89 100%);
+  clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);
+  box-shadow:0 5px 12px #0003;
+}
+body:after{
+  content:"";position:fixed;z-index:-1;left:50%;bottom:7px;transform:translateX(-50%);
+  width:clamp(190px,34vw,360px);height:24px;border-radius:5px 5px 12px 12px;
+  background:linear-gradient(#e4dcc8 0%,#c5bca6 48%,#99917e 100%);
+  box-shadow:0 7px 14px #0004,inset 0 1px #fff9;
+}
+.desktop-shell,.login-screen{
+  position:fixed;inset:22px 28px 76px;width:auto;height:auto;min-height:0;
+  border:clamp(17px,2.35vw,32px) solid;
+  border-bottom-width:clamp(29px,3.5vw,46px);
+  border-color:#b8af99 #eee7d5 #a49b86 #d9d0bb;
+  border-radius:34px;
+  box-shadow:
+    0 0 0 2px #756d5d,
+    0 8px 0 #8e8673,
+    0 16px 34px #0007,
+    inset 0 1px 1px #fff9;
+  background-clip:padding-box;
+}
+.desktop-shell{overflow:hidden}
+.login-screen{overflow:hidden}
+@media(max-width:760px){
+  .desktop-shell,.login-screen{
+    inset:9px 9px 58px;
+    border-width:12px;
+    border-bottom-width:24px;
+    border-radius:20px;
+    box-shadow:0 0 0 1px #756d5d,0 6px 0 #8e8673,0 12px 24px #0006,inset 0 1px 1px #fff9;
+  }
+  body:before{bottom:19px;height:39px;width:clamp(90px,24vw,150px)}
+  body:after{bottom:5px;height:18px;width:clamp(150px,42vw,250px)}
+}
+@media(max-height:560px) and (min-width:761px){
+  .desktop-shell,.login-screen{inset:8px 24px 62px}
+}
