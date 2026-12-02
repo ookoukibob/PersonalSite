@@ -8,8 +8,8 @@
   <title>OokoukiBob // personal webspace</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="retro-2009.css?v=window-controls-1">
-  <script defer src="script.js?v=zh-init-fix-1"></script>
+  <link rel="stylesheet" href="retro-2009.css?v=activity-monitor-1">
+  <script defer src="script.js?v=activity-monitor-1"></script>
 </head>
 <body>
   <section class="login-screen" id="login-screen" aria-label="OokoukiBob system login">
@@ -63,7 +63,19 @@
           <div class="widget-row"><span>OPEN TABS IN BRAIN</span><b>∞</b></div>
           <div class="widget-foot">curiosity.exe is still running<span class="cursor">_</span></div>
         </section>
-        <section class="widget quote-widget"><div class="quote-mark">“</div><p>Make something<br>interesting.</p><span>PERSONAL MOTTO / UNOFFICIAL</span></section>
+        
+        <section class="widget activity-widget" aria-label="Activity monitor">
+          <div class="widget-heading"><span>ACTIVITY MONITOR</span><span class="live-pill"><i></i> LIVE</span></div>
+          <div class="activity-grid">
+            <div class="activity-metric"><span>SESSION</span><b id="activity-session">00:00:00</b></div>
+            <div class="activity-metric"><span>NETWORK</span><b id="activity-network">ONLINE</b></div>
+          </div>
+          <div class="activity-memory">
+            <div class="activity-memory-head"><span>JS HEAP</span><b id="activity-memory-value">UNAVAILABLE</b></div>
+            <div class="activity-meter"><i id="activity-memory-bar"></i></div>
+          </div>
+          <div class="activity-foot"><i id="activity-state-dot"></i><span id="activity-state">PAGE ACTIVE</span><span class="activity-foot-note">BROWSER METRICS</span></div>
+        </section>
         <section class="widget spotlight-widget" aria-label="Featured project">
           <div class="widget-heading"><span>PROJECT SPOTLIGHT</span><span class="spotlight-counter" id="spotlight-counter">01 / 05</span></div>
           <div class="spotlight-type" id="spotlight-type">DESKTOP + EMBEDDED</div>
