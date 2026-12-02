@@ -63,3 +63,32 @@
  .collection-detail-content{grid-template-columns:minmax(0,1fr) minmax(220px,.9fr)}
  .collection-detail-view{min-height:210px}
 }
+
+
+/* RPG Build 04 — architectural depth and ambient presentation */
+.collection-rpg-stage{
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(112,65,112,.16),transparent 62%),
+    linear-gradient(180deg,#171020 0%,#100d18 100%);
+}
+.collection-game-canvas{filter:drop-shadow(0 5px 0 rgba(0,0,0,.18))}
+.collection-rpg-window .collection-titlebar{background:linear-gradient(90deg,#45234c,#21182f 58%,#18283b)}
+.collection-rpg-window .collection-led{box-shadow:0 0 8px #ff8ac8,0 0 15px #d65caa}
+.collection-detail{animation:collection-fade-in .16s ease-out}
+.collection-detail-panel{animation:collection-panel-in .2s cubic-bezier(.2,.8,.2,1)}
+.collection-detail-view{background:
+  radial-gradient(ellipse at 50% 45%,rgba(88,232,223,.08),transparent 55%),
+  #100d18}
+.collection-detail-spec{padding-bottom:5px;border-bottom:1px solid rgba(255,255,255,.055)}
+.collection-detail-spec:last-child{border-bottom:0;padding-bottom:0}
+.collection-detail-close:focus-visible,
+.collection-mobile-pad button:focus-visible{outline:2px solid #8ff4e9;outline-offset:2px}
+@keyframes collection-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes collection-panel-in{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){
+ .collection-detail,.collection-detail-panel{animation:none}
+}
+@media(max-width:760px){
+ .collection-game-canvas{filter:none}
+ .collection-detail-panel{box-shadow:3px 3px 0 #050208}
+}
