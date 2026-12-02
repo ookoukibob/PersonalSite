@@ -249,7 +249,7 @@
   }
   function drawMurasame(ctx,x,y,dir,step,moving=false){
     // Murasame: long green hair, vivid red hair ornament and a red-and-white shrine maiden outfit.
-    const px=2,py=2;ctx.save();ctx.translate(Math.round(x-18),Math.round(y-48));
+    const px=2,py=2;ctx.save();ctx.translate(Math.round(x-18),Math.round(y-40));
     const R=(a,b,w,h,col)=>rect(ctx,a*px,b*py,w*px,h*py,col);
     const hair="#58b878",hairLight="#a3e6a9",hairMid="#388d62",hairDark="#205b49";
     const white="#f8f1e5",whiteShade="#c9c7bd",red="#b82e4d",redLight="#ed6274",skin="#f3c6ad",skinShade="#d99583",dark="#34283b",gold="#f0c86c";
