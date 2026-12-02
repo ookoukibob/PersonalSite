@@ -41,3 +41,25 @@
  .collection-detail-panel{max-height:98%}
 }
 @media(prefers-reduced-motion:reduce){.collection-detail *{scroll-behavior:auto!important}}
+
+/* RPG Build 03 refinements */
+.collection-rpg-stage{border-inline:1px solid #35223f}
+.collection-game-canvas{image-rendering:pixelated;cursor:crosshair}
+.collection-game-canvas:focus-visible{outline:1px dashed #58e8df;outline-offset:-4px}
+.collection-rpg-caption{box-shadow:2px 2px 0 #08050d}
+.collection-mobile-pad button{box-shadow:2px 2px 0 #09060e;cursor:pointer;user-select:none;-webkit-user-select:none}
+.collection-mobile-pad button:active{transform:translate(1px,1px);background:#60365e;color:#8ff4e9}
+.collection-detail-panel{image-rendering:pixelated}
+.collection-detail-close:hover{background:#8c3d76;color:#fff}
+.collection-detail-view{border-right:1px solid #523450}
+@media(max-width:760px){
+ .collection-rpg-window .collection-titlebar strong{font-size:9px;max-width:66%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .collection-rpg-window .collection-build{font-size:7px}
+ .collection-detail-view{border-right:0;border-bottom:1px solid #523450}
+}
+@media(max-height:520px) and (min-width:761px){
+ .collection-rpg-window{inset:1% 4%}
+ .collection-rpg-stage{min-height:180px}
+ .collection-detail-content{grid-template-columns:minmax(0,1fr) minmax(220px,.9fr)}
+ .collection-detail-view{min-height:210px}
+}
