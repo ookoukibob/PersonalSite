@@ -48,13 +48,13 @@
     "Audio could not be loaded. Try again.":"音频加载失败，请重试。","Desktop session restarted.":"桌面会话已重启。","Desktop refreshed.":"桌面已刷新。",
     "NOW PLAYING":"正在播放","DOCUMENT READY":"文档已就绪","ARCHIVED SITE MIRROR":"归档站点镜像","LOCAL ARCHIVE":"本地归档","Open archive in a new tab":"在新标签页打开归档",
     "Back":"后退","Forward":"前进","Reload":"重新加载","Previous project":"上一个项目","Next project":"下一个项目",
-    "MURASAME'S OBJECT ARCHIVE":"村雨的物品档案馆",
+    "COLLECTION.EXE":"收藏展厅",
     "Pixel RPG exhibition hall. Use WASD or arrow keys to move, E to inspect exhibits.":"像素风 RPG 展厅。使用 WASD 或方向键移动，按 E 检视展品。",
     "Inspect nearby exhibit":"检视附近的展品",
     "E / INSPECT":"E / 检视",
     "OBJECT ARCHIVE · EXPLORE THE HALL AND APPROACH A DISPLAY":"物品档案馆 · 漫步展厅并靠近展台",
     "6 EXHIBITS · WASD / ARROWS TO MOVE · E / SPACE TO INSPECT · ESC TO CLOSE DETAILS":"6 件藏品 · WASD / 方向键移动 · E / 空格检视 · ESC 关闭详情",
-    "MURASAME // OBJECT ARCHIVE":"村雨 // 物品档案馆"
+    "OOKOUKIBOB // COLLECTION":"OOKOUKIBOB // 收藏展厅"
   };
   const originalText = new WeakMap();
   function localizeTree(root=document){
@@ -126,7 +126,7 @@
         <div class="browser-status"><span><i></i> DOCUMENT READY</span><span>ARCHIVED SOURCE / KrvyFT/archived-dosewiki</span></div>
       </div>`},
     terminal:{title:"TERMINAL — COMMAND LINE",icon:">_",width:620,height:430,html:() => '<p class="app-kicker">07 / SYSTEM CONSOLE</p><div class="terminal-body"><div class="terminal-history" id="terminal-history">OokoukiBob [Version 2026.12]\nA tiny shell for navigating this personal desktop.\nType <b>help</b> to see available commands.\n\n</div><form class="terminal-input-row" id="terminal-form"><label for="terminal-input">&gt;</label><input id="terminal-input" autocomplete="off" spellcheck="false" aria-label="Terminal command"><button type="submit">RUN</button></form></div>'},
-    collection:{title:"MURASAME'S OBJECT ARCHIVE",icon:"▦",width:1100,height:780,html:() => '<div class="collection-game-app"><div class="collection-rpg-stage"><canvas class="collection-game-canvas" width="640" height="400" tabindex="0" aria-label="Pixel RPG exhibition hall. Use WASD or arrow keys to move, E to inspect exhibits."></canvas><div class="collection-mobile-pad"><button data-move="up" type="button">▲</button><div><button data-move="left" type="button">◀</button><button data-move="down" type="button">▼</button><button data-move="right" type="button">▶</button></div><button class="collection-mobile-inspect" type="button" aria-label="Inspect nearby exhibit">E / INSPECT</button></div><div class="collection-rpg-caption">OBJECT ARCHIVE · EXPLORE THE HALL AND APPROACH A DISPLAY</div></div><div class="collection-footer">6 EXHIBITS · WASD / ARROWS TO MOVE · E / SPACE TO INSPECT · ESC TO CLOSE DETAILS</div></div>'}
+    collection:{title:"COLLECTION.EXE",icon:"▦",width:1100,height:860,html:() => '<div class="collection-game-app"><div class="collection-rpg-stage"><canvas class="collection-game-canvas" width="640" height="400" tabindex="0" aria-label="Pixel RPG exhibition hall. Use WASD or arrow keys to move, E to inspect exhibits."></canvas><div class="collection-mobile-pad"><button data-move="up" type="button">▲</button><div><button data-move="left" type="button">◀</button><button data-move="down" type="button">▼</button><button data-move="right" type="button">▶</button></div><button class="collection-mobile-inspect" type="button" aria-label="Inspect nearby exhibit">E / INSPECT</button></div><div class="collection-rpg-caption">OBJECT ARCHIVE · EXPLORE THE HALL AND APPROACH A DISPLAY</div></div><div class="collection-footer">6 EXHIBITS · WASD / ARROWS TO MOVE · E / SPACE TO INSPECT · ESC TO CLOSE DETAILS</div></div>'}
   };
 
   function notify(message){
