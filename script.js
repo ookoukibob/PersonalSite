@@ -47,7 +47,14 @@
     "Minimize":"最小化","Maximize":"最大化","Close":"关闭","Open terminal":"打开终端","Minimize / restore ":"最小化 / 恢复 ",
     "Audio could not be loaded. Try again.":"音频加载失败，请重试。","Desktop session restarted.":"桌面会话已重启。","Desktop refreshed.":"桌面已刷新。",
     "NOW PLAYING":"正在播放","DOCUMENT READY":"文档已就绪","ARCHIVED SITE MIRROR":"归档站点镜像","LOCAL ARCHIVE":"本地归档","Open archive in a new tab":"在新标签页打开归档",
-    "Back":"后退","Forward":"前进","Reload":"重新加载","Previous project":"上一个项目","Next project":"下一个项目"
+    "Back":"后退","Forward":"前进","Reload":"重新加载","Previous project":"上一个项目","Next project":"下一个项目",
+    "MURASAME'S OBJECT ARCHIVE":"村雨的物品档案馆",
+    "Pixel RPG exhibition hall. Use WASD or arrow keys to move, E to inspect exhibits.":"像素风 RPG 展厅。使用 WASD 或方向键移动，按 E 检视展品。",
+    "Inspect nearby exhibit":"检视附近的展品",
+    "E / INSPECT":"E / 检视",
+    "OBJECT ARCHIVE · EXPLORE THE HALL AND APPROACH A DISPLAY":"物品档案馆 · 漫步展厅并靠近展台",
+    "6 EXHIBITS · WASD / ARROWS TO MOVE · E / SPACE TO INSPECT · ESC TO CLOSE DETAILS":"6 件藏品 · WASD / 方向键移动 · E / 空格检视 · ESC 关闭详情",
+    "MURASAME // OBJECT ARCHIVE":"村雨 // 物品档案馆"
   };
   const originalText = new WeakMap();
   function localizeTree(root=document){
