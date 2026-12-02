@@ -29,74 +29,130 @@
   function voxel(parent,x,y,z,color,size=.11){return box(parent,x,y,z,size,size,size,color);}
   function makeGPU(parent) {
     const g=new THREE.Group();parent.add(g);
-    // A cleaner, sculpted dual-fan cooler with a bevelled outer shroud.
-    const outline=new THREE.Shape();
-    outline.moveTo(-1.30,-.36);outline.lineTo(1.30,-.36);outline.quadraticCurveTo(1.43,-.36,1.43,-.22);
-    outline.lineTo(1.43,.28);outline.quadraticCurveTo(1.43,.40,1.29,.40);outline.lineTo(-1.29,.40);
-    outline.quadraticCurveTo(-1.43,.40,-1.43,.26);outline.lineTo(-1.43,-.22);outline.quadraticCurveTo(-1.43,-.36,-1.30,-.36);
-    const shell=new THREE.Mesh(new THREE.ExtrudeGeometry(outline,{depth:.82,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.055,bevelThickness:.045}),material(0x303743,{metalness:.42,roughness:.48}));
-    shell.position.z=-.41;shell.castShadow=true;shell.receiveShadow=true;g.add(shell);
-    box(g,0,-.34,0,2.55,.10,.76,0x171c26);
-    box(g,0,.34,-.02,2.56,.075,.72,0x596474,{metalness:.55,roughness:.38});
-    // Twin fan wells: concentric metal rings, recessed hubs and swept blades.
+    // ASUS DUAL-inspired compact card: a proper shroud, two recessed fans and a deep fin stack.
+    const frame=new THREE.Shape();
+    frame.moveTo(-1.34,-.39);frame.lineTo(1.30,-.39);frame.quadraticCurveTo(1.43,-.39,1.43,-.25);
+    frame.lineTo(1.43,.25);frame.quadraticCurveTo(1.43,.39,1.29,.39);frame.lineTo(-1.30,.39);
+    frame.quadraticCurveTo(-1.43,.39,-1.43,.25);frame.lineTo(-1.43,-.25);frame.quadraticCurveTo(-1.43,-.39,-1.34,-.39);
+    const body=new THREE.Mesh(new THREE.ExtrudeGeometry(frame,{depth:.82,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:.055,bevelThickness:.045}),material(0x252b35,{metalness:.48,roughness:.38}));
+    body.position.z=-.41;body.castShadow=true;body.receiveShadow=true;g.add(body);
+    // Brushed backplate and a recessed front fascia.
+    box(g,0,.02,-.425,2.58,.69,.035,0x303844,{metalness:.7,roughness:.42});
+    box(g,0,-.355,.015,2.55,.075,.78,0x171c25);
+    box(g,0,.365,.015,2.52,.055,.77,0x687381,{metalness:.7,roughness:.32});
+    // Fine cooling fins visible along the lower edge.
+    for(let i=0;i<27;i++)box(g,-1.17+i*.09,-.30,-.34,.026,.24,.08,0x89939f,{metalness:.72,roughness:.4});
+    // Two fan assemblies with concentric rings and individually swept blades.
     for(const x of [-.66,.66]){
-      cylinder(g,x,.02,.445,.405,.045,0x111720,"z",40);
-      const ring=new THREE.Mesh(new THREE.TorusGeometry(.365,.035,8,40),material(0x8c98a7,{metalness:.72,roughness:.3}));
-      ring.position.set(x,.02,.475);g.add(ring);
-      cylinder(g,x,.02,.485,.315,.025,0x252d39,"z",40);
+      const fan=new THREE.Group();fan.position.set(x,.015,.455);g.add(fan);
+      cylinder(fan,0,0,0,.365,.045,0x111720,"z",48);
+      const outer=new THREE.Mesh(new THREE.TorusGeometry(.355,.035,10,56),material(0xaab4c0,{metalness:.82,roughness:.25}));
+      outer.position.z=.032;fan.add(outer);
+      const inner=new THREE.Mesh(new THREE.TorusGeometry(.292,.012,6,48),material(0x566270,{metalness:.75,roughness:.3}));
+      inner.position.z=.06;fan.add(inner);
+      cylinder(fan,0,0,.04,.286,.022,0x202833,"z",48);
       for(let i=0;i<9;i++){
-        const a=i*Math.PI*2/9;
-        const bladeShape=new THREE.Shape();bladeShape.moveTo(0,0);bladeShape.quadraticCurveTo(.12,.10,.31,.035);bladeShape.quadraticCurveTo(.28,-.10,.06,-.13);bladeShape.closePath();
-        const blade=new THREE.Mesh(new THREE.ShapeGeometry(bladeShape),material(0x687687,{side:THREE.DoubleSide,metalness:.55,roughness:.38}));
-        blade.position.set(x,.02,.505);blade.rotation.z=a;g.add(blade);
+        const bladeShape=new THREE.Shape();
+        bladeShape.moveTo(.075,-.035);
+        bladeShape.bezierCurveTo(.14,-.11,.27,-.14,.315,-.055);
+        bladeShape.bezierCurveTo(.275,.025,.18,.085,.09,.105);
+        bladeShape.bezierCurveTo(.11,.045,.10,.005,.075,-.035);
+        const blade=new THREE.Mesh(new THREE.ShapeGeometry(bladeShape),material(0x8995a4,{side:THREE.DoubleSide,metalness:.66,roughness:.34}));
+        blade.position.z=.075;blade.rotation.z=i*Math.PI*2/9;fan.add(blade);
       }
-      cylinder(g,x,.02,.535,.095,.055,0x1b222d,"z",24);
-      cylinder(g,x,.02,.568,.043,.025,0xc5d1dc,"z",24);
+      cylinder(fan,0,0,.095,.105,.055,0x303946,"z",32);
+      cylinder(fan,0,0,.128,.052,.018,0xc4ced8,"z",32);
+      const hubRing=new THREE.Mesh(new THREE.TorusGeometry(.075,.009,6,32),material(0xe0e6eb,{metalness:.85}));
+      hubRing.position.z=.14;fan.add(hubRing);
     }
-    // Bracket, PCIe contacts, power socket and understated cyan status detail.
-    box(g,-1.48,0,-.02,.09,.60,.88,0xa8b2bd,{metalness:.8});
-    for(let i=0;i<7;i++)box(g,-1.50,-.20,-.31+i*.105,.035,.12,.045,0xd5b36c);
-    box(g,.20,-.405,-.28,.62,.07,.18,0xd1b16d);
-    box(g,0,.405,-.36,2.38,.035,.07,0x9da8b5);
-    for(let i=0;i<5;i++)voxel(g,.73+i*.12,.405,-.39,0x58e8df,.045);
-    g.rotation.y=-.16;g.rotation.x=.045;return g;
+    // ASUS-style angular accents, PCI bracket and power connector.
+    const stripe=box(g,0,.402,-.05,2.22,.018,.04,0x9da9b7,{metalness:.8});stripe.rotation.z=0;
+    for(let i=0;i<5;i++)box(g,.84+i*.09,.407,-.07,.035,.018,.045,0x5ee7df);
+    box(g,-1.49,0,-.02,.11,.62,.88,0xb8c0c9,{metalness:.82,roughness:.32});
+    for(let i=0;i<8;i++)box(g,-1.50,-.23,-.32+i*.09,.035,.105,.045,0xd7b66d,{metalness:.8});
+    box(g,.20,-.405,-.28,.58,.075,.17,0xd3b66f,{metalness:.8});
+    // A subtle illuminated edge gives the silhouette separation from the dark viewer.
+    box(g,0,-.415,.02,2.38,.018,.72,0x0e1219);
+    g.rotation.y=-.13;g.rotation.x=.035;return g;
   }
+
   function makeBass(parent,pink=false){
-    const g=new THREE.Group();parent.add(g);
-    const bodyColor=pink?0xe99abd:0xf2f0eb,edge=pink?0x9a5276:0x77716d,dark=pink?0x743c5b:0x272a32;
-    // One continuous, bevelled double-cutaway body instead of stacked cubes.
-    const body=new THREE.Shape();
-    body.moveTo(-.37,.28);body.bezierCurveTo(-.53,.53,-.38,.72,-.16,.67);
-    body.lineTo(-.10,.48);body.bezierCurveTo(-.04,.43,.04,.43,.10,.48);
-    body.lineTo(.16,.67);body.bezierCurveTo(.38,.72,.53,.53,.37,.28);
-    body.bezierCurveTo(.34,.10,.48,-.10,.42,-.30);body.bezierCurveTo(.37,-.55,.16,-.65,0,-.57);
-    body.bezierCurveTo(-.16,-.65,-.37,-.55,-.42,-.30);body.bezierCurveTo(-.48,-.10,-.34,.10,-.37,.28);
-    const bodyMesh=new THREE.Mesh(new THREE.ExtrudeGeometry(body,{depth:.20,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.045,bevelThickness:.035}),material(bodyColor,{metalness:.12,roughness:.34}));
-    bodyMesh.position.z=-.10;bodyMesh.castShadow=true;bodyMesh.receiveShadow=true;g.add(bodyMesh);
-    // Subtle binding around the body and a shaped pickguard.
-    const guard=new THREE.Shape();guard.moveTo(-.20,.28);guard.quadraticCurveTo(0,.40,.22,.22);guard.lineTo(.25,-.24);guard.quadraticCurveTo(0,-.42,-.25,-.22);guard.closePath();
-    const guardMesh=new THREE.Mesh(new THREE.ShapeGeometry(guard),material(pink?0xf5c4d7:0xd8d9d7,{side:THREE.DoubleSide,roughness:.55}));
+    const g=new THREE.Group();parent.add(g);g.position.y=.22;
+    const bodyColor=pink?0xeaa3c1:0xf1eee8;
+    const edgeColor=pink?0x9d5877:0x8b847e;
+    const hardware=0xb9c1c9, dark=pink?0x553047:0x282a32;
+    // Carved double-cutaway body with a fuller lower bout and a sculpted waist.
+    const outline=new THREE.Shape();
+    outline.moveTo(-.22,.49);
+    outline.bezierCurveTo(-.42,.68,-.57,.57,-.55,.32);
+    outline.bezierCurveTo(-.54,.12,-.43,.03,-.45,-.20);
+    outline.bezierCurveTo(-.49,-.54,-.30,-.73,0,-.76);
+    outline.bezierCurveTo(.30,-.73,.49,-.54,.45,-.20);
+    outline.bezierCurveTo(.43,.03,.54,.12,.55,.32);
+    outline.bezierCurveTo(.57,.57,.42,.68,.22,.49);
+    outline.lineTo(.15,.30);outline.bezierCurveTo(.08,.22,-.08,.22,-.15,.30);
+    outline.closePath();
+    const bodyEdge=new THREE.Mesh(new THREE.ExtrudeGeometry(outline,{depth:.22,bevelEnabled:true,bevelSegments:6,steps:1,bevelSize:.055,bevelThickness:.045}),material(edgeColor,{metalness:.22,roughness:.3}));
+    bodyEdge.position.z=-.12;bodyEdge.castShadow=true;bodyEdge.receiveShadow=true;g.add(bodyEdge);
+    const face=new THREE.Mesh(new THREE.ExtrudeGeometry(outline,{depth:.10,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:.035,bevelThickness:.025}),material(bodyColor,{metalness:.12,roughness:.3}));
+    face.position.z=.015;face.castShadow=true;face.receiveShadow=true;g.add(face);
+    // Dark, shaped pickguard with a clean offset from the body contours.
+    const guard=new THREE.Shape();
+    guard.moveTo(-.20,.37);guard.bezierCurveTo(-.05,.48,.15,.38,.22,.20);
+    guard.lineTo(.18,-.31);guard.bezierCurveTo(.04,-.44,-.18,-.40,-.25,-.19);
+    guard.lineTo(-.20,.37);guard.closePath();
+    const guardMesh=new THREE.Mesh(new THREE.ShapeGeometry(guard),material(pink?0x693d57:0x343943,{side:THREE.DoubleSide,roughness:.42}));
     guardMesh.position.z=.145;g.add(guardMesh);
-    // Neck and dark fretboard, with four visible strings and metal frets.
-    box(g,0,.83,-.005,.16,1.82,.13,0x9b704c,{roughness:.58});
-    box(g,0,.83,.075,.145,1.80,.025,0x282a32);
-    for(let i=0;i<17;i++){const y=.02+i*.097;box(g,0,y,.094,.148,.012,.012,0xc3c9d1,{metalness:.75});}
-    for(let i=0;i<4;i++){const x=-.045+i*.03;const wire=new THREE.Mesh(new THREE.CylinderGeometry(.006,.006,1.92,6),material(0xe1e5e8,{metalness:.85}));wire.position.set(x,.63,.12);g.add(wire);}
-    // Two humbuckers, bridge, knobs and four-in-line tuners.
-    for(const y of [-.17,.08]){
-      box(g,0,y,.17,.31,.085,.045,0x181b22);
-      for(let i=0;i<4;i++)cylinder(g,-.105+i*.07,y,.202,.018,.012,0x929ba7,"z",10);
+    // Neck, rosewood fingerboard, binding and fretwire.
+    box(g,0,.99,-.005,.155,1.72,.115,0x9a704f,{roughness:.52});
+    box(g,0,.99,.065,.145,1.70,.025,0x292831);
+    box(g,-.079,.99,.066,.009,1.68,.018,0xd4c7a8);
+    box(g,.079,.99,.066,.009,1.68,.018,0xd4c7a8);
+    for(let i=0;i<19;i++){
+      const y=.20+i*.083;
+      box(g,0,y,.087,.145,.012,.012,0xcbd2d9,{metalness:.88,roughness:.24});
     }
-    box(g,0,-.34,.17,.34,.045,.055,0xb8c1cb,{metalness:.78});
-    for(let i=0;i<3;i++)cylinder(g,.23+i*.065,-.25,.18,.032,.028,0xcbd0d6,"z",12);
-    box(g,0,1.77,0,.22,.14,.19,bodyColor);
+    // Pearl position markers.
+    for(const [y,x] of [[.62,0],[.95,0],[1.28,0],[1.61,0],[1.94,-.035]]){
+      cylinder(g,x,y,.091,.022,.009,0xd7d9df,"z",12);
+    }
+    // Four strings run from the bridge, over the pickups and nut to the tuner end.
+    const stringMat=material(0xe2e6e9,{metalness:.94,roughness:.2});
     for(let i=0;i<4;i++){
-      const x=-.09+i*.06;
-      box(g,x,1.82,.02,.035,.10,.10,0x9ca7b2,{metalness:.7});
-      box(g,x+(i%2?-.09:.09),1.82,.02,.10,.025,.035,0xcbd1d7,{metalness:.8});
+      const x=-.045+i*.03;
+      const wire=new THREE.Mesh(new THREE.CylinderGeometry(.0045,.0045,2.62,8),stringMat);
+      wire.position.set(x,.79,.112);g.add(wire);
     }
-    g.rotation.x=-.035;g.rotation.z=-.10;return g;
+    // Two active humbuckers with individual pole pieces.
+    for(const y of [-.10,.13]){
+      box(g,0,y,.17,.32,.105,.055,0x171a20,{metalness:.38});
+      for(let i=0;i<4;i++)cylinder(g,-.105+i*.07,y,.205,.014,.012,0xabb4be,"z",12);
+    }
+    // Four-saddle bridge, saddles and control cluster.
+    box(g,0,-.39,.17,.37,.055,.085,hardware,{metalness:.88,roughness:.24});
+    for(let i=0;i<4;i++)box(g,-.12+i*.08,-.36,.225,.045,.035,.055,0xe0e4e8,{metalness:.9});
+    for(let i=0;i<3;i++){
+      cylinder(g,.255-i*.065,-.25,.18,.045,.035,0xc6cdd3,"z",20);
+      cylinder(g,.255-i*.065,-.25,.202,.012,.012,0x343943,"z",12);
+    }
+    // Nut and a recognisable angled headstock with four inline tuning machines.
+    box(g,0,1.86,.005,.19,.055,.14,0xd7dce0,{metalness:.6});
+    const head=new THREE.Shape();
+    head.moveTo(-.08,1.88);head.lineTo(.09,1.88);head.lineTo(.12,2.12);
+    head.quadraticCurveTo(.22,2.25,.10,2.30);head.lineTo(-.10,2.30);
+    head.quadraticCurveTo(-.21,2.25,-.12,2.12);head.closePath();
+    const headMesh=new THREE.Mesh(new THREE.ExtrudeGeometry(head,{depth:.12,bevelEnabled:true,bevelSegments:3,bevelSize:.025,bevelThickness:.02}),material(bodyColor,{metalness:.12,roughness:.34}));
+    headMesh.position.z=-.015;g.add(headMesh);
+    for(let i=0;i<4;i++){
+      const y=1.98+i*.07,x=i%2?-.115:.115;
+      cylinder(g,x,y,.035,.035,.045,hardware,"z",16);
+      box(g,x+(x>0?.075:-.075),y,.035,.13,.025,.035,hardware,{metalness:.9});
+    }
+    // Small neck plate and rear strap buttons.
+    box(g,0,.17,-.14,.23,.13,.025,0x8b929c,{metalness:.8});
+    g.rotation.z=-.055;g.rotation.x=-.025;return g;
   }
+
   function makeMac(parent){
     const g=new THREE.Group();parent.add(g);
     box(g,0,0,0,1.8,.10,1.12,0xb7bdc5);
@@ -192,27 +248,35 @@
     if(active){ctx.font="7px monospace";ctx.textAlign="center";ctx.fillStyle="#8ff4e9";ctx.fillText("!",p.x,p.y-38);ctx.textAlign="left";}
   }
   function drawMurasame(ctx,x,y,dir,step,moving=false){
-    // A compact hand-authored pixel sprite: silver hair, dark ribbon, shrine maiden outfit.
-    const px=2,py=2;ctx.save();ctx.translate(Math.round(x-16),Math.round(y-42));
-    const R=(a,b,w,h,c)=>rect(ctx,a*px,b*py,w*px,h*py,c);
-    const hair="#d9dce8",shade="#9298b4",light="#f6f2fa",red="#a82e4f",red2="#d34c68",white="#f4eee9",skin="#f2c9b9",dark="#282438";
-    // long hair behind shoulders
-    R(3,4,3,11,shade);R(4,3,8,12,hair);R(10,5,3,10,shade);R(5,13,2,4,light);R(10,13,2,4,light);
-    // ribbon
-    R(3,1,3,2,dark);R(1,2,3,2,red);R(6,1,2,2,dark);R(7,2,3,2,red);
-    // face and fringe
-    R(4,3,7,5,hair);R(5,5,6,4,skin);R(5,4,6,2,hair);R(9,5,2,2,shade);
-    R(6,7,1,1,dark);R(9,7,1,1,dark);
-    // white sleeves
-    R(2,9,3,4,white);R(10,9,3,4,white);R(1,11,3,2,red2);R(11,11,3,2,red2);
-    // red hakama and waist
-    R(5,9,5,2,red2);R(4,11,7,5,red);R(5,12,2,4,red2);R(8,12,2,4,"#7d203e");
-    // step animation and shoes
-    const lift=moving&&step%2?1:0;R(4,16-lift,3,2,dark);R(9,16-(moving?1-lift:0),3,2,dark);
-    // directional cue: hair ribbons / face visibility
-    if(dir==="up"){R(5,5,5,3,shade);R(5,8,5,2,hair);}
-    else if(dir==="left"){R(4,6,2,2,shade);R(10,7,1,1,dark);}
-    else if(dir==="right"){R(10,6,2,2,shade);R(6,7,1,1,dark);}
+    // Murasame: long green hair, vivid red hair ornament and a red-and-white shrine maiden outfit.
+    const px=2,py=2;ctx.save();ctx.translate(Math.round(x-18),Math.round(y-48));
+    const R=(a,b,w,h,col)=>rect(ctx,a*px,b*py,w*px,h*py,col);
+    const hair="#58b878",hairLight="#a3e6a9",hairMid="#388d62",hairDark="#205b49";
+    const white="#f8f1e5",whiteShade="#c9c7bd",red="#b82e4d",redLight="#ed6274",skin="#f3c6ad",skinShade="#d99583",dark="#34283b",gold="#f0c86c";
+    const lift=moving&&step%2?1:0;
+    // Long green hair silhouette and flowing side locks.
+    R(4,4,10,12,hairDark);R(3,6,3,10,hairMid);R(12,6,3,10,hairMid);
+    R(4,3,10,10,hair);R(3,9,2,6,hair);R(13,9,2,6,hair);
+    R(5,4,2,8,hairLight);R(10,4,2,7,hairLight);
+    R(4,14,2,3,hairDark);R(13,14,2,3,hairDark);
+    // Large vermilion ribbon, clearly visible above the fringe.
+    R(3,1,4,2,red);R(2,2,3,2,redLight);R(6,2,3,2,red);R(5,1,2,2,gold);
+    R(3,3,3,1,redLight);R(7,3,2,1,redLight);
+    // Face, green fringe and warm red eyes.
+    R(5,5,8,5,skin);R(5,5,8,2,hair);R(4,6,2,4,hairMid);R(12,6,2,4,hair);
+    R(6,7,1,1,"#9d344e");R(10,7,1,1,"#9d344e");R(7,9,3,1,skinShade);
+    // White sleeves with red cuffs and a red shrine-maiden hakama.
+    R(2,10,4,4,white);R(12,10,4,4,white);R(1,12,4,2,red);R(13,12,4,2,red);
+    R(5,10,8,3,white);R(5,12,8,1,gold);R(4,13,10,4,red);
+    R(5,14,3,3,redLight);R(10,14,3,3,"#81233e");
+    R(8,12,2,2,gold);
+    // Shoes and subtle step animation.
+    R(5,17-lift,3,2,dark);R(10,17-(moving?1-lift:0),3,2,dark);
+    R(5,19-lift,3,1,red);R(10,19-(moving?1-lift:0),3,1,red);
+    // Directional face/hair silhouette adjustments.
+    if(dir==="up"){R(5,6,8,4,hairMid);R(6,9,6,2,hairDark);}
+    else if(dir==="left"){R(4,7,3,3,hairMid);R(11,8,1,1,"#9d344e");}
+    else if(dir==="right"){R(11,7,3,3,hairMid);R(6,8,1,1,"#9d344e");}
     ctx.restore();
   }
   function drawHud(ctx){
