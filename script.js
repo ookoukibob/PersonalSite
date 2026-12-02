@@ -14,8 +14,8 @@
     "CONNECTION ESTABLISHED / USER DETECTED":"连接已建立 / 检测到用户","GOOD ":"晚安，","EVENING":"夜晚","INTERNET ANGEL.":"互联网天使。",
     "Choose your identity to enter the desktop.":"选择身份以进入桌面。","ONLINE // LOCAL USER":"在线 // 本地用户",
     "DON’T FORGET TO SAVE YOUR SANITY.":"别忘了保存你的理智。","© OOKOUKIBOB / NO FUTURE IS LOADING":"© OOKOUKIBOB / 未来仍未加载",
-    "PERSONAL WEBSPACE ":"个人网络空间 ","EST. 2009":"始于 2009","ALL SYSTEMS UNFINISHED":"所有系统尚未完成",
-    "PROJECTS.EXE":"项目.EXE","RESEARCH.EXE":"研究.EXE","NOTES.TXT — TEXT EDITOR":"笔记.TXT — 文本编辑器","MUSIC.PLAYER":"音乐播放器","ABOUT.EXE":"关于.EXE","BLOG.EXE":"博客.EXE","TERMINAL — COMMAND LINE":"终端 — 命令行","Projects":"项目","Research":"研究","Notes.txt":"笔记.txt","Music":"音乐","About":"关于","Blog":"博客","Terminal":"终端","GitHub":"GitHub","Whispr":"Whispr","X":"X","Browser":"浏览器",
+    "PERSONAL WEBSPACE":"个人网络空间","PERSONAL WEBSPACE ":"个人网络空间 ","EST. 2009":"始于 2009","GOOD":"晚安，","ALL SYSTEMS UNFINISHED":"所有系统尚未完成",
+    "PROJECTS":"项目","RESEARCH":"研究","NOTES":"笔记","MUSIC":"音乐","ABOUT":"关于","BLOG":"博客","TERMINAL":"终端","PROJECTS.EXE":"项目.EXE","RESEARCH.EXE":"研究.EXE","NOTES.TXT — TEXT EDITOR":"笔记.TXT — 文本编辑器","MUSIC.PLAYER":"音乐播放器","ABOUT.EXE":"关于.EXE","BLOG.EXE":"博客.EXE","TERMINAL — COMMAND LINE":"终端 — 命令行","Projects":"项目","Research":"研究","Notes.txt":"笔记.txt","Music":"音乐","About":"关于","Blog":"博客","Terminal":"终端","GitHub":"GitHub","Whispr":"Whispr","X":"X","Browser":"浏览器",
     "DESKTOP STATUS":"桌面状态","LIVE":"实时","LOADING DATE":"正在读取日期","NOW EXPLORING":"当前探索","SOFTWARE / SCIENCE":"软件 / 科学",
     "OPEN TABS IN BRAIN":"脑内打开的标签页","curiosity.exe is still running":"curiosity.exe 仍在运行","Make something":"做点","interesting.":"有意思的事。","PERSONAL MOTTO / UNOFFICIAL":"个人座右铭 / 非正式",
     "PROJECT SPOTLIGHT":"项目聚焦","OPEN PROJECT ↗":"查看项目 ↗","DOUBLE-CLICK TO OPEN":"双击打开","WELCOME TO MY LITTLE CORNER OF THE INTERNET":"欢迎来到我的互联网小角落",
@@ -72,7 +72,7 @@
     localStorage.setItem("ookouki-language",currentLanguage);
     document.documentElement.lang=currentLanguage==="zh"?"zh-CN":"en";
     const toggle=$("#language-toggle");
-    if(toggle){toggle.textContent=currentLanguage==="zh"?"中文 / EN":"EN / 中文";toggle.title=currentLanguage==="zh"?"切换界面语言":"Switch language";toggle.setAttribute("aria-label",toggle.title);}
+    if(toggle){toggle.textContent=currentLanguage==="zh"?"语言: 中文":"LANG: EN";toggle.title=currentLanguage==="zh"?"Switch to English":"Switch to Chinese";toggle.setAttribute("aria-label",toggle.title);}
     if(currentLanguage==="en"){
       location.reload();
       return;
@@ -86,7 +86,7 @@
   if(currentLanguage==="zh"){
     document.documentElement.lang="zh-CN";
     const toggle=$("#language-toggle");
-    if(toggle){toggle.textContent="中文 / EN";toggle.title="切换界面语言";toggle.setAttribute("aria-label",toggle.title);}
+    if(toggle){toggle.textContent="语言: 中文";toggle.title="Switch to English";toggle.setAttribute("aria-label",toggle.title);}
     localizeTree(document.body);
   }
 
