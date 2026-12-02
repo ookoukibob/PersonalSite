@@ -1,5 +1,5 @@
 /* Pixel Object Archive */
-.collection-window{position:absolute;inset:4% 5%;z-index:30;display:flex;flex-direction:column;min-width:0;min-height:0;background:#17101f;border:2px solid #d77cac;box-shadow:7px 7px 0 #050208,0 0 32px #ff4fa333;color:#fff0f8;font-family:var(--mono);overflow:hidden}
+.collection-window{position:absolute;inset:4% 5%;z-index:30;display:flex;flex-direction:column;min-width:0;min-height:0;background:#17101f;border:2px solid #d77cac;box-shadow:7px 7px 0 #050208,0 0 32px #ff4fa333;color:#fff0f8;font-family:var(--mono);overflow:hidden;pointer-events:auto}
 .collection-titlebar{height:34px;flex:none;display:flex;align-items:center;gap:9px;padding:0 10px;background:linear-gradient(90deg,#7b326c,#351c53 70%,#182b49);border-bottom:1px solid #e58cbe}
 .collection-titlebar strong{font-size:10px;letter-spacing:.06em;flex:1}
 .collection-led{width:7px;height:7px;background:#58f5ee;box-shadow:0 0 8px #58f5ee}
