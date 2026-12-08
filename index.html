@@ -3,65 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#100d18">
-  <meta name="description" content="OokoukiBob — a personal webspace for software, science, music and ideas.">
-  <title>OokoukiBob // personal webspace</title>
+  <meta name="theme-color" content="#080b08">
+  <meta name="description" content="OokoukiBob — software, science, music and ideas.">
+  <title>OokoukiBob // terminal</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="retro-2009.css?v=desktop-layout-2">
   <link rel="stylesheet" href="collection.css?v=collection-avatar-5">
+  <link rel="stylesheet" href="ascii.css?v=1">
   <script defer src="script.js?v=desktop-layout-2"></script>
   <script defer src="collection.js?v=collection-avatar-5"></script>
 </head>
 <body>
   <section class="login-screen" id="login-screen" aria-label="OokoukiBob system login">
-    <div class="login-top"><span class="login-windows-mark">♡</span><span>NEEDY / DESKTOP SYSTEM</span><span class="login-build">PERSONAL WEBSPACE // 2009-2026</span></div>
+    <div class="login-top"><span class="login-windows-mark">[ * ]</span><span>OOKOUKIBOB / TTY-01</span><span class="login-build">PERSONAL TERMINAL // 2026</span></div>
     <div class="login-center">
       <div class="login-welcome">
         <div class="login-windows-logo"><i></i><i></i><i></i><i></i></div>
-        <p class="login-eyebrow">CONNECTION ESTABLISHED / USER DETECTED</p>
-        <h1>GOOD <em>EVENING</em><br>INTERNET ANGEL.</h1>
-        <p>Choose your identity to enter the desktop.</p>
+        <p class="login-eyebrow">BOOT SEQUENCE COMPLETE / USER DETECTED</p>
+        <h1>WELCOME TO<br><em>OOKOUKIBOB</em></h1>
+        <p>Choose a user to start the session.</p>
       </div>
       <div class="login-divider"></div>
       <button class="login-user" id="login-user" type="button">
         <img src="https://github.com/ookoukibob.png?size=128" alt="">
-        <span><strong>OokoukiBob</strong><small>ONLINE // LOCAL USER</small></span>
-        <b class="login-arrow">›</b>
+        <span><strong>OokoukiBob</strong><small>LOCAL USER // READY</small></span>
+        <b class="login-arrow">&gt;</b>
       </button>
     </div>
-    <div class="login-bottom"><span>DON’T FORGET TO SAVE YOUR SANITY.</span><span>© OOKOUKIBOB / NO FUTURE IS LOADING</span></div>
+    <div class="login-bottom"><span>NO GUI REQUIRED.</span><span>© OOKOUKIBOB / END OF TRANSMISSION</span></div>
   </section>
   <main class="desktop-shell" id="desktop" aria-hidden="true" inert>
     <div class="wallpaper-grid" aria-hidden="true"></div>
     <header class="top-strip">
       <div class="system-brand"><span class="brand-orb">O</span><span>OokoukiBob</span></div>
-      <div class="top-center">PERSONAL WEBSPACE <span>／</span> DIGITAL ARCHIVE</div>
-      <div class="top-right"><span class="system-dot"></span><span>ALL SYSTEMS UNFINISHED</span><time id="clock">00:00</time></div>
+      <div class="top-center">TTY-01 <span>/</span> PERSONAL DIRECTORY</div>
+      <div class="top-right"><span class="system-dot"></span><span>SESSION ACTIVE</span><time id="clock">00:00</time></div>
     </header>
-
-    <section class="desktop-area" aria-label="Desktop">
-      <button class="desktop-cat" id="desktop-cat" type="button" aria-label="Let the cat peek out" aria-pressed="false" title="Click to let the cat peek out">
-        <img src="Code_Generated_Image.png" alt="" draggable="false">
-      </button>
+    <section class="desktop-area" aria-label="Terminal desktop">
+      <button class="desktop-cat" id="desktop-cat" type="button" aria-label="Toggle cat" aria-pressed="false" title="Toggle cat"><img src="Code_Generated_Image.png" alt="" draggable="false"></button>
       <div class="desktop-icons" id="desktop-icons">
-        <button class="desktop-icon" data-app="projects"><span class="icon-art folder-art">▰</span><span>Projects</span></button>
-        <button class="desktop-icon" data-app="research"><span class="icon-art flask-art">⚗</span><span>Research</span></button>
-        <button class="desktop-icon" data-app="notes"><span class="icon-art note-art">▤</span><span>Notes.txt</span></button>
-        <button class="desktop-icon" data-app="music"><span class="icon-art music-art">♫</span><span>Music</span></button>
-        <button class="desktop-icon" data-app="about"><span class="icon-art about-art">◎</span><span>About</span></button>
-        <button class="desktop-icon" data-app="blog"><span class="icon-art blog-art">▧</span><span>Blog</span></button>
-        <button class="desktop-icon" data-app="terminal"><span class="icon-art terminal-art">&gt;_</span><span>Terminal</span></button>
-        <a class="desktop-icon" href="https://github.com/ookoukibob" target="_blank" rel="noreferrer"><span class="icon-art github-art">⌘</span><span>GitHub</span></a>
-        <a class="desktop-icon" href="https://www.trywhispr.me/ookoukibob" target="_blank" rel="noreferrer"><span class="icon-art about-art">✉</span><span>Whispr</span></a>
-        <a class="desktop-icon" href="https://x.com/OokoukiBob" target="_blank" rel="noreferrer"><span class="icon-art terminal-art">𝕏</span><span>X</span></a>
-        <button class="desktop-icon" data-app="psydrugs"><span class="icon-art browser-art">🌐</span><span>Browser</span></button>
-        <button class="desktop-icon" data-app="collection"><span class="icon-art about-art">▦</span><span>Collection</span></button>
+        <button class="desktop-icon" data-app="projects"><span class="icon-art">[DIR]</span><span>projects/</span></button>
+        <button class="desktop-icon" data-app="research"><span class="icon-art">[LAB]</span><span>research/</span></button>
+        <button class="desktop-icon" data-app="notes"><span class="icon-art">[TXT]</span><span>notes.txt</span></button>
+        <button class="desktop-icon" data-app="music"><span class="icon-art">[MP3]</span><span>music/</span></button>
+        <button class="desktop-icon" data-app="about"><span class="icon-art">[USR]</span><span>about.txt</span></button>
+        <button class="desktop-icon" data-app="blog"><span class="icon-art">[LOG]</span><span>blog/</span></button>
+        <button class="desktop-icon" data-app="terminal"><span class="icon-art">[TTY]</span><span>terminal</span></button>
+        <a class="desktop-icon" href="https://github.com/ookoukibob" target="_blank" rel="noreferrer"><span class="icon-art">[WEB]</span><span>github.com</span></a>
+        <a class="desktop-icon" href="https://www.trywhispr.me/ookoukibob" target="_blank" rel="noreferrer"><span class="icon-art">[MSG]</span><span>whispr</span></a>
+        <a class="desktop-icon" href="https://x.com/OokoukiBob" target="_blank" rel="noreferrer"><span class="icon-art">[SOC]</span><span>x.com</span></a>
+        <button class="desktop-icon" data-app="psydrugs"><span class="icon-art">[WWW]</span><span>browser</span></button>
+        <button class="desktop-icon" data-app="collection"><span class="icon-art">[ARC]</span><span>collection/</span></button>
       </div>
-
       <div class="desktop-widgets">
         <section class="widget system-widget">
-          <div class="widget-heading"><span>DESKTOP STATUS</span><span class="live-pill"><i></i> LIVE</span></div>
+          <div class="widget-heading"><span>SYS.STATUS</span><span class="live-pill"><i></i> LIVE</span></div>
           <div class="widget-clock" id="widget-clock">00:00</div>
           <div class="widget-date" id="widget-date">LOADING DATE</div>
           <div class="widget-divider"></div>
@@ -69,58 +66,47 @@
           <div class="widget-row"><span>OPEN TABS IN BRAIN</span><b>∞</b></div>
           <div class="widget-foot">curiosity.exe is still running<span class="cursor">_</span></div>
         </section>
-        
         <section class="widget activity-widget" aria-label="Activity monitor">
-          <div class="widget-heading"><span>ACTIVITY MONITOR</span><span class="live-pill"><i></i> LIVE</span></div>
+          <div class="widget-heading"><span>ACTIVITY.LOG</span><span class="live-pill"><i></i> LIVE</span></div>
           <div class="activity-grid">
             <div class="activity-metric"><span>SESSION</span><b id="activity-session">00:00:00</b></div>
             <div class="activity-metric"><span>NETWORK</span><b id="activity-network">ONLINE</b></div>
           </div>
-          <div class="activity-memory">
-            <div class="activity-memory-head"><span>JS HEAP</span><b id="activity-memory-value">UNAVAILABLE</b></div>
-            <div class="activity-meter"><i id="activity-memory-bar"></i></div>
-          </div>
+          <div class="activity-memory"><div class="activity-memory-head"><span>JS HEAP</span><b id="activity-memory-value">UNAVAILABLE</b></div><div class="activity-meter"><i id="activity-memory-bar"></i></div></div>
           <div class="activity-foot"><i id="activity-state-dot"></i><span id="activity-state">PAGE ACTIVE</span><span class="activity-foot-note">BROWSER METRICS</span></div>
         </section>
         <section class="widget spotlight-widget" aria-label="Featured project">
-          <div class="widget-heading"><span>PROJECT SPOTLIGHT</span><span class="spotlight-counter" id="spotlight-counter">01 / 05</span></div>
+          <div class="widget-heading"><span>PROJECT.SPOTLIGHT</span><span class="spotlight-counter" id="spotlight-counter">01 / 05</span></div>
           <div class="spotlight-type" id="spotlight-type">DESKTOP + EMBEDDED</div>
           <h2 id="spotlight-title">TextDeck</h2>
-          <p id="spotlight-desc">A Windows text-input toolkit with virtual HID, SendInput and ESP32-S3 backends, plus a flexible input-mapping engine.</p>
+          <p id="spotlight-desc">A Windows text-input toolkit with virtual HID, SendInput and ESP32-S3 backends.</p>
           <div class="spotlight-tags" id="spotlight-tags"><span>WINDOWS</span><span>EMBEDDED</span><span>C++</span></div>
-          <div class="spotlight-bottom"><a id="spotlight-link" href="https://github.com/ookoukibob/TextDeck" target="_blank" rel="noreferrer">OPEN PROJECT ↗</a><div class="spotlight-controls"><button type="button" id="spotlight-prev" aria-label="Previous project">‹</button><button type="button" id="spotlight-next" aria-label="Next project">›</button></div></div>
+          <div class="spotlight-bottom"><a id="spotlight-link" href="https://github.com/ookoukibob/TextDeck" target="_blank" rel="noreferrer">OPEN PROJECT &gt;</a><div class="spotlight-controls"><button type="button" id="spotlight-prev" aria-label="Previous project">&lt;</button><button type="button" id="spotlight-next" aria-label="Next project">&gt;</button></div></div>
           <div class="spotlight-progress"><i id="spotlight-progress"></i></div>
         </section>
       </div>
-      <div class="desktop-hint">DOUBLE-CLICK TO OPEN <span>✳</span> WELCOME TO MY LITTLE CORNER OF THE INTERNET</div>
+      <div class="desktop-hint">DOUBLE-CLICK TO OPEN / TYPE <b>/</b> FOR TERMINAL / WELCOME.</div>
       <div class="window-layer" id="window-layer" aria-live="polite"></div>
       <div class="start-menu" id="start-menu" hidden>
-        <div class="start-user"><img src="https://github.com/ookoukibob.png?size=96" alt=""><div><b>OokoukiBob</b><span>PERSONAL DESKTOP</span></div></div>
-        <div class="start-section-label">PINNED APPLICATIONS</div>
+        <div class="start-user"><img src="https://github.com/ookoukibob.png?size=96" alt=""><div><b>OokoukiBob</b><span>PERSONAL TERMINAL</span></div></div>
+        <div class="start-section-label">AVAILABLE PROGRAMS</div>
         <div class="start-apps">
-          <button data-app="projects"><i class="mini-icon folder-art">▰</i>Projects</button>
-          <button data-app="research"><i class="mini-icon flask-art">⚗</i>Research</button>
-          <button data-app="notes"><i class="mini-icon note-art">▤</i>Notes</button>
-          <button data-app="music"><i class="mini-icon music-art">♫</i>Music</button>
-          <button data-app="about"><i class="mini-icon about-art">◎</i>About</button>
-          <button data-app="blog"><i class="mini-icon blog-art">▧</i>Blog</button>
-          <button data-app="terminal"><i class="mini-icon terminal-art">&gt;_</i>Terminal</button>
-          <button data-app="collection"><i class="mini-icon about-art">▦</i>Collection</button>
+          <button data-app="projects">[DIR] Projects</button><button data-app="research">[LAB] Research</button>
+          <button data-app="notes">[TXT] Notes</button><button data-app="music">[MP3] Music</button>
+          <button data-app="about">[USR] About</button><button data-app="blog">[LOG] Blog</button>
+          <button data-app="terminal">[TTY] Terminal</button><button data-app="collection">[ARC] Collection</button>
         </div>
-        <div class="start-bottom"><span>SESSION: GUEST</span><button id="restart-desktop" title="Restart desktop">↻ RESTART</button></div>
+        <div class="start-bottom"><span>SESSION: GUEST</span><button id="restart-desktop" title="Restart session">[REBOOT]</button></div>
       </div>
       <div class="context-menu" id="context-menu" hidden>
-        <button data-context="new-terminal">Open terminal</button><button data-context="refresh">Refresh desktop</button><button data-context="about">About this desktop</button>
+        <button data-context="new-terminal">Open terminal</button><button data-context="refresh">Refresh desktop</button><button data-context="about">About this terminal</button>
       </div>
     </section>
-
     <footer class="taskbar">
-      <button class="start-button" id="start-button" aria-label="Open start menu"><span class="start-glyph">◈</span><span>START</span></button>
-      <div class="taskbar-divider"></div>
-      <div class="task-apps" id="task-apps"></div>
-      <div class="taskbar-spacer"></div>
+      <button class="start-button" id="start-button" aria-label="Open program menu"><span class="start-glyph">[=]</span><span>MENU</span></button>
+      <div class="taskbar-divider"></div><div class="task-apps" id="task-apps"></div><div class="taskbar-spacer"></div>
       <button class="taskbar-shortcut" data-app="terminal" title="Open terminal">&gt;_</button>
-      <div class="tray"><span class="tray-indicator">◆</span><button class="language-toggle" id="language-toggle" type="button" aria-label="Switch interface language" title="Switch language">ENG</button><span>◖))</span><time id="tray-clock">00:00</time></div>
+      <div class="tray"><span class="tray-indicator">*</span><button class="language-toggle" id="language-toggle" type="button" aria-label="Switch interface language" title="Switch language">ENG</button><span>NET</span><time id="tray-clock">00:00</time></div>
     </footer>
     <div class="desktop-toast" id="desktop-toast" role="status"></div>
   </main>
