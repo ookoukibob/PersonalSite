@@ -1,0 +1,92 @@
+/* ASCII terminal skin — layered over the existing desktop so every app remains usable. */
+:root{
+  --bg:#080b08;--panel:#0b110b;--panel2:#101a10;--ink:#c8e6c0;--muted:#789174;
+  --line:#42613d;--pink:#a6d58e;--cyan:#b6d89a;--violet:#9ab78c;--yellow:#d5df9b;
+  --shadow:#020402;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --sans:var(--mono);
+}
+html,body{background:#080b08;color:var(--ink);font-family:var(--mono);font-size:13px}
+body:before{content:"";position:fixed;inset:0;z-index:1000;pointer-events:none;opacity:.13;
+ background:repeating-linear-gradient(to bottom,transparent 0 2px,#000 3px 4px)}
+button,a,input,textarea{font-family:var(--mono)!important}
+button{border-radius:0!important}
+.desktop-shell{background:#080b08!important;background-image:none!important;color:var(--ink)}
+.wallpaper-grid{opacity:.08;background-image:linear-gradient(#7ba66b22 1px,transparent 1px),linear-gradient(90deg,#7ba66b22 1px,transparent 1px);background-size:32px 32px}
+.desktop-shell:after{opacity:.07}
+.top-strip,.taskbar{background:#090e09!important;border-color:#58744f!important;box-shadow:none!important;color:#b9d6ad!important}
+.system-brand{color:#d3edc5!important;text-shadow:none!important}
+.brand-orb{border:0!important;box-shadow:none!important;width:auto!important;height:auto!important}
+.brand-orb:before{content:"["}.brand-orb:after{content:"]"}
+.top-center,.top-right,.top-right time{color:#91ae86!important}
+.system-dot,.live-pill i{background:#a9d18e!important;box-shadow:none!important}
+.desktop-area{background:transparent}
+.desktop-icons{top:20px;left:18px;grid-template-columns:repeat(1,150px);gap:2px}
+.desktop-icon{width:145px;min-height:30px;height:30px;flex-direction:row;justify-content:flex-start;gap:9px;padding:3px 8px;
+ color:#c7dfbd;text-shadow:none;font-size:12px;border:1px solid transparent;text-align:left}
+.desktop-icon:before{content:">";color:#8fac7e}
+.desktop-icon:hover,.desktop-icon:focus-visible,.desktop-icon.selected{background:#172317!important;border:1px solid #58744f!important;color:#e3f4d9}
+.icon-art{width:26px;height:auto;font-size:12px!important;filter:none!important;color:#a9c997!important}
+.desktop-widgets{right:22px;top:20px;width:min(340px,34vw);gap:8px}
+.widget{background:#0b110b!important;border:1px solid #496342!important;box-shadow:none!important;padding:12px;backdrop-filter:none}
+.widget:before{content:"+--------------------------------------------------+";display:block;overflow:hidden;white-space:nowrap;color:#55734c;font:11px var(--mono);margin:-4px 0 9px}
+.widget-heading{font:11px var(--mono);color:#a9c997;letter-spacing:0}
+.widget-clock{font:36px var(--mono);letter-spacing:0;color:#d3edc5;text-shadow:none}
+.widget-date,.widget-foot,.widget-row,.widget-row b{font:11px var(--mono);color:#9fba93}
+.widget-divider{background:#344a30}
+.widget-row{margin:7px 0}
+.widget-foot{border-color:#344a30}
+.live-pill,.spotlight-counter{color:#a9c997}
+.activity-metric span,.activity-memory-head,.activity-foot{font:10px var(--mono);color:#9fba93}
+.spotlight-widget h2{font:22px var(--mono);color:#d3edc5}
+.spotlight-widget p{font:12px/1.55 var(--mono);color:#a9ba9f}
+.spotlight-tags span{border:1px solid #496342!important;background:transparent!important;color:#a9c997!important;border-radius:0!important}
+.spotlight-bottom a{color:#cde5bf!important}
+.desktop-hint{left:18px;bottom:14px;color:#789174;font:10px var(--mono)}
+.desktop-hint span{color:#a9c997}
+.taskbar{height:40px}
+.start-button,.taskbar-shortcut,.task-app,.tray{background:#0b110b!important;border:1px solid #496342!important;border-radius:0!important;box-shadow:none!important;color:#c8e6c0!important}
+.start-button{font:11px var(--mono)}
+.start-glyph{color:#a9c997}
+.task-app{font:10px var(--mono)}
+.task-app.active{border-color:#b6d89a!important;box-shadow:inset 0 -1px #b6d89a!important}
+.tray{font:10px var(--mono)}
+.tray time,.tray-indicator{color:#b6d89a}
+.start-menu,.context-menu{background:#0b110b!important;border:1px solid #789174!important;box-shadow:3px 3px 0 #020402!important;border-radius:0!important}
+.start-user{border-color:#344a30}
+.start-user img{border-radius:0!important;border-color:#789174}
+.start-user b,.start-apps button,.context-menu button{font-family:var(--mono)!important}
+.start-user span,.start-section-label,.start-bottom{color:#91ae86}
+.start-apps button:hover,.context-menu button:hover{background:#172317!important;border-color:#58744f!important}
+.start-bottom{border-color:#344a30}
+.window-layer .app-window{background:#090e09!important;border:1px solid #789174!important;box-shadow:3px 3px 0 #020402!important;border-radius:0!important;color:#c8e6c0}
+.app-window *{border-radius:0!important;box-shadow:none}
+.app-window .window-titlebar,.app-window .window-header{background:#101a10!important;border-color:#496342!important;color:#c8e6c0!important}
+.app-window button,.app-window input,.app-window textarea,.app-window select{background:#080b08!important;border:1px solid #496342!important;color:#c8e6c0!important}
+.app-window button:hover{background:#172317!important}
+.app-window a{color:#b6d89a!important}
+.app-window h1,.app-window h2,.app-window h3{font-family:var(--mono)!important;color:#d3edc5!important}
+.desktop-toast{background:#0b110b!important;border:1px solid #789174!important;color:#c8e6c0!important;border-radius:0!important}
+.login-screen{background:#080b08!important;color:#c8e6c0!important;font-family:var(--mono)!important}
+.login-top,.login-bottom{background:#080b08!important;color:#789174!important;font:10px var(--mono)!important}
+.login-windows-mark{font-size:0!important}
+.login-windows-mark:after{content:"[ * ]";font-size:13px}
+.login-windows-logo{display:none!important}
+.login-welcome .login-eyebrow{font:11px var(--mono)!important;color:#91ae86!important}
+.login-welcome h1{font:clamp(24px,4vw,42px)/1.2 var(--mono)!important;letter-spacing:0!important;color:#d3edc5!important;text-shadow:none!important}
+.login-welcome h1 em{color:#a9c997!important;font-style:normal}
+.login-welcome p{font:12px var(--mono)!important;color:#91ae86!important}
+.login-divider{background:#496342!important}
+.login-user{background:#0b110b!important;border:1px solid #789174!important;border-radius:0!important;box-shadow:none!important;color:#d3edc5!important}
+.login-user img{border-radius:0!important;border:1px solid #789174!important}
+.login-user small{color:#91ae86!important}
+.login-arrow{color:#b6d89a!important}
+@media(max-width:760px){
+ .top-center{display:none}.top-right{font-size:9px}
+ .desktop-icons{left:8px;top:10px;grid-template-columns:repeat(2,minmax(100px,1fr));width:calc(100% - 16px)}
+ .desktop-icon{width:100%;font-size:10px}
+ .desktop-widgets{display:none}
+ .desktop-hint{max-width:80%;line-height:1.5}
+ .taskbar{gap:4px;padding:0 4px}.start-button{padding:0 7px}.task-app{max-width:90px;padding:0 5px}
+ .tray{gap:4px;padding:0 5px}
+ .app-window{width:calc(100% - 16px)!important;left:8px!important;transform:none!important}
+}
