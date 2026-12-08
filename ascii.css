@@ -60,7 +60,7 @@ button{border-radius:0!important}
 .start-bottom{border-color:#344a30}
 .window-layer .app-window{background:#090e09!important;border:1px solid #789174!important;box-shadow:3px 3px 0 #020402!important;border-radius:0!important;color:#c8e6c0}
 .app-window *{border-radius:0!important;box-shadow:none}
-.app-window .app-titlebar,.app-window .window-titlebar,.app-window .window-header{background:#101a10!important;border-color:#496342!important;color:#c8e6c0!important}\n.app-window .app-titlebar{border-bottom:1px solid #496342!important}\n.app-window .app-title{font:11px var(--mono)!important;letter-spacing:.04em}\n.desktop-cat img{display:none!important}\n.desktop-cat:after{content:" /\\_/\\\\\n( o.o )\n > ^ < ";white-space:pre;display:block;color:#a9c997;font:12px/1.2 var(--mono);text-align:center}
+.app-window .app-titlebar,.app-window .window-titlebar,.app-window .window-header{background:#101a10!important;border-color:#496342!important;color:#c8e6c0!important}\n.app-window .app-titlebar{border-bottom:1px solid #496342!important}\n.app-window .app-title{font:11px var(--mono)!important;letter-spacing:.04em}\n.desktop-cat img{display:none!important}\n.desktop-cat:after{content:" /\\_/\\\\\\A( o.o )\\A > ^ < ";white-space:pre;display:block;color:#a9c997;font:12px/1.2 var(--mono);text-align:center}
 .app-window button,.app-window input,.app-window textarea,.app-window select{background:#080b08!important;border:1px solid #496342!important;color:#c8e6c0!important}
 .app-window button:hover{background:#172317!important}
 .app-window a{color:#b6d89a!important}
