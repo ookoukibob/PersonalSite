@@ -466,3 +466,37 @@ a{color:var(--as-accent)}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+
+/* Convert the remaining launcher and task-dock pictograms to text glyphs. */
+.start-apps .mini-icon{font-size:0!important;width:38px!important}
+.start-apps .mini-icon:after{display:inline;font:9px var(--as-mono)!important;color:var(--as-accent)!important}
+.start-apps .folder-art:after{content:"[DIR]"}
+.start-apps .flask-art:after{content:"[LAB]"}
+.start-apps .note-art:after{content:"[TXT]"}
+.start-apps .music-art:after{content:"[AUD]"}
+.start-apps .about-art:after{content:"[USR]"}
+.start-apps .blog-art:after{content:"[LOG]"}
+.start-apps .terminal-art:after{content:">_"}
+.task-app i{font-size:0!important;min-width:26px!important}
+.task-app i:after{font:8px var(--as-mono)!important;color:var(--as-accent)!important}
+.task-app[data-window="projects"] i:after{content:"[DIR]"}
+.task-app[data-window="research"] i:after{content:"[LAB]"}
+.task-app[data-window="notes"] i:after{content:"[TXT]"}
+.task-app[data-window="music"] i:after{content:"[AUD]"}
+.task-app[data-window="about"] i:after{content:"[USR]"}
+.task-app[data-window="blog"] i:after{content:"[LOG]"}
+.task-app[data-window="terminal"] i:after{content:">_"}
+.task-app[data-window="psydrugs"] i:after{content:"[WEB]"}
+.task-app[data-window="collection"] i:after{content:"[OBJ]"}
+.start-glyph{font-size:0!important}
+.start-glyph:after{content:"[+]";font:9px var(--as-mono)!important;color:var(--as-accent)!important}
+.tray-indicator{font-size:0!important}
+.tray-indicator:after{content:"[OK]";font:8px var(--as-mono)!important;color:var(--as-accent)!important}
+.tray>span:nth-child(2){font-size:0!important}
+.tray>span:nth-child(2):after{content:"[VOL]";font:8px var(--as-mono)!important;color:var(--as-muted)!important}
+.window-control{font-size:0!important;position:relative!important}
+.window-control:after{display:block;font:10px var(--as-mono)!important;color:inherit!important}
+.window-control.minimize:after{content:"_"}
+.window-control.maximize:after{content:"[]"}
+.window-control.close:after{content:"X"}
