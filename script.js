@@ -10,12 +10,6 @@
   const toast = $("#desktop-toast");
   let zIndex = 20;
   const translations = {
-    "OOKOUKIBOB / TTY-01":"OOKOUKIBOB / 终端-01","PERSONAL TERMINAL // 2026":"个人终端 // 2026",
-    "BOOT SEQUENCE COMPLETE / USER DETECTED":"启动完成 / 检测到用户","WELCOME TO":"欢迎来到","Choose a user to start the session.":"选择用户以启动会话。","LOCAL USER // READY":"本地用户 // 就绪",
-    "NO GUI REQUIRED.":"无需图形界面。","© OOKOUKIBOB / END OF TRANSMISSION":"© OOKOUKIBOB / 传输结束","TTY-01":"终端-01","PERSONAL DIRECTORY":"个人目录","SESSION ACTIVE":"会话运行中",
-    "SYS.STATUS":"系统.状态","ACTIVITY.LOG":"活动.日志","PROJECT.SPOTLIGHT":"项目.聚焦","OPEN PROJECT >":"打开项目 >","DOUBLE-CLICK TO OPEN / TYPE ":"双击打开 / 输入 "," FOR TERMINAL / WELCOME.":" 打开终端 / 欢迎。",
-    "AVAILABLE PROGRAMS":"可用程序","PERSONAL TERMINAL":"个人终端","[REBOOT]":"[重启]","[=]":"[=]","MENU":"菜单","NET":"网络",
-
     "NEEDY / DESKTOP SYSTEM":"NEEDY / 桌面系统","PERSONAL WEBSPACE // 2009-2026":"个人网络空间 // 2009-2026",
     "CONNECTION ESTABLISHED / USER DETECTED":"连接已建立 / 检测到用户","GOOD ":"晚安，","EVENING":"夜晚","INTERNET ANGEL.":"互联网天使。",
     "Choose your identity to enter the desktop.":"选择身份以进入桌面。","ONLINE // LOCAL USER":"在线 // 本地用户",
