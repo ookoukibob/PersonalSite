@@ -500,3 +500,23 @@ a{color:var(--as-accent)}
 .window-control.minimize:after{content:"_"}
 .window-control.maximize:after{content:"[]"}
 .window-control.close:after{content:"X"}
+
+
+/* Final alignment and ASCII cleanup for the login and embedded browser chrome. */
+.login-center{left:auto!important;top:auto!important;transform:none!important;margin:auto!important}
+.login-welcome{text-align:left!important;padding-right:0!important}
+.login-welcome .login-windows-logo{display:none!important}
+.login-arrow{font-size:0!important}
+.login-arrow:after{content:">";font:12px var(--as-mono)!important;color:var(--as-accent)!important}
+.desktop-hint span{font-size:0!important}
+.desktop-hint span:after{content:"[+]";font:8px var(--as-mono)!important;color:var(--as-accent)!important}
+.browser-favicon{font-size:0!important}
+.browser-favicon:after{content:"[W]";font:8px var(--as-mono)!important;color:#34434e!important}
+.browser-lock{font-size:0!important}
+.browser-lock:after{content:"[OK]";font:7px var(--as-mono)!important;color:#4b9a83!important}
+.browser-tab-add{font-size:0!important}
+.browser-tab-add:after{content:"[+]";font:8px var(--as-mono)!important;color:#34434e!important}
+.browser-popout{font-size:0!important}
+.browser-popout:after{content:"[>]";font:8px var(--as-mono)!important;color:#34434e!important}
+.tray>span:nth-of-type(2){font-size:0!important}
+.tray>span:nth-of-type(2):after{content:"[VOL]";font:8px var(--as-mono)!important;color:var(--as-muted)!important}
