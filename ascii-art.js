@@ -5,7 +5,8 @@
 (() => {
   "use strict";
   const source = document.querySelector(".desktop-cat img");
-  const target = document.querySelector("#ascii-portrait");\n  const wallpaper = document.querySelector("#ascii-wallpaper");
+  const target = document.querySelector("#ascii-portrait");
+  const wallpaper = document.querySelector("#ascii-wallpaper");
   const shell = document.querySelector(".desktop-shell");
   if (!source || !target) return;
 
