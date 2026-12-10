@@ -1,0 +1,30 @@
+/* ASCII_Image-inspired live ANSI portrait.
+   Rendering follows ASCII_Image's DEFAULT_CHARSET and luminance mapping. */
+.desktop-cat{isolation:isolate}
+.desktop-cat img{opacity:0;position:absolute;inset:0}
+.ascii-portrait{
+  position:absolute;inset:0;margin:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;overflow:hidden;
+  color:#fff;font:clamp(3.5px,.38vw,5.5px)/.92 "Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  letter-spacing:0;white-space:pre;pointer-events:none;
+  text-shadow:0 1px 2px #08030b66;
+  filter:drop-shadow(0 5px 5px #05030b66);
+}
+.ascii-portrait .ascii-row{display:block;height:.92em;line-height:.92em;white-space:pre}
+.desktop-cat:after{
+  content:"ASCII_IMAGE // LIVE RENDER";
+  position:absolute;left:50%;bottom:12%;transform:translateX(-50%);
+  padding:3px 5px;background:#100d18d9;border:1px solid #58f5ee66;
+  color:#8ffcf4;font:7px/1 "Lucida Console","Courier New",monospace;
+  letter-spacing:.08em;white-space:nowrap;opacity:0;transition:opacity .2s;
+  pointer-events:none;
+}
+.desktop-cat.is-peeking:after{opacity:.9}
+.ascii-rendering .ascii-portrait{opacity:.35}
+.ascii-failed .ascii-portrait{display:none}
+.ascii-failed .desktop-cat img{opacity:1}
+@media(max-width:760px){
+  .ascii-portrait{font-size:3.5px}
+  .desktop-cat:after{font-size:6px;bottom:10%}
+}
+@media(prefers-reduced-motion:reduce){.ascii-portrait{filter:none}}
