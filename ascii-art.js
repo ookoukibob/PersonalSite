@@ -52,6 +52,7 @@
           fragment.appendChild(line);
         }
         target.replaceChildren(fragment);
+        if (wallpaper) wallpaper.replaceChildren(...[...target.children].map(row => row.cloneNode(true)));
         shell?.classList.remove("ascii-rendering", "ascii-failed");
         target.setAttribute("aria-label", `Colored ASCII portrait, ${columns} columns by ${rows} rows`);
       } catch (error) {
