@@ -28,3 +28,16 @@
   .desktop-cat:after{font-size:6px;bottom:10%}
 }
 @media(prefers-reduced-motion:reduce){.ascii-portrait{filter:none}}
+
+/* A restrained ASCII watermark makes the visual language present before interaction. */
+.ascii-wallpaper{
+  position:absolute;left:50%;top:48%;margin:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transform:translate(-50%,-50%) scale(1.72);
+  transform-origin:center;opacity:.075;mix-blend-mode:screen;
+  color:#fff;font:clamp(3.5px,.38vw,5.5px)/.92 "Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  letter-spacing:0;white-space:pre;pointer-events:none;
+  mask-image:radial-gradient(ellipse,black 20%,transparent 76%);
+}
+.ascii-wallpaper .ascii-row{display:block;height:.92em;line-height:.92em;white-space:pre}
+@media(max-width:760px){.ascii-wallpaper{transform:translate(-50%,-50%) scale(1.35);opacity:.055}}
