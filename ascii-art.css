@@ -212,3 +212,21 @@ body{font-family:var(--mono);background:#080b10;color:#d8e2e8}
   .login-user img{width:46px;height:46px}
   .login-welcome h1{font-size:clamp(21px,5vw,34px)}
 }
+
+/* Text-mode treatment for the remaining application-specific panels. */
+.app-content .feature-card,.app-content .note-row,.app-content .blog-empty,
+.app-content .terminal-body,.app-content .browser-toolbar,
+.app-content .browser-frame,.app-content .satie-track-meta{
+  background:#0b1118!important;border:1px dashed #40515d!important;
+  border-radius:0!important;box-shadow:none!important;
+}
+.app-content .app-kicker,.app-content .meta,.app-content .fine-print{font-family:var(--mono);letter-spacing:.05em}
+.app-content .chips span,.app-content .tag,.app-content .badge{
+  background:#0b141b!important;border:1px dashed #536673!important;
+  border-radius:0!important;color:#9debe3!important;box-shadow:none!important;
+}
+.app-content .note-row>span,.app-content .note-row b{color:var(--cyan)}
+.app-content .blog-empty strong{color:#e4edf2}
+.app-content .terminal-history,.app-content .terminal-input-row,
+.app-content .terminal-input-row input{font-family:var(--mono)}
+.app-content .terminal-input-row button{border:1px dashed var(--cyan)}
