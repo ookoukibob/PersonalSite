@@ -16,7 +16,6 @@
 .ascii-failed .desktop-cat img{opacity:1}
 @media(max-width:760px){
   .ascii-portrait{font-size:3.5px}
-  .desktop-cat:after{font-size:6px;bottom:10%}
 }
 @media(prefers-reduced-motion:reduce){.ascii-portrait{filter:none}}
 
