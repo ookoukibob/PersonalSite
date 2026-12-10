@@ -11,15 +11,6 @@
   filter:drop-shadow(0 5px 5px #05030b66);
 }
 .ascii-portrait .ascii-row{display:block;height:.92em;line-height:.92em;white-space:pre}
-.desktop-cat:after{
-  content:"ASCII_IMAGE // LIVE RENDER";
-  position:absolute;left:50%;bottom:12%;transform:translateX(-50%);
-  padding:3px 5px;background:#100d18d9;border:1px solid #58f5ee66;
-  color:#8ffcf4;font:7px/1 "Lucida Console","Courier New",monospace;
-  letter-spacing:.08em;white-space:nowrap;opacity:0;transition:opacity .2s;
-  pointer-events:none;
-}
-.desktop-cat.is-peeking:after{opacity:.9}
 .ascii-rendering .ascii-portrait{opacity:.35}
 .ascii-failed .ascii-portrait{display:none}
 .ascii-failed .desktop-cat img{opacity:1}
