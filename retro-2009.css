@@ -812,3 +812,9 @@ body:before,body:after{content:none!important;display:none!important}
 
 /* Give the desktop widget column a little more vertical room before scrolling. */
 .desktop-widgets{bottom:22px}
+
+
+/* Research preview links */
+.research-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:15px;padding-top:12px;border-top:1px solid #75456c}
+.research-links a{font:9px var(--mono);font-weight:bold;letter-spacing:.04em}
+.research-links span{font:8px var(--mono);color:#bd9ab8}
