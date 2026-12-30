@@ -4,7 +4,7 @@
   --nso-purple:#4d23cf;--nso-purple-dark:#3516a7;--nso-lilac:#f0d1f1;
   --nso-pink:#f3a8dc;--nso-mint:#90f3e1;--nso-paper:#fdf8fd;
   --nso-ink:#4d23cf;--nso-line:#815cda;--nso-shadow:#2b1590;
-  --nso-font:"Pixelify Sans",Tahoma,sans-serif;
+  --nso-font:"DotGothic16","Pixelify Sans",Tahoma,sans-serif;
   --nso-mono:"VT323","Lucida Console",monospace;
 }
 html,body{width:100%;height:100%;min-height:100%;overflow:hidden;background:#4d23cf}
@@ -253,3 +253,5 @@ body{font-family:var(--nso-font);font-size:14px;color:var(--nso-ink)}
 .nso-jine.is-dragging{box-shadow:inset 0 0 0 2px #90f3e1,6px 7px 0 #2b159099}
 .jine-task{width:auto;padding:0 9px;font:12px var(--nso-font)}
 @media(max-width:620px){.nso-jine-head{cursor:default}.jine-task{font-size:10px;padding:0 5px}}
+
+#jine-restore.active{background:#c8f5e8;border-color:#4d23cf;box-shadow:inset 0 -2px #4d23cf}
