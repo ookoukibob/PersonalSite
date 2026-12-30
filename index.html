@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="collection.css?v=collection-avatar-5">  <link rel="stylesheet" href="ascii-art.css?v=1">
   <script defer src="script.js?v=projects-add-dosewiki-archived-1"></script>
   <script defer src="collection.js?v=collection-avatar-5"></script>  <script defer src="ascii-art.js?v=1"></script>
+  <script defer src="nso-desktop.js?v=20261230-jine-1"></script>
 </head>
 <body>
 <main class="desktop-shell" id="desktop" aria-hidden="false">
@@ -41,10 +42,11 @@
         <a class="desktop-icon" href="https://x.com/OokoukiBob" target="_blank" rel="noreferrer"><span class="icon-art terminal-art">𝕏</span><span>X</span></a>
         <button class="desktop-icon" data-app="psydrugs"><span class="icon-art browser-art">🌐</span><span>Browser</span></button>
         <button class="desktop-icon" data-app="collection"><span class="icon-art about-art">▦</span><span>Collection</span></button>
+        <button class="desktop-icon" data-jine-open><span class="icon-art browser-art">♡</span><span>JINE</span></button>
       </div>
 
       <section class="nso-jine" aria-label="JINE messenger">
-        <div class="nso-jine-head"><span>JINE</span><span>□　×</span></div>
+        <div class="nso-jine-head"><span>JINE</span><span class="jine-controls"><button type="button" id="jine-minimize" aria-label="Minimize JINE">—</button><button type="button" id="jine-close" aria-label="Close JINE">×</button></span></div>
         <div class="nso-jine-body">
           <div class="nso-jine-date">TODAY　/　WELCOME</div>
           <div class="nso-jine-msg">Hey! You made it here. Welcome to my little corner of the internet.</div>
@@ -117,6 +119,7 @@
       <button class="start-button" id="start-button" aria-label="Open start menu"><span class="start-glyph">◈</span><span>START</span></button>
       <div class="taskbar-divider"></div>
       <div class="task-apps" id="task-apps"></div>
+      <button class="taskbar-shortcut jine-task" id="jine-restore" type="button" aria-label="Restore JINE">♡ JINE</button>
       <div class="taskbar-spacer"></div>
       <button class="taskbar-shortcut" data-app="terminal" title="Open terminal">&gt;_</button>
       <div class="tray"><span class="tray-indicator">◆</span><button class="language-toggle" id="language-toggle" type="button" aria-label="Switch interface language" title="Switch language">ENG</button><span>◖))</span><time id="tray-clock">00:00</time></div>
