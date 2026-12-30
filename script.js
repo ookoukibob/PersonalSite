@@ -147,7 +147,6 @@
     $$(".task-app").forEach(b=>b.classList.toggle("active",b.dataset.window===win.dataset.window));
   }
   function makeDraggable(win,bar){
-    if(touchLike)return;
     let drag=null;
     bar.addEventListener("pointerdown",e=>{
       if(e.target.closest("button")||win.classList.contains("maximized"))return;
