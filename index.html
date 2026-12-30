@@ -3,36 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#100d18">
+  <meta name="theme-color" content="#4d23cf">
   <meta name="description" content="OokoukiBob — a personal webspace for software, science, music and ideas.">
   <title>OokoukiBob // personal webspace</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Pixelify+Sans:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="retro-2009.css?v=nso-desktop-rebuild-1">
+  <link rel="stylesheet" href="nso-desktop.css?v=20261230-layout-1">
   <link rel="stylesheet" href="collection.css?v=collection-avatar-5">  <link rel="stylesheet" href="ascii-art.css?v=1">
-  <script defer src="script.js?v=projects-add-dosewiki-archived-1"></script>
+  <script defer src="script.js?v=nso-desktop-rebuild-20261230-1"></script>
   <script defer src="collection.js?v=collection-avatar-5"></script>  <script defer src="ascii-art.js?v=1"></script>
+  <script defer src="nso-desktop.js?v=20261230-jine-1"></script>
 </head>
 <body>
-  <section class="login-screen" id="login-screen" aria-label="OokoukiBob system login">
-    <div class="login-top"><span class="login-windows-mark">♡</span><span>NEEDY / DESKTOP SYSTEM</span><span class="login-build">PERSONAL WEBSPACE // 2009-2026</span></div>
-    <div class="login-center">
-      <div class="login-welcome">
-        <div class="login-windows-logo"><i></i><i></i><i></i><i></i></div>
-        <p class="login-eyebrow">CONNECTION ESTABLISHED / USER DETECTED</p>
-        <h1>GOOD <em>EVENING</em><br>INTERNET ANGEL.</h1>
-        <p>Choose your identity to enter the desktop.</p>
-      </div>
-      <div class="login-divider"></div>
-      <button class="login-user" id="login-user" type="button">
-        <img src="https://github.com/ookoukibob.png?size=128" alt="">
-        <span><strong>OokoukiBob</strong><small>ONLINE // LOCAL USER</small></span>
-        <b class="login-arrow">›</b>
-      </button>
-    </div>
-    <div class="login-bottom"><span>DON’T FORGET TO SAVE YOUR SANITY.</span><span>© OOKOUKIBOB / NO FUTURE IS LOADING</span></div>
-  </section>
-  <main class="desktop-shell" id="desktop" aria-hidden="true" inert>
+<main class="desktop-shell" id="desktop" aria-hidden="false">
     <div class="wallpaper-grid" aria-hidden="true"><pre class="ascii-wallpaper" id="ascii-wallpaper"></pre></div>
     <header class="top-strip">
       <div class="system-brand"><span class="brand-orb">O</span><span>OokoukiBob</span></div>
@@ -58,10 +42,11 @@
         <a class="desktop-icon" href="https://x.com/OokoukiBob" target="_blank" rel="noreferrer"><span class="icon-art terminal-art">𝕏</span><span>X</span></a>
         <button class="desktop-icon" data-app="psydrugs"><span class="icon-art browser-art">🌐</span><span>Browser</span></button>
         <button class="desktop-icon" data-app="collection"><span class="icon-art about-art">▦</span><span>Collection</span></button>
+        <button class="desktop-icon" data-jine-open><span class="icon-art browser-art">♡</span><span>JINE</span></button>
       </div>
 
       <section class="nso-jine" aria-label="JINE messenger">
-        <div class="nso-jine-head"><span>JINE</span><span>□　×</span></div>
+        <div class="nso-jine-head"><span>JINE</span><span class="jine-controls"><button type="button" id="jine-minimize" aria-label="Minimize JINE">—</button><button type="button" id="jine-close" aria-label="Close JINE">×</button></span></div>
         <div class="nso-jine-body">
           <div class="nso-jine-date">TODAY　/　WELCOME</div>
           <div class="nso-jine-msg">Hey! You made it here. Welcome to my little corner of the internet.</div>
@@ -134,25 +119,12 @@
       <button class="start-button" id="start-button" aria-label="Open start menu"><span class="start-glyph">◈</span><span>START</span></button>
       <div class="taskbar-divider"></div>
       <div class="task-apps" id="task-apps"></div>
+      <button class="taskbar-shortcut jine-task" id="jine-restore" type="button" aria-label="Restore JINE">♡ JINE</button>
       <div class="taskbar-spacer"></div>
       <button class="taskbar-shortcut" data-app="terminal" title="Open terminal">&gt;_</button>
       <div class="tray"><span class="tray-indicator">◆</span><button class="language-toggle" id="language-toggle" type="button" aria-label="Switch interface language" title="Switch language">ENG</button><span>◖))</span><time id="tray-clock">00:00</time></div>
     </footer>
     <div class="desktop-toast" id="desktop-toast" role="status"></div>
   </main>
-  <script>
-    (function () {
-      var screen = document.getElementById("login-screen");
-      var desktop = document.getElementById("desktop");
-      var user = document.getElementById("login-user");
-      if (!screen || !desktop || !user) return;
-      user.addEventListener("click", function () {
-        screen.classList.add("logged-in");
-        desktop.removeAttribute("inert");
-        desktop.setAttribute("aria-hidden", "false");
-        window.setTimeout(function () { screen.remove(); }, 450);
-      });
-    }());
-  </script>
 </body>
 </html>
