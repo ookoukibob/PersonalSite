@@ -17,7 +17,8 @@
   };
   minimize?.addEventListener("click", () => setVisible(false));
   close?.addEventListener("click", () => setVisible(false));
-  restore?.addEventListener("click", () => setVisible(jine.hidden));
+  restore?.addEventListener("click", () => setVisible(true));
+  restore?.classList.add("active");
   document.querySelectorAll("[data-jine-open]").forEach(button => {
     button.addEventListener("click", () => setVisible(true));
   });
