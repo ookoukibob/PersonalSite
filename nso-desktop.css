@@ -251,7 +251,7 @@ body{font-family:var(--nso-font);font-size:14px;color:var(--nso-ink)}
 .jine-controls button:hover{background:#90f3e1}
 .nso-jine[hidden]{display:none!important}
 .nso-jine.is-dragging{box-shadow:inset 0 0 0 2px #90f3e1,6px 7px 0 #2b159099}
-.jine-task{width:auto;padding:0 9px;font:12px var(--nso-font)}
+.jine-task{display:inline-flex;width:auto;padding:0 9px;font:12px var(--nso-font)}
 @media(max-width:620px){.nso-jine-head{cursor:default}.jine-task{font-size:10px;padding:0 5px}}
 
 #jine-restore.active{background:#c8f5e8;border-color:#4d23cf;box-shadow:inset 0 -2px #4d23cf}
